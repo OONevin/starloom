@@ -36,8 +36,8 @@ Rendering, input and audio only read the game state and the event list that `gam
 | M3 | Levels: 4 of 12 shipped, solver-verified; Daily Loom | done: 12 levels and Daily Loom (session 2) |
 | M4 | Polish: particles, trail, threads, screens, saved progress | done (sessions 1–2) |
 | M5 | Mobile polish (390×844, touch) | done in emulation: portrait world fills 97% of a 390-wide phone; rotated on landscape (session 2); real-device test pending |
-| M6 | Independent review agent pass and fix round | not started (on hold until the entrant says go) |
-| M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | partial: README, coverage, smoke report, provenance (sessions 1–2); CI and Pages on hold |
+| M6 | Independent review agent pass and fix round | review done (session 3, `docs/REVIEW_FINDINGS.md`); fix round done (session 4, `docs/REVIEW_RESPONSE.md`) |
+| M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | CI and Pages workflows prepared locally (session 4); publishing waits for the entrant's approval of the public repo |
 
 ## Test strategy
 - Unit tests for every module in `src/core` (physics determinism, gravity direction, collisions, link detection, scoring, state transitions, restart reset, storage failures).

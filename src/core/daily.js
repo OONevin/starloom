@@ -80,7 +80,7 @@ function makeDaily(key, maxAttempts) {
         ...lvl,
         id: `daily-${key}`,
         name: `Daily Loom · ${pretty}`,
-        hint: 'Today’s loom. Same puzzle for everyone; a new one tomorrow.',
+        hint: 'Today’s loom. Everyone on the same local date gets this puzzle; a new one tomorrow.',
         launches: lvl.par + 2,
         daily: key,
         attempts: a + 1,

@@ -27,7 +27,7 @@ One-sentence pitch: **slingshot physics used as a threading puzzle: bend your th
 | Flight | The shuttle moves under the summed, softened gravity of every star (fixed time step, deterministic). |
 | Lighting | Passing within a star's *link radius* lights it. Lit stars stay lit for the rest of the level. |
 | Threads | Each newly lit star is joined by a thread to the star lit just before it (the thread carries across throws). |
-| Hazards | A *void* is a dark body with gravity that must never be touched. Touching a void or a star's core ends the throw. |
+| Hazards | A *void* is a dark body with gravity that must never be touched. Touching a giant's or a void's core ends the throw; stars are passed through and lit from their link radius. |
 | Throw end | The throw ends when the shuttle leaves the play area, collides with a core or void, exceeds the maximum flight time, or the last star lights. |
 | Win | All stars lit before launches run out. |
 | Lose | Launches run out with stars still unlit. |
@@ -47,7 +47,7 @@ One-sentence pitch: **slingshot physics used as a threading puzzle: bend your th
 - Every level is verified by an automated solver in the test suite; par equals the solver's minimum.
 
 ## 7. Presentation
-- Dark sky with a seeded parallax star field, glowing stars, lit rings, luminous threads, a fading shuttle trail, particle bursts and a light screen shake on a crash.
+- Dark sky with a pre-rendered static star field that twinkles (no parallax), glowing stars, lit rings, luminous threads, a fading shuttle trail, particle bursts and a light screen shake on a crash.
 - Title screen, level select (unlocked progressively), level intro hint, win and lose panels, pause-free restart.
 - Pentatonic chime per lit star (pitch rises along the chain), launch swoosh, crash thump, win arpeggio. Sound starts only after the first user gesture. Mute toggle (button or M).
 - Responsive: a portrait 600 × 960 play area fills a phone upright and is rotated 90° on landscape screens, without scrolling.

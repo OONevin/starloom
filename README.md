@@ -7,7 +7,7 @@ Browser game, plain HTML5 Canvas 2D and JavaScript modules, no runtime dependenc
 Built for the PWR Global Build Challenge, Season 1. **All code, tests, scripts and documents in this repository were written by an AI development agent** (see [docs/AI_PROVENANCE.md](docs/AI_PROVENANCE.md)).
 
 ## Play locally
-Requirements: Node.js 18 or newer.
+Requirements: Node.js 18 or newer to play; **Node.js 22.12 or newer to run the tests and coverage** (Vitest 5 needs it).
 
 ```sh
 npm install        # dev tools only (Vitest, happy-dom); the game itself has no dependencies
@@ -30,6 +30,17 @@ Any static file server works too (the game is `index.html` + `styles.css` + `src
 - Local best scores and ratings (localStorage), mute setting, progressive unlocks.
 - Portrait play area (600 × 960 world units). Phones show it upright; landscape screens show it rotated so it fills the screen.
 
+## Deployment and CI (prepared, not yet published)
+`.github/workflows/ci.yml` runs `npm ci`, the tests with coverage and the build on every push and pull request. `.github/workflows/pages.yml` tests, builds `_site` (only `index.html`, `styles.css`, `src/` and `.nojekyll`, all relative paths) and deploys it to GitHub Pages from `main`. Once the public repository exists, turn Pages on in **Settings → Pages → Build and deployment → Source: GitHub Actions**; the site URL appears there. Nothing has been published yet.
+
+```sh
+npm run build      # writes _site/ and checks that every path is relative
+npm run preview    # builds _site/ and serves it at http://localhost:8080
+```
+
+## Test-only hook
+Adding `?test` to the URL (for example `http://localhost:8080/?test`) installs `window.starloom` for the automated smoke test and browser tests: it can start any level, launch with exact velocities and read the state. It is not part of the game, does nothing without `?test`, and there is no online leaderboard it could affect.
+
 ## Tests and evidence
 ```sh
 npm test           # Vitest unit + DOM tests
@@ -46,15 +57,16 @@ python3 scripts/smoke.py   # headless Chrome playtest (needs Playwright for Pyth
 - `docs/PRD.md`: product requirements. `docs/PLAN.md`: architecture, milestones, test strategy.
 - `docs/AI_PROVENANCE.md`: which agent wrote what, session by session. Every commit carries `AI-Agent:` and `Role:` trailers.
 - Levels were laid out by `scripts/design-levels.mjs` from the specs in `scripts/level-specs.mjs`: it weaves stars along designed throws, then keeps a layout only if the solver agrees on par, difficulty and the power rule.
-- Independent AI review findings will be in `docs/REVIEW_FINDINGS.md` (not yet run).
+- Independent AI review: [`docs/REVIEW_FINDINGS.md`](docs/REVIEW_FINDINGS.md) (20 findings, 0 blockers, 2 major).
 
 ## Known limitations
 - Difficulty is measured by random-throw win chance, not by human playtesting; the real curve for people may differ.
 - The solver samples launches every 2° and 0.04 power, so a slightly better throw than "par" could exist between samples.
 - Fun has not been judged by people yet, and no real-phone testing has been done (only an emulated 390 × 844 touch screen).
 - Rotating the play area on landscape screens means the same level looks different on a phone and a laptop (pad at the bottom vs. on the left).
-- Daily Loom difficulty varies from day to day; its par is the number of throws it was built from, which the best players may beat.
-- Sound needs a first tap or key press (browser autoplay rules). No settings for volume or reduced motion beyond the CSS media query.
+- Daily Loom difficulty varies from day to day; its par is the number of throws it was built from, which the best players may beat. Most days need two or more throws (37 of 120 test days are par 1), and par-1 days are rejected if more than 3% of sampled throws would win them.
+- The Daily Loom is one puzzle per **local** calendar date, so players in different time zones can have different puzzles at the same moment. Layouts are simulated with `Math.sin`/`Math.cos`; sameness across JavaScript engines has not been tested (only Chromium).
+- Sound needs a first tap or key press (browser autoplay rules). No volume setting.
 - No online leaderboard (by design: the game makes no network requests).
 
 ## Licence

@@ -13,7 +13,7 @@ Git author/committer is the entrant's GitHub identity (repository management is 
 | Role | Agent |
 | --- | --- |
 | Development | Grok Bot (executor subagent) |
-| Independent review | Not yet run. A separate review-only agent session is planned (milestone M6). |
+| Independent review | Grok Bot (executor subagent, review session): ran in session 3 (commit `f5703e9`), see `docs/REVIEW_FINDINGS.md`. |
 
 ## Session log
 | # | Date (CT) | Agent | Role | Brief (summary) | Output |
