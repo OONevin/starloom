@@ -238,3 +238,32 @@ describe('reduced motion (R-09)', () => {
     expect(reducedLaunch).toBe(5);
   });
 });
+
+describe('keyboard (R-11)', () => {
+  afterEach(() => vi.useRealTimers());
+  const key = (type, code) => window.dispatchEvent(new window.KeyboardEvent(type, { code }));
+  it('puts focus on Play when the title is shown', async () => {
+    await boot();
+    expect(document.activeElement.id).toBe('btn-play');
+  });
+  it('Shift slows the keyboard aim to a fifth', async () => {
+    const angleAfter = async (shift) => {
+      const sl = await boot();
+      sl.start(0);
+      run(300);
+      key('keydown', 'ArrowRight'); // arms the keyboard aim
+      if (shift) key('keydown', 'ShiftRight');
+      run(500);
+      const a = sl.aim();
+      key('keyup', 'ArrowRight');
+      key('keyup', 'ShiftRight');
+      return a;
+    };
+    const normal = await angleAfter(false);
+    const fine = await angleAfter(true);
+    expect(normal).not.toBeNull();
+    const up = -Math.PI / 2;
+    expect(normal - up).toBeGreaterThan(0.3);
+    expect((fine - up) / (normal - up)).toBeCloseTo(0.2, 1);
+  });
+});

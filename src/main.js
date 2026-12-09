@@ -223,11 +223,13 @@ function toggleMute() {
 function handleKeyboardAim(dt) {
   if (!canAim() || !state.kb.used || state.dragging) return;
   const h = keyboard.held;
+  // R-11: holding Shift slows the keyboard aim to a fifth for fine adjustment
+  const fine = h.has('ShiftLeft') || h.has('ShiftRight') ? 0.2 : 1;
   let changed = false;
-  if (h.has('ArrowLeft')) (state.kb.angle -= KEY_TURN * dt), (changed = true);
-  if (h.has('ArrowRight')) (state.kb.angle += KEY_TURN * dt), (changed = true);
-  if (h.has('ArrowUp')) (state.kb.power = Math.min(1, state.kb.power + KEY_POWER * dt)), (changed = true);
-  if (h.has('ArrowDown')) (state.kb.power = Math.max(0, state.kb.power - KEY_POWER * dt)), (changed = true);
+  if (h.has('ArrowLeft')) (state.kb.angle -= KEY_TURN * fine * dt), (changed = true);
+  if (h.has('ArrowRight')) (state.kb.angle += KEY_TURN * fine * dt), (changed = true);
+  if (h.has('ArrowUp')) (state.kb.power = Math.min(1, state.kb.power + KEY_POWER * fine * dt)), (changed = true);
+  if (h.has('ArrowDown')) (state.kb.power = Math.max(0, state.kb.power - KEY_POWER * fine * dt)), (changed = true);
   if (changed || !fx.aim) setAim(aimToVelocity(state.kb.angle, state.kb.power));
 }
 
@@ -266,7 +268,11 @@ function handleEvents() {
         } else {
           audio.fizzle();
         }
-        if (g.phase === PHASE.AIMING) ui.toast(`${reasonText(e.reason)} ${g.launchesLeft()} ${g.launchesLeft() === 1 ? 'launch' : 'launches'} left.`, 2200);
+        if (g.phase === PHASE.AIMING) {
+          const left = g.launchesLeft();
+          // R-11: the toast is a polite live region, so this is also the spoken summary
+          ui.toast(`${reasonText(e.reason)} ${g.litCount()} of ${g.level.stars.length} stars lit, ${left} ${left === 1 ? 'launch' : 'launches'} left.`, 2200);
+        }
         updateStats();
         break;
       case 'win': {
@@ -335,7 +341,7 @@ on('btn-play', () => {
 });
 on('btn-levels', openLevels);
 on('btn-daily', startDaily);
-refreshDailyLabel();
+showTitle(); // R-11: shows the title and puts keyboard focus on Play
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) refreshDailyLabel();
 });
@@ -379,6 +385,7 @@ if (new URLSearchParams(location.search).has('test')) {
       const g = state.game;
       return g && { mode: state.mode, phase: g.phase, lit: g.litCount(), score: g.score, launchesLeft: g.launchesLeft(), level: g.level.id };
     },
+    aim: () => (fx.aim ? Math.atan2(fx.aim.vy, fx.aim.vx) : null),
     particles: () => fx.particles.list.length,
     start: startLevel,
     startDaily,

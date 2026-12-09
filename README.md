@@ -19,7 +19,7 @@ Any static file server works too (the game is `index.html` + `styles.css` + `src
 | Input | Action |
 | --- | --- |
 | Mouse or touch: drag back from anywhere, release | Throw (the band shows direction and power; dots preview the first half second) |
-| ← → / ↑ ↓, Space | Keyboard aim, power, throw |
+| ← → / ↑ ↓, Space | Keyboard aim, power, throw. Hold Shift for fine adjustment (a fifth of the speed). The first arrow key or Space press shows the aim; Space then throws |
 | R | Restart level |
 | M | Mute |
 | Esc | Level select |
