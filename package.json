@@ -1,0 +1,17 @@
+{
+  "name": "starloom",
+  "version": "0.1.0",
+  "description": "Slingshot physics as a threading puzzle: bend your throw around stars to stitch them together.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}
