@@ -144,6 +144,17 @@ def main():
             report['restart'] = page.evaluate('window.starloom.state')
             ctx.close()
 
+            # Landscape phone: the level select and its Back button must fit the screen (review R-01)
+            lp = browser.new_context(viewport={'width': 844, 'height': 390}, is_mobile=True, has_touch=True).new_page()
+            lp.goto(URL)
+            lp.wait_for_timeout(500)
+            lp.click('#btn-levels')
+            lp.wait_for_timeout(500)
+            fits = lp.evaluate('''() => ['btn-levels-back', 'level-grid'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth; })''')
+            lp.screenshot(path=str(OUT / '06-landscape-levels.png'))
+            report['landscapeLevelSelectFits'] = all(fits)
+            lp.context.close()
+
             # Phone-sized screen with touch
             m = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
             mp = m.new_page()
@@ -171,7 +182,7 @@ def main():
         server.terminate()
     (OUT / 'smoke-report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
-    ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won'
+    ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won' and report['landscapeLevelSelectFits']
           and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] == 3)
     print('SMOKE', 'PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)

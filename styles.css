@@ -75,7 +75,9 @@ html, body {
   position: fixed;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px;
   background: radial-gradient(ellipse at center, rgba(5, 7, 26, 0.35), rgba(5, 7, 26, 0.75));
   animation: fade 0.35s ease-out;
@@ -168,3 +170,20 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 
 .btn.daily { min-width: 228px; background: rgba(40, 70, 120, 0.7); border-color: rgba(120, 230, 255, 0.35); }
 .daily-date { color: var(--cyan); font-weight: 500; margin-left: 4px; }
+
+/* Short landscape screens (phones on their side): compact menus that fit without scrolling. */
+@media (max-height: 520px) {
+  .screen { padding: 8px; }
+  .card { padding: 12px 16px 12px; border-radius: 16px; width: min(640px, 100%); }
+  h2 { font-size: 20px; margin-bottom: 8px; }
+  .logo { font-size: 38px; margin: 0 0 2px; }
+  .tagline { margin-bottom: 8px; font-size: 14px; }
+  .controls { display: none; }
+  .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  .level-grid button { min-height: 52px; padding: 4px; gap: 1px; }
+  .level-grid .n { font-size: 11px; }
+  .level-grid .nm { font-size: 13px; }
+  .marks { font-size: 26px; margin: 0; }
+  .lines { margin-bottom: 4px; }
+  .btn { padding: 9px 14px; min-width: 92px; }
+}
