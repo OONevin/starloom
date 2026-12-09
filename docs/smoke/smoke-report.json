@@ -1,4 +1,5 @@
 {
+  "servedFrom": "_site (built)",
   "desktop": [
     {
       "level": "first-light",
@@ -90,14 +91,16 @@
   "daily": {
     "level": "daily-2026-12-09",
     "phase": "won",
-    "score": 1100
+    "score": 1700
   },
   "restart": {
     "mode": "play",
     "phase": "aiming",
     "lit": 0,
     "score": 0,
-    "launchesLeft": 3,
+    "launchesLeft": 4,
     "level": "daily-2026-12-09"
-  }
+  },
+  "landscapeLevelSelectFits": true,
+  "smallLandscapeLevelSelectFits": true
 }
