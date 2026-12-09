@@ -1,68 +1,21 @@
-// Level data. Coordinates are in the 720 x 720 play area (y grows downward).
+// Level data in the 600 x 960 portrait play area (y grows downward; landscape screens show it rotated).
 // stars  : targets to light (small mass, can be flown through)
 // giants : heavy attracting bodies with a solid core
 // voids  : repelling bodies with a solid core
-// Every level is checked by tests/levels.test.js: valid data, solvable within its launches, and par reachable.
+// witness: the throws each level was designed from ({deg, power}); it wins at par.
+// Levels were laid out by scripts/design-levels.mjs (specs in scripts/level-specs.mjs) and are checked by
+// tests/levels.test.js: solvable, par equals the solver's minimum, difficulty falls level by level, power matters.
 export const LEVELS = [
-  {
-    id: 'first-light',
-    name: 'First Light',
-    hint: 'Drag back from anywhere and let go. Graze a star to light it.',
-    pad: { x: 360, y: 640 },
-    stars: [
-      { x: 345, y: 480 },
-      { x: 372, y: 340 },
-      { x: 350, y: 190 },
-    ],
-    launches: 3,
-    par: 1,
-  },
-  {
-    id: 'the-bend',
-    name: 'The Bend',
-    hint: 'Giants pull your throw. Let the big one bend it around.',
-    pad: { x: 140, y: 620 },
-    stars: [
-      { x: 197, y: 425 },
-      { x: 353, y: 254 },
-      { x: 589, y: 229 },
-    ],
-    giants: [{ x: 380, y: 360, mass: 8, r: 24 }],
-    launches: 3,
-    par: 1,
-  },
-  {
-    id: 'the-void',
-    name: 'The Void',
-    hint: 'Voids push you away, and touching one ends the throw. Bank off it.',
-    pad: { x: 360, y: 660 },
-    stars: [
-      { x: 358, y: 569 },
-      { x: 352, y: 447 },
-      { x: 274, y: 437 },
-      { x: 161, y: 480 },
-    ],
-    giants: [
-      { x: 180, y: 200, mass: 6, r: 22 },
-      { x: 560, y: 220, mass: 6, r: 22 },
-    ],
-    voids: [{ x: 360, y: 360, r: 24, mass: -3 }],
-    launches: 3,
-    par: 1,
-  },
-  {
-    id: 'slingshot',
-    name: 'Slingshot',
-    hint: 'Skim close to the giant and let it whip you around its far side.',
-    pad: { x: 200, y: 650 },
-    stars: [
-      { x: 240, y: 508 },
-      { x: 317, y: 330 },
-      { x: 476, y: 304 },
-      { x: 587, y: 461 },
-    ],
-    giants: [{ x: 400, y: 300, mass: 10, r: 26 }],
-    launches: 3,
-    par: 1,
-  },
+  {"id": "first-light", "name": "First Light", "hint": "Drag back from anywhere and let go. Graze a star to light it.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 335, "y": 650}, {"x": 353, "y": 523}, {"x": 391, "y": 258}], "launches": 3, "par": 1, "witness": [{"deg": 278, "power": 0.69}]},
+  {"id": "the-bend", "name": "The Bend", "hint": "Giants pull your throw. A soft throw bends the most.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 400, "y": 670}, {"x": 363, "y": 466}, {"x": 217, "y": 360}], "giants": [{"x": 327, "y": 545, "mass": 8, "r": 24}], "launches": 3, "par": 1, "witness": [{"deg": 300, "power": 0.08}]},
+  {"id": "escape-velocity", "name": "Escape Velocity", "hint": "Soft throws get captured. Throw hard to break free.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 267, "y": 657}, {"x": 295, "y": 392}, {"x": 365, "y": 201}], "giants": [{"x": 368, "y": 530, "mass": 9, "r": 24}], "launches": 3, "par": 1, "witness": [{"deg": 261, "power": 0.9}]},
+  {"id": "the-void", "name": "The Void", "hint": "Voids push you away, and touching one ends the throw. Bank off it.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 314, "y": 790}, {"x": 326, "y": 709}, {"x": 343, "y": 619}, {"x": 450, "y": 591}], "voids": [{"x": 298, "y": 526, "mass": -3, "r": 24}], "launches": 3, "par": 1, "witness": [{"deg": 277, "power": 0.13}]},
+  {"id": "binary", "name": "Binary", "hint": "Two giants, one gap. Thread it with a hard throw.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 364, "y": 716}, {"x": 441, "y": 435}, {"x": 351, "y": 186}], "giants": [{"x": 144, "y": 494, "mass": 7, "r": 22}, {"x": 420, "y": 352, "mass": 7, "r": 22}], "launches": 3, "par": 1, "witness": [{"deg": 290, "power": 0.96}]},
+  {"id": "slingshot", "name": "Slingshot", "hint": "Skim close to the giant and let it whip you around.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 225, "y": 698}, {"x": 188, "y": 554}, {"x": 188, "y": 412}, {"x": 398, "y": 261}], "giants": [{"x": 279, "y": 414, "mass": 10, "r": 26}], "launches": 3, "par": 1, "witness": [{"deg": 247, "power": 0.09}]},
+  {"id": "two-hands", "name": "Two Hands", "hint": "Some looms need two throws. Lit stars stay lit.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 199, "y": 597}, {"x": 165, "y": 258}, {"x": 405, "y": 748}, {"x": 493, "y": 614}], "giants": [{"x": 308, "y": 390, "mass": 5, "r": 20}], "launches": 4, "par": 2, "witness": [{"deg": 249, "power": 0.4}, {"deg": 305, "power": 0.9}]},
+  {"id": "fork", "name": "Fork", "hint": "One giant, one void, two throws. Plan both.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 195, "y": 641}, {"x": 142, "y": 514}, {"x": 98, "y": 245}, {"x": 409, "y": 754}, {"x": 455, "y": 691}], "giants": [{"x": 188, "y": 362, "mass": 7, "r": 22}], "voids": [{"x": 409, "y": 563, "mass": -3, "r": 22}], "launches": 4, "par": 2, "witness": [{"deg": 248, "power": 0.7}, {"deg": 308, "power": 0.18}]},
+  {"id": "gatekeepers", "name": "Gatekeepers", "hint": "Two voids guard the gate. Only a fast throw slips between.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 252, "y": 655}, {"x": 314, "y": 501}, {"x": 409, "y": 376}, {"x": 508, "y": 198}], "giants": [{"x": 289, "y": 206, "mass": 6, "r": 22}], "voids": [{"x": 219, "y": 569, "mass": -3, "r": 22}, {"x": 407, "y": 516, "mass": -3, "r": 22}], "launches": 3, "par": 1, "witness": [{"deg": 259, "power": 0.99}]},
+  {"id": "orbit", "name": "Orbit", "hint": "Go all the way around. Then come back for the rest.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 360, "y": 723}, {"x": 386, "y": 533}, {"x": 205, "y": 340}, {"x": 284, "y": 708}, {"x": 281, "y": 579}], "giants": [{"x": 305, "y": 438, "mass": 11, "r": 26}], "launches": 4, "par": 2, "witness": [{"deg": 292, "power": 0.18}, {"deg": 264, "power": 0.51}]},
+  {"id": "tangle", "name": "Tangle", "hint": "Three throws, three paths. Every star counts.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 197, "y": 733}, {"x": 92, "y": 547}, {"x": 285, "y": 732}, {"x": 237, "y": 545}, {"x": 374, "y": 802}, {"x": 456, "y": 681}], "giants": [{"x": 178, "y": 370, "mass": 7, "r": 22}, {"x": 432, "y": 329, "mass": 7, "r": 22}], "voids": [{"x": 348, "y": 587, "mass": -3, "r": 22}], "launches": 5, "par": 3, "witness": [{"deg": 237, "power": 0.9}, {"deg": 264, "power": 0.39}, {"deg": 310, "power": 0.11}]},
+  {"id": "the-loom", "name": "The Loom", "hint": "Everything you have learned. Weave the whole sky.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 182, "y": 638}, {"x": 180, "y": 518}, {"x": 221, "y": 269}, {"x": 298, "y": 770}, {"x": 298, "y": 673}, {"x": 380, "y": 740}, {"x": 411, "y": 636}, {"x": 438, "y": 429}], "giants": [{"x": 158, "y": 310, "mass": 8, "r": 24}, {"x": 434, "y": 293, "mass": 8, "r": 24}, {"x": 288, "y": 542, "mass": 5, "r": 20}], "voids": [{"x": 286, "y": 196, "mass": -3, "r": 22}], "launches": 5, "par": 3, "witness": [{"deg": 228, "power": 0.08}, {"deg": 269, "power": 0.49}, {"deg": 301, "power": 0.46}]},
 ];

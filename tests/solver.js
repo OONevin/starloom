@@ -60,3 +60,38 @@ export function solve(rawLevel, opts) {
     distinctMasks: byMask.size,
   };
 }
+
+/**
+ * Difficulty profile of a level, from the same launch samples as `solve`.
+ * p: chance that `par` throws picked uniformly at random from the sampled launches light every star
+ *    (lower is harder; comparable across levels with different par).
+ * winPowers: powers of the single throws that win alone (par 1 levels), to check whether power matters.
+ */
+export function difficulty(rawLevel, opts = {}) {
+  const angleStepDeg = opts.angleStepDeg ?? 2;
+  const powerStep = opts.powerStep ?? 0.04;
+  const n = rawLevel.stars.length;
+  const full = (1 << n) - 1;
+  const throws = sampleThrows(rawLevel, { angleStepDeg, powerStep });
+  const N = (360 / angleStepDeg) * (Math.floor(1 / powerStep + 1e-9) + 1);
+  const counts = new Map();
+  for (const t of throws) counts.set(t.mask, (counts.get(t.mask) ?? 0) + 1);
+  counts.set(0, N - throws.length + (counts.get(0) ?? 0));
+  const entries = [...counts.entries()];
+  const par = rawLevel.par ?? 1;
+  let ways = 0;
+  if (par === 1) {
+    ways = counts.get(full) ?? 0;
+  } else if (par === 2) {
+    for (const [a, ca] of entries) for (const [b, cb] of entries) if ((a | b) === full) ways += ca * cb;
+  } else {
+    for (const [a, ca] of entries) {
+      for (const [b, cb] of entries) {
+        const ab = a | b;
+        for (const [c, cc] of entries) if ((ab | c) === full) ways += ca * cb * cc;
+      }
+    }
+  }
+  const winPowers = throws.filter((t) => t.mask === full).map((t) => t.power);
+  return { p: ways / N ** Math.min(par, 3), winPowers, samples: N };
+}

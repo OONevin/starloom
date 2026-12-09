@@ -2,11 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { LEVELS } from '../src/levels/levels.js';
 import { normalizeLevel } from '../src/core/level.js';
 import { createGame, PHASE } from '../src/core/game.js';
-import { solve, sampleThrows, throwMask } from './solver.js';
+import { solve, sampleThrows, throwMask, difficulty } from './solver.js';
+import { replay } from '../src/core/weave.js';
 
 describe('level data', () => {
-  it('ships at least 4 levels with unique ids', () => {
-    expect(LEVELS.length).toBeGreaterThanOrEqual(4);
+  it('ships 12 levels with unique ids', () => {
+    expect(LEVELS.length).toBe(12);
     expect(new Set(LEVELS.map((l) => l.id)).size).toBe(LEVELS.length);
   });
   it.each(LEVELS.map((l) => [l.id, l]))('%s is valid and has a name and hint', (_id, l) => {
@@ -36,7 +37,13 @@ describe('level solvability (brute-force solver)', () => {
   it.each(LEVELS.map((l) => [l.id, l]))('%s is winnable within its launches and par is reachable', (_id, l) => {
     const r = get(l);
     expect(r.min).toBeLessThanOrEqual(l.launches);
-    expect(r.min).toBeLessThanOrEqual(l.par);
+    // par is exactly the fewest throws the solver can find: reachable, and not beatable at sampling resolution
+    expect(r.min).toBe(l.par);
+    expect(l.launches).toBe(l.par + 2);
+  });
+
+  it.each(LEVELS.map((l) => [l.id, l]))('%s: its designed witness throws win at par', (_id, l) => {
+    expect(replay(l, l.witness)).toBe(l.par);
   });
 
   it.each(LEVELS.map((l) => [l.id, l]))('%s: the solver witness wins when replayed in the real game', (_id, l) => {
@@ -50,11 +57,32 @@ describe('level solvability (brute-force solver)', () => {
     expect(g.result.rating).toBe(3);
   });
 
-  it('levels get harder: one-throw solutions are rarer in the last level than the first', () => {
-    const first = get(LEVELS[0]).oneThrowCount;
-    const last = get(LEVELS[LEVELS.length - 1]).oneThrowCount;
-    expect(last).toBeLessThan(first);
-    expect(last).toBeGreaterThan(0);
+  const profiles = new Map();
+  const prof = (l) => {
+    if (!profiles.has(l.id)) profiles.set(l.id, difficulty(l));
+    return profiles.get(l.id);
+  };
+
+  it('has a real difficulty curve: the random-throw win chance falls across the campaign', () => {
+    const p = LEVELS.map((l) => prof(l).p);
+    for (let i = 1; i < p.length; i++) expect(p[i]).toBeLessThanOrEqual(p[i - 1] * 1.5);
+    expect(p.at(-1)).toBeLessThan(p[0] / 50);
+    expect(p.every((x) => x > 0)).toBe(true);
+  });
+
+  it('mixes par 1, 2 and 3 levels, with harder pars later', () => {
+    const pars = LEVELS.map((l) => l.par);
+    expect(new Set(pars)).toEqual(new Set([1, 2, 3]));
+    expect(pars.slice(0, 4).every((p) => p === 1)).toBe(true);
+    expect(pars.slice(-2).every((p) => p === 3)).toBe(true);
+  });
+
+  it('makes power matter: some levels need a hard throw, others a soft one', () => {
+    const single = LEVELS.filter((l) => l.par === 1).map((l) => ({ id: l.id, w: prof(l).winPowers }));
+    const hard = single.filter((x) => Math.min(...x.w) >= 0.4);
+    const soft = single.filter((x) => Math.max(...x.w) <= 0.45);
+    expect(hard.length).toBeGreaterThanOrEqual(3);
+    expect(soft.length).toBeGreaterThanOrEqual(2);
   });
 });
 
