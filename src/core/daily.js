@@ -1,0 +1,76 @@
+// Daily Loom: one seeded puzzle per calendar day, the same for every player.
+import { mulberry32, hashString } from './rng.js';
+import { WORLD } from './physics.js';
+import { buildLevel } from './weave.js';
+
+/** Local calendar date as YYYY-MM-DD. */
+export function dateKey(d = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export const dailySeed = (key) => hashString(`starloom-daily-${key}`);
+
+// Used only if no layout passes the checks within the attempt budget (the tests check this never happens).
+const FALLBACK = {
+  pad: { x: 300, y: 900 },
+  stars: [
+    { x: 300, y: 700 },
+    { x: 300, y: 500 },
+    { x: 300, y: 300 },
+  ],
+  witness: [{ deg: 270, power: 0.5 }],
+};
+
+function attempt(rnd) {
+  const r = (lo, hi) => lo + rnd() * (hi - lo);
+  const pad = { x: Math.round(r(140, 460)), y: Math.round(r(860, 910)) };
+  const giants = [];
+  const voids = [];
+  const nG = 1 + Math.floor(rnd() * 2);
+  for (let i = 0; i < nG; i++) giants.push({ x: Math.round(r(110, 490)), y: Math.round(r(180, 650)), mass: +r(4, 9).toFixed(1), r: Math.round(r(18, 26)) });
+  if (rnd() < 0.5) voids.push({ x: Math.round(r(120, 480)), y: Math.round(r(220, 700)), mass: -+r(2, 3.5).toFixed(1), r: Math.round(r(18, 24)) });
+  const nThrows = rnd() < 0.55 ? 1 : 2;
+  const throws = [];
+  for (let t = 0; t < nThrows; t++) {
+    const k = 2 + Math.floor(rnd() * 2);
+    const fracs = Array.from({ length: k }, (_, i) => +(0.15 + (0.7 * (i + 0.5 * rnd())) / k).toFixed(3));
+    throws.push({ deg: Math.round(r(205, 335)), power: +r(0.05, 0.95).toFixed(2), fracs });
+  }
+  const base = { pad, giants, voids };
+  // keep the bodies apart from each other and from the pad before placing stars
+  const bodies = [...giants, ...voids];
+  for (let i = 0; i < bodies.length; i++) {
+    if (Math.hypot(bodies[i].x - pad.x, bodies[i].y - pad.y) < 160) return null;
+    for (let j = i + 1; j < bodies.length; j++) if (Math.hypot(bodies[i].x - bodies[j].x, bodies[i].y - bodies[j].y) < 150) return null;
+  }
+  const built = buildLevel(base, throws);
+  return built && { ...built, par: throws.length };
+}
+
+/** The Daily Loom level for a date key. Deterministic: the same key always gives the same level. */
+export function dailyLevel(key = dateKey(), maxAttempts = 400) {
+  const rnd = mulberry32(dailySeed(key));
+  const pretty = new Date(`${key}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  for (let a = 0; a < maxAttempts; a++) {
+    const lvl = attempt(rnd);
+    if (lvl) {
+      return {
+        ...lvl,
+        id: `daily-${key}`,
+        name: `Daily Loom · ${pretty}`,
+        hint: 'Today’s loom. Same puzzle for everyone; a new one tomorrow.',
+        launches: lvl.par + 2,
+        daily: key,
+        attempts: a + 1,
+      };
+    }
+  }
+  return { id: `daily-${key}`, name: `Daily Loom · ${pretty}`, hint: 'Today’s loom.', ...FALLBACK, launches: 3, par: 1, daily: key, attempts: maxAttempts, fallback: true };
+}
+
+/** Text a player can paste to share a Daily Loom result (no links, no tracking). */
+export function shareText(key, rating, score, launchesUsed) {
+  const marks = '✦'.repeat(rating) + '·'.repeat(3 - rating);
+  return `Starloom Daily Loom ${key}\n${marks} ${score.toLocaleString('en-US')} pts in ${launchesUsed} ${launchesUsed === 1 ? 'throw' : 'throws'}`;
+}
