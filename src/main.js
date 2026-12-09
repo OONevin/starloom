@@ -1,0 +1,331 @@
+// Entry point: wires the pure game core to the renderer, input, audio and DOM overlay.
+import { createGame, PHASE } from './core/game.js';
+import { DT } from './core/physics.js';
+import { dragToVelocity, aimToVelocity } from './core/aim.js';
+import { createProgress } from './core/progress.js';
+import { mulberry32 } from './core/rng.js';
+import { LEVELS } from './levels/levels.js';
+import { createRenderer } from './render/renderer.js';
+import { createParticles, createShake } from './render/particles.js';
+import { attachPointerAim, attachKeyboard } from './input/input.js';
+import { createAudio } from './audio/audio.js';
+import { createUI } from './ui/ui.js';
+import { reasonText } from './ui/text.js';
+
+const MAX_STEPS_PER_FRAME = 24;
+const KEY_TURN = 1.6; // radians per second
+const KEY_POWER = 0.7; // power per second
+
+const canvas = document.getElementById('stage');
+const renderer = createRenderer(canvas);
+const ui = createUI();
+const audio = createAudio();
+const storage = (() => {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+})();
+const progress = createProgress(storage);
+const rng = mulberry32(2026);
+
+const fx = {
+  particles: createParticles(rng),
+  shake: createShake(rng),
+  popups: [],
+  litAt: new Map(),
+  threadAt: new Map(),
+  fadingTrail: [],
+  aim: null,
+};
+
+const state = {
+  mode: 'title', // title | levels | play | result
+  levelIndex: 0,
+  game: null,
+  kb: { angle: -Math.PI / 2, power: 0.35, used: false },
+  dragging: false,
+  pendingPanel: 0,
+};
+
+let time = 0;
+let acc = 0;
+let last = performance.now();
+
+audio.setMuted(progress.muted);
+ui.setMuted(progress.muted);
+
+function resetFx() {
+  fx.particles.clear();
+  fx.popups.length = 0;
+  fx.litAt.clear();
+  fx.threadAt.clear();
+  fx.fadingTrail = [];
+  fx.aim = null;
+}
+
+function startLevel(i) {
+  state.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, i));
+  const lvl = LEVELS[state.levelIndex];
+  state.game = createGame(lvl);
+  state.mode = 'play';
+  state.kb = { angle: -Math.PI / 2, power: 0.35, used: false };
+  clearTimeout(state.pendingPanel);
+  resetFx();
+  ui.show(null);
+  ui.hud(true);
+  ui.setLevel(state.levelIndex, lvl.name);
+  updateStats();
+  ui.toast(lvl.hint, 4200);
+}
+
+function restart() {
+  if (!state.game) return;
+  clearTimeout(state.pendingPanel);
+  pointer.cancel();
+  state.game.restart();
+  resetFx();
+  state.mode = 'play';
+  ui.show(null);
+  updateStats();
+}
+
+function updateStats() {
+  const g = state.game;
+  if (g) ui.setStats(g.launchesLeft(), g.level.launches, g.score);
+}
+
+function openLevels() {
+  state.mode = 'levels';
+  pointer.cancel();
+  clearTimeout(state.pendingPanel);
+  ui.renderLevels(LEVELS, progress, (i) => {
+    audio.ensure();
+    audio.click();
+    startLevel(i);
+  });
+  ui.show('screen-levels');
+}
+
+function canAim() {
+  return state.mode === 'play' && state.game?.phase === PHASE.AIMING;
+}
+
+function setAim(v) {
+  fx.aim = v ? { ...v, preview: state.game.preview(v.vx, v.vy) } : null;
+}
+
+function launch(v) {
+  if (v && canAim()) state.game.launch(v.vx, v.vy);
+  fx.aim = null;
+}
+
+const pointer = attachPointerAim(canvas, {
+  getScale: () => renderer.view.scale,
+  enabled: canAim,
+  onStart() {
+    audio.ensure();
+    state.dragging = true;
+  },
+  onAim(dx, dy) {
+    setAim(dragToVelocity(dx, dy));
+  },
+  onRelease(dx, dy) {
+    state.dragging = false;
+    launch(dragToVelocity(dx, dy));
+  },
+  onCancel() {
+    state.dragging = false;
+    fx.aim = null;
+  },
+});
+
+const keyboard = attachKeyboard(window, (code, e) => {
+  audio.ensure();
+  if (code === 'KeyM') return toggleMute();
+  if (state.mode === 'play' || state.mode === 'result') {
+    if (code === 'KeyR') return restart();
+  }
+  if (state.mode === 'play' && canAim()) {
+    if (code === 'Space') {
+      e.preventDefault();
+      if (!state.kb.used) {
+        state.kb.used = true;
+        setAim(aimToVelocity(state.kb.angle, state.kb.power));
+        return;
+      }
+      return launch(aimToVelocity(state.kb.angle, state.kb.power));
+    }
+    if (code.startsWith('Arrow')) {
+      e.preventDefault();
+      state.kb.used = true;
+    }
+  }
+  if (state.mode === 'result' && code === 'Enter') {
+    const next = document.getElementById('btn-next');
+    (next.hidden ? document.getElementById('btn-retry') : next).click();
+    e.preventDefault();
+  }
+  if (code === 'Escape' && state.mode === 'play') openLevels();
+});
+
+function toggleMute() {
+  const m = !audio.muted;
+  audio.setMuted(m);
+  progress.setMuted(m);
+  ui.setMuted(m);
+}
+
+function handleKeyboardAim(dt) {
+  if (!canAim() || !state.kb.used || state.dragging) return;
+  const h = keyboard.held;
+  let changed = false;
+  if (h.has('ArrowLeft')) (state.kb.angle -= KEY_TURN * dt), (changed = true);
+  if (h.has('ArrowRight')) (state.kb.angle += KEY_TURN * dt), (changed = true);
+  if (h.has('ArrowUp')) (state.kb.power = Math.min(1, state.kb.power + KEY_POWER * dt)), (changed = true);
+  if (h.has('ArrowDown')) (state.kb.power = Math.max(0, state.kb.power - KEY_POWER * dt)), (changed = true);
+  if (changed || !fx.aim) setAim(aimToVelocity(state.kb.angle, state.kb.power));
+}
+
+function popup(x, y, text, color) {
+  fx.popups.push({ x, y, text, color, age: 0, life: 1.1 });
+}
+
+function handleEvents() {
+  const g = state.game;
+  if (!g) return;
+  for (const e of g.drainEvents()) {
+    switch (e.type) {
+      case 'launch': {
+        const p = g.level.pad;
+        const power = Math.min(1, Math.hypot(e.vx, e.vy) / 660);
+        audio.launch(power);
+        fx.particles.burst(p.x, p.y, { count: 14, speed: 120, life: 0.5, color: '#9cf0ff', dir: Math.atan2(-e.vy, -e.vx), spread: 1.2 });
+        fx.fadingTrail = [];
+        updateStats();
+        break;
+      }
+      case 'light':
+        fx.litAt.set(e.index, time);
+        if (e.from !== -1) fx.threadAt.set(`${e.from}-${e.index}`, time);
+        fx.particles.burst(e.x, e.y, { count: 26 + e.chain * 6, speed: 170 + e.chain * 25, life: 0.9, color: '#ffe3a0' });
+        popup(e.x, e.y, `+${e.points}`);
+        audio.chime(e.chain);
+        updateStats();
+        break;
+      case 'throwEnd':
+        fx.fadingTrail = g.trail.slice();
+        if (e.reason === 'giant' || e.reason === 'void') {
+          fx.particles.burst(e.x, e.y, { count: 40, speed: 220, life: 0.7, color: e.reason === 'void' ? '#b77bff' : '#ff9a5c' });
+          fx.shake.add(10);
+          audio.crash();
+        } else {
+          audio.fizzle();
+        }
+        if (g.phase === PHASE.AIMING) ui.toast(`${reasonText(e.reason)} ${g.launchesLeft()} ${g.launchesLeft() === 1 ? 'launch' : 'launches'} left.`, 2200);
+        updateStats();
+        break;
+      case 'win': {
+        fx.particles.burst(e.x, e.y, { count: 90, speed: 320, life: 1.4, color: '#fff1c4' });
+        for (const s of g.level.stars) fx.particles.burst(s.x, s.y, { count: 12, speed: 140, life: 1.1, color: '#ffd27a' });
+        audio.win();
+        const improved = progress.record(g.level.id, e.score, e.rating);
+        updateStats();
+        state.mode = 'result';
+        const isLast = state.levelIndex === LEVELS.length - 1;
+        state.pendingPanel = setTimeout(() => {
+          ui.showResult({ won: true, result: g.result, par: g.level.par, isLast, best: improved ? null : progress.get(g.level.id) });
+        }, 1100);
+        break;
+      }
+      case 'lose':
+        audio.lose();
+        state.mode = 'result';
+        state.pendingPanel = setTimeout(() => {
+          ui.showResult({ won: false, result: null, lit: e.lit, total: e.total, par: g.level.par, isLast: false });
+        }, 900);
+        break;
+      default:
+        break;
+    }
+  }
+}
+
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  time += dt;
+  const g = state.game;
+  if (g && (state.mode === 'play' || state.mode === 'result')) {
+    acc += dt;
+    let n = 0;
+    while (acc >= DT && n < MAX_STEPS_PER_FRAME) {
+      g.tick();
+      acc -= DT;
+      n++;
+    }
+    if (n === MAX_STEPS_PER_FRAME) acc = 0;
+    handleEvents();
+    handleKeyboardAim(dt);
+  }
+  fx.particles.update(dt);
+  fx.shake.update(dt);
+  for (let i = fx.popups.length - 1; i >= 0; i--) {
+    fx.popups[i].age += dt;
+    if (fx.popups[i].age >= fx.popups[i].life) fx.popups.splice(i, 1);
+  }
+  if (fx.fadingTrail.length) fx.fadingTrail.splice(0, Math.max(1, Math.round(dt * 120)));
+  renderer.draw(g, fx, time);
+  requestAnimationFrame(frame);
+}
+
+// Buttons
+const on = (id, fn) =>
+  document.getElementById(id).addEventListener('click', () => {
+    audio.ensure();
+    audio.click();
+    fn();
+  });
+on('btn-play', () => {
+  const firstOpen = LEVELS.findIndex((l) => !progress.isComplete(l.id));
+  startLevel(firstOpen === -1 ? 0 : firstOpen);
+});
+on('btn-levels', openLevels);
+on('btn-levels-back', () => {
+  if (state.game) {
+    state.mode = 'play';
+    ui.show(null);
+  } else {
+    state.mode = 'title';
+    ui.show('screen-title');
+  }
+});
+on('btn-menu', openLevels);
+on('btn-restart', restart);
+on('btn-mute', toggleMute);
+on('btn-retry', restart);
+on('btn-next', () => startLevel(state.levelIndex + 1));
+on('btn-result-levels', openLevels);
+
+window.addEventListener('resize', () => renderer.resize());
+renderer.resize();
+requestAnimationFrame((t) => {
+  last = t;
+  frame(t);
+});
+
+// Test hook for the headless browser smoke check (scripts/smoke.py). Only present with ?test in the URL.
+if (new URLSearchParams(location.search).has('test')) {
+  window.starloom = {
+    levels: LEVELS,
+    get state() {
+      const g = state.game;
+      return g && { mode: state.mode, phase: g.phase, lit: g.litCount(), score: g.score, launchesLeft: g.launchesLeft(), level: g.level.id };
+    },
+    start: startLevel,
+    launch: (vx, vy) => launch({ vx, vy }),
+    restart,
+    view: () => renderer.view,
+  };
+}

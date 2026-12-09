@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05071a" />
+    <meta name="description" content="Starloom: fling a shuttle of light through gravity and thread every star." />
+    <title>Starloom</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2305071a'/%3E%3Cpath d='M16 5l2.4 8.6L27 16l-8.6 2.4L16 27l-2.4-8.6L5 16l8.6-2.4z' fill='%23ffe6a8'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Starloom play area. Drag back and release to throw."></canvas>
+
+    <header id="hud" class="hud" hidden>
+      <button id="btn-menu" class="icon-btn" aria-label="Level select">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <div class="hud-level"><span id="hud-num"></span><strong id="hud-name"></strong></div>
+      <div class="hud-stats">
+        <span id="hud-launches" class="pips" aria-label="Launches left"></span>
+        <span id="hud-score" class="score" aria-label="Score">0</span>
+      </div>
+      <button id="btn-restart" class="icon-btn" aria-label="Restart level (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" /></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" aria-label="Mute sound (M)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9z" /><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /><path class="slash" d="M16 9l6 6M22 9l-6 6" /></svg>
+      </button>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section id="screen-title" class="screen">
+      <div class="card title-card">
+        <h1 class="logo">Starloom</h1>
+        <p class="tagline">Fling a shuttle of light through gravity.<br />Thread every star.</p>
+        <div class="row">
+          <button id="btn-play" class="btn primary">Play</button>
+          <button id="btn-levels" class="btn">Levels</button>
+        </div>
+        <ul class="controls">
+          <li><b>Drag back</b> anywhere and <b>release</b> to throw</li>
+          <li><b>Graze</b> stars to light them, avoid giants' cores and voids</li>
+          <li>Keys: <kbd>←</kbd><kbd>→</kbd> aim, <kbd>↑</kbd><kbd>↓</kbd> power, <kbd>Space</kbd> throw, <kbd>R</kbd> restart, <kbd>M</kbd> mute</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="screen-levels" class="screen" hidden>
+      <div class="card">
+        <h2>Choose a level</h2>
+        <ol id="level-grid" class="level-grid"></ol>
+        <button id="btn-levels-back" class="btn ghost">Back</button>
+      </div>
+    </section>
+
+    <section id="panel-result" class="screen panel" hidden>
+      <div class="card result-card">
+        <h2 id="result-title"></h2>
+        <p id="result-marks" class="marks" aria-hidden="true"></p>
+        <p id="result-sub" class="sub"></p>
+        <dl id="result-lines" class="lines"></dl>
+        <p id="result-note" class="note"></p>
+        <div class="row">
+          <button id="btn-next" class="btn primary">Next level</button>
+          <button id="btn-retry" class="btn">Retry</button>
+          <button id="btn-result-levels" class="btn ghost">Levels</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript><p class="noscript">Starloom needs JavaScript to run.</p></noscript>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
