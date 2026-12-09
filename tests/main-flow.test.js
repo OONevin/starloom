@@ -29,7 +29,8 @@ function run(ms) {
   }
 }
 
-async function boot({ storage } = {}) {
+async function boot({ storage, reducedMotion = false } = {}) {
+  window.matchMedia = (q) => ({ matches: reducedMotion && /reduced-motion/.test(q), media: q, addEventListener() {}, removeEventListener() {} });
   vi.resetModules();
   vi.useFakeTimers();
   document.body.innerHTML = body;
@@ -39,7 +40,6 @@ async function boot({ storage } = {}) {
   clock = 0;
   globalThis.requestAnimationFrame = (cb) => frames.push(cb);
   window.HTMLCanvasElement.prototype.getContext = () => fakeContext();
-  window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   await import('../src/main.js');
   run(32);
   return window.starloom;
@@ -216,5 +216,25 @@ describe('main.js flows', () => {
     window.dispatchEvent(new window.KeyboardEvent('keydown', { code: 'KeyM' }));
     expect($('btn-mute').getAttribute('aria-pressed')).toBe('true');
     expect(window.localStorage.getItem('starloom.progress.v1')).toContain('"muted":true');
+  });
+});
+
+describe('reduced motion (R-09)', () => {
+  afterEach(() => vi.useRealTimers());
+  it('cuts the launch and win bursts down when the system asks for reduced motion', async () => {
+    const normal = await boot();
+    normal.start(0);
+    run(300);
+    normal.launch(0, -300);
+    run(16);
+    const normalLaunch = normal.particles();
+    const reduced = await boot({ reducedMotion: true });
+    reduced.start(0);
+    run(300);
+    reduced.launch(0, -300);
+    run(16);
+    const reducedLaunch = reduced.particles();
+    expect(normalLaunch).toBe(14);
+    expect(reducedLaunch).toBe(5);
   });
 });

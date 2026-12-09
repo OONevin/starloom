@@ -200,3 +200,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
   .level-grid .daily-tile .n { display: inline; }
   .card { padding: 8px 12px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

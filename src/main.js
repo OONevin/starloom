@@ -31,6 +31,16 @@ const storage = (() => {
 const progress = createProgress(storage);
 const rng = mulberry32(2026);
 
+// R-09: honour prefers-reduced-motion: no shake, fewer particles, no drifting dashes or pulses
+const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const motion = { reduced: !!motionQuery?.matches };
+renderer.setReducedMotion(motion.reduced);
+motionQuery?.addEventListener?.('change', (e) => {
+  motion.reduced = e.matches;
+  renderer.setReducedMotion(e.matches);
+});
+const burstCount = (n) => (motion.reduced ? Math.max(3, Math.round(n * 0.35)) : n);
+
 const fx = {
   particles: createParticles(rng),
   shake: createShake(rng),
@@ -234,7 +244,7 @@ function handleEvents() {
         const p = g.level.pad;
         const power = Math.min(1, Math.hypot(e.vx, e.vy) / 660);
         audio.launch(power);
-        fx.particles.burst(p.x, p.y, { count: 14, speed: 120, life: 0.5, color: '#9cf0ff', dir: Math.atan2(-e.vy, -e.vx), spread: 1.2 });
+        fx.particles.burst(p.x, p.y, { count: burstCount(14), speed: 120, life: 0.5, color: '#9cf0ff', dir: Math.atan2(-e.vy, -e.vx), spread: 1.2 });
         fx.fadingTrail = [];
         updateStats();
         break;
@@ -242,7 +252,7 @@ function handleEvents() {
       case 'light':
         fx.litAt.set(e.index, time);
         if (e.from !== -1) fx.threadAt.set(`${e.from}-${e.index}`, time);
-        fx.particles.burst(e.x, e.y, { count: 26 + e.chain * 6, speed: 170 + e.chain * 25, life: 0.9, color: '#ffe3a0' });
+        fx.particles.burst(e.x, e.y, { count: burstCount(26 + e.chain * 6), speed: 170 + e.chain * 25, life: 0.9, color: '#ffe3a0' });
         popup(e.x, e.y, `+${e.points}`);
         audio.chime(e.chain);
         updateStats();
@@ -250,8 +260,8 @@ function handleEvents() {
       case 'throwEnd':
         fx.fadingTrail = g.trail.slice();
         if (e.reason === 'giant' || e.reason === 'void') {
-          fx.particles.burst(e.x, e.y, { count: 40, speed: 220, life: 0.7, color: e.reason === 'void' ? '#b77bff' : '#ff9a5c' });
-          fx.shake.add(10);
+          fx.particles.burst(e.x, e.y, { count: burstCount(40), speed: 220, life: 0.7, color: e.reason === 'void' ? '#b77bff' : '#ff9a5c' });
+          if (!motion.reduced) fx.shake.add(10);
           audio.crash();
         } else {
           audio.fizzle();
@@ -260,8 +270,8 @@ function handleEvents() {
         updateStats();
         break;
       case 'win': {
-        fx.particles.burst(e.x, e.y, { count: 90, speed: 320, life: 1.4, color: '#fff1c4' });
-        for (const s of g.level.stars) fx.particles.burst(s.x, s.y, { count: 12, speed: 140, life: 1.1, color: '#ffd27a' });
+        fx.particles.burst(e.x, e.y, { count: burstCount(90), speed: 320, life: 1.4, color: '#fff1c4' });
+        for (const s of g.level.stars) fx.particles.burst(s.x, s.y, { count: burstCount(12), speed: 140, life: 1.1, color: '#ffd27a' });
         audio.win();
         const improved = progress.record(g.level.id, e.score, e.rating);
         updateStats();
@@ -369,6 +379,7 @@ if (new URLSearchParams(location.search).has('test')) {
       const g = state.game;
       return g && { mode: state.mode, phase: g.phase, lit: g.litCount(), score: g.score, launchesLeft: g.launchesLeft(), level: g.level.id };
     },
+    particles: () => fx.particles.list.length,
     start: startLevel,
     startDaily,
     daily: (key) => dailyLevel(key),

@@ -16,6 +16,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
   let sky = null;
   let twinkles = [];
   let view = { scale: 1, ox: 0, oy: 0 };
+  let reduced = false; // R-09: prefers-reduced-motion
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -47,7 +48,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.strokeStyle = 'rgba(140,160,255,0.10)';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 10]);
-    ctx.lineDashOffset = -t * 6;
+    ctx.lineDashOffset = reduced ? 0 : -t * 6;
     ctx.strokeRect(0, 0, WORLD.w, WORLD.h);
     ctx.restore();
   }
@@ -59,7 +60,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
       ctx.strokeStyle = `rgba(255,180,100,${0.06 / i})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r * (1.8 + i * 1.1 + 0.15 * Math.sin(t * 1.2 + i)), 0, TAU);
+      ctx.arc(b.x, b.y, b.r * (1.8 + i * 1.1 + (reduced ? 0 : 0.15 * Math.sin(t * 1.2 + i))), 0, TAU);
       ctx.stroke();
     }
     const g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.1, b.x, b.y, b.r);
@@ -80,9 +81,9 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.strokeStyle = 'rgba(190,120,255,0.45)';
     ctx.lineWidth = 1.5;
     for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * TAU + t * 0.3;
-      const d = b.r * (1.5 + ((t * 0.8 + i / 8) % 1) * 1.4);
-      ctx.globalAlpha = 1 - ((t * 0.8 + i / 8) % 1);
+      const a = (i / 8) * TAU + (reduced ? 0 : t * 0.3);
+      const d = b.r * (1.5 + (((reduced ? 0 : t) * 0.8 + i / 8) % 1) * 1.4);
+      ctx.globalAlpha = 1 - (((reduced ? 0 : t) * 0.8 + i / 8) % 1);
       ctx.beginPath();
       ctx.moveTo(Math.cos(a - 0.12) * d, Math.sin(a - 0.12) * d);
       ctx.lineTo(Math.cos(a) * (d + 6), Math.sin(a) * (d + 6));
@@ -97,7 +98,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.strokeStyle = '#a96bff';
     ctx.lineWidth = 2;
     ctx.setLineDash([4, 5]);
-    ctx.lineDashOffset = t * 12;
+    ctx.lineDashOffset = reduced ? 0 : t * 12;
     ctx.beginPath();
     ctx.arc(0, 0, b.r, 0, TAU);
     ctx.stroke();
@@ -105,13 +106,14 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
   }
 
   function drawStar(s, i, lit, litAt, t) {
-    const pulse = 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.7);
+    const pulse = reduced ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.7);
     if (!lit) {
       ctx.save();
-      ctx.strokeStyle = `rgba(160,190,255,${0.16 + 0.1 * pulse})`;
+      // R-10: the link ring is the gameplay target, so it is drawn clearly (was alpha 0.16-0.26, 1.2 px)
+      ctx.strokeStyle = `rgba(175,205,255,${0.45 + 0.1 * pulse})`;
       ctx.setLineDash([3, 6]);
-      ctx.lineDashOffset = -t * 8;
-      ctx.lineWidth = 1.2;
+      ctx.lineDashOffset = reduced ? 0 : -t * 8;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.link, 0, TAU);
       ctx.stroke();
@@ -133,7 +135,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     // four-point sparkle
     ctx.save();
     ctx.translate(s.x, s.y);
-    ctx.rotate(t * 0.4 + i);
+    ctx.rotate((reduced ? 0 : t) * 0.4 + i);
     ctx.fillStyle = 'rgba(255,240,200,0.85)';
     const L = s.r * 1.6 * pop;
     for (let k = 0; k < 4; k++) {
@@ -186,7 +188,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.strokeStyle = ready ? 'rgba(120,230,255,0.8)' : 'rgba(120,230,255,0.3)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 14 + (ready ? 2 * Math.sin(t * 4) : 0), 0, TAU);
+    ctx.arc(p.x, p.y, 14 + (ready && !reduced ? 2 * Math.sin(t * 4) : 0), 0, TAU);
     ctx.stroke();
     ctx.restore();
     if (ready) drawShuttle(p.x, p.y, t);
@@ -268,7 +270,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
       const k = 1 - i / pts.length;
       ctx.fillStyle = `rgba(200,245,255,${0.12 + 0.73 * k * k})`;
       ctx.beginPath();
-      ctx.arc(pts[i].x, pts[i].y, 1.2 + 2 * k + (i % 3 === Math.floor(t * 8) % 3 ? 0.8 : 0), 0, TAU);
+      ctx.arc(pts[i].x, pts[i].y, 1.2 + 2 * k + (!reduced && i % 3 === Math.floor(t * 8) % 3 ? 0.8 : 0), 0, TAU);
       ctx.fill();
     }
     ctx.restore();
@@ -308,7 +310,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (sky) ctx.drawImage(sky, 0, 0, cssW, cssH);
     for (const s of twinkles) {
-      ctx.globalAlpha = 0.3 + 0.7 * Math.max(0, Math.sin(t * s.speed + s.phase));
+      ctx.globalAlpha = reduced ? 0.65 : 0.3 + 0.7 * Math.max(0, Math.sin(t * s.speed + s.phase));
       ctx.fillStyle = '#dfe8ff';
       ctx.fillRect(s.x, s.y, s.size, s.size);
     }
@@ -331,5 +333,5 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     drawPopups(fx.popups, sh);
   }
 
-  return { resize, draw, screenToWorld, get view() { return view; } };
+  return { setReducedMotion: (on) => { reduced = !!on; }, resize, draw, screenToWorld, get view() { return view; } };
 }
