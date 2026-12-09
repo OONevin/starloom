@@ -1,7 +1,7 @@
-import { LEVELS } from '/workspace/starloom/src/levels/levels.js';
-import { createGame } from '/workspace/starloom/src/core/game.js';
-import { aimToVelocity } from '/workspace/starloom/src/core/aim.js';
-import { normalizeLevel } from '/workspace/starloom/src/core/level.js';
+import { LEVELS } from '../../../src/levels/levels.js';
+import { createGame } from '../../../src/core/game.js';
+import { aimToVelocity } from '../../../src/core/aim.js';
+import { normalizeLevel } from '../../../src/core/level.js';
 const l=LEVELS[0]; const n=normalizeLevel(l);
 console.log('star r/link', n.stars.map(s=>[s.r,s.link]));
 const v=aimToVelocity(278*Math.PI/180,0.95); const g=createGame(l);

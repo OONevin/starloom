@@ -1,6 +1,6 @@
-import { LEVELS } from '/workspace/starloom/src/levels/levels.js';
-import { createGame } from '/workspace/starloom/src/core/game.js';
-import { aimToVelocity } from '/workspace/starloom/src/core/aim.js';
+import { LEVELS } from '../../../src/levels/levels.js';
+import { createGame } from '../../../src/core/game.js';
+import { aimToVelocity } from '../../../src/core/aim.js';
 // compare preview (0.5s) vs actual trajectory for each level's witness first throw, and dense scan for mismatch
 let mism=0,total=0, worst=0; const bad=[];
 for (const l of LEVELS) {

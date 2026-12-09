@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from playwright.sync_api import sync_playwright
@@ -79,4 +80,4 @@ try:
     b.close()
 finally: srv.terminate()
 log['external']=[u for u in log['requests'] if not u.startswith(URL)]; del log['requests']
-print(json.dumps(log,indent=1)); json.dump(log,open('/workspace/starloom/docs/review/data/phone.json','w'),indent=1)
+print(json.dumps(log,indent=1)); json.dump(log,open(str(Path(__file__).resolve().parent.parent/'data/phone.json'),'w'),indent=1)

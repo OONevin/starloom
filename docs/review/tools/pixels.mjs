@@ -1,6 +1,6 @@
-import { LEVELS } from '/workspace/starloom/src/levels/levels.js';
-import { createGame, PHASE } from '/workspace/starloom/src/core/game.js';
-import { dragToVelocity, MAX_DRAG, MIN_DRAG } from '/workspace/starloom/src/core/aim.js';
+import { LEVELS } from '../../../src/levels/levels.js';
+import { createGame, PHASE } from '../../../src/core/game.js';
+import { dragToVelocity, MAX_DRAG, MIN_DRAG } from '../../../src/core/aim.js';
 for (const scale of [0.6305, 0.667]) {
   console.log('scale', scale);
   for (const l of LEVELS.filter(l=>l.par===1)) {

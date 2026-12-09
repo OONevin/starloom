@@ -1,6 +1,6 @@
-import { LEVELS } from '/workspace/starloom/src/levels/levels.js';
-import { solve, sampleThrows } from '/workspace/starloom/tests/solver.js';
-import { dailyLevel } from '/workspace/starloom/src/core/daily.js';
+import { LEVELS } from '../../../src/levels/levels.js';
+import { solve, sampleThrows } from '../../../tests/solver.js';
+import { dailyLevel } from '../../../src/core/daily.js';
 const out = [];
 function analyse(l, step=1, pstep=0.02) {
   const t0 = Date.now();

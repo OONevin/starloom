@@ -1,6 +1,6 @@
 import math, time, json, subprocess, os
 from pathlib import Path
-ROOT = Path('/workspace/starloom')
+ROOT = Path(__file__).resolve().parents[3]
 SHOTS = ROOT / 'docs' / 'review'
 PORT = 8811
 URL = f'http://localhost:{PORT}/'

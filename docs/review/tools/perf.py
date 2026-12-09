@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import statistics
@@ -34,4 +35,4 @@ try:
       cdp.send('Emulation.setCPUThrottlingRate',{'rate':1}); c.close()
     b.close()
 finally: srv.terminate()
-print(json.dumps(res,indent=1)); json.dump(res,open('/workspace/starloom/docs/review/data/perf.json','w'),indent=1)
+print(json.dumps(res,indent=1)); json.dump(res,open(str(Path(__file__).resolve().parent.parent/'data/perf.json'),'w'),indent=1)

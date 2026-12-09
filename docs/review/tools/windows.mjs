@@ -1,6 +1,6 @@
-import { LEVELS } from '/workspace/starloom/src/levels/levels.js';
-import { createGame, PHASE } from '/workspace/starloom/src/core/game.js';
-import { aimToVelocity } from '/workspace/starloom/src/core/aim.js';
+import { LEVELS } from '../../../src/levels/levels.js';
+import { createGame, PHASE } from '../../../src/core/game.js';
+import { aimToVelocity } from '../../../src/core/aim.js';
 function throwsWin(l, seq){ const g=createGame(l); for(const t of seq){ const v=aimToVelocity(t.deg*Math.PI/180,t.power); g.launch(v.vx,v.vy); g.runThrow(); } return g.phase===PHASE.WON; }
 for (const l of LEVELS) {
   // vary each throw index individually around the witness
