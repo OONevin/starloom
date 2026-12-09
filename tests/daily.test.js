@@ -3,6 +3,9 @@ import { dailyLevel, dateKey, dailySeed, shareText } from '../src/core/daily.js'
 import { normalizeLevel } from '../src/core/level.js';
 import { replay, spacing } from '../src/core/weave.js';
 import { WORLD } from '../src/core/physics.js';
+import { assess } from '../src/core/solver.js';
+import { MAX_ONE_THROW_SHARE } from '../src/core/daily.js';
+import { solve } from './solver.js';
 
 // 120 consecutive days starting 2027-01-01
 const KEYS = Array.from({ length: 120 }, (_, i) => dateKey(new Date(2027, 0, 1 + i)));
@@ -20,7 +23,7 @@ describe('dateKey', () => {
 
 describe('dailyLevel', () => {
   it('is deterministic for a date', () => {
-    expect(dailyLevel('2027-03-14')).toEqual(dailyLevel('2027-03-14'));
+    expect(JSON.parse(JSON.stringify(dailyLevel('2027-03-14')))).toEqual(JSON.parse(JSON.stringify(dailyLevel('2027-03-14', 800))));
   });
   it('differs between days', () => {
     const layouts = new Set(KEYS.slice(0, 30).map((k) => JSON.stringify(dailyLevel(k).stars)));
@@ -49,9 +52,36 @@ describe('dailyLevel', () => {
       expect(s.x).toBeLessThanOrEqual(WORLD.w - 40);
     }
   });
-  it('mixes one-throw and two-throw days', () => {
-    const pars = new Set(KEYS.map((k) => dailyLevel(k).par));
-    expect(pars).toEqual(new Set([1, 2]));
+  it('keeps the days hard: most days need 2+ throws and have 4-9 stars (R-05)', () => {
+    const ls = KEYS.map((k) => dailyLevel(k));
+    const count = (f) => ls.filter(f).length;
+    expect(count((l) => l.par >= 2)).toBeGreaterThanOrEqual(KEYS.length * 0.6);
+    expect(count((l) => l.par === 1)).toBeGreaterThanOrEqual(KEYS.length * 0.15); // still some easy days
+    expect(count((l) => l.par === 3)).toBeGreaterThanOrEqual(8);
+    for (const l of ls) {
+      expect(l.stars.length).toBeGreaterThanOrEqual(4);
+      expect(l.stars.length).toBeLessThanOrEqual(9);
+      expect(l.launches).toBe(l.par + 2);
+    }
+    const stars = ls.reduce((a, l) => a + l.stars.length, 0) / ls.length;
+    expect(stars).toBeGreaterThanOrEqual(5.5); // the old generator averaged about 3
+  }, 60000);
+  it('rejects par-1 days that a lucky throw can win (coarse grid)', () => {
+    for (const k of KEYS.filter((_, i) => i % 6 === 0)) {
+      const l = dailyLevel(k);
+      if (l.par === 1) expect(assess(l).oneThrowShare).toBeLessThanOrEqual(MAX_ONE_THROW_SHARE);
+    }
+  }, 60000);
+  it('has no cheaper solution than par on an independent, finer grid (every 8th day)', () => {
+    for (const k of KEYS.filter((_, i) => i % 8 === 0)) {
+      const l = dailyLevel(k);
+      const r = solve(l, { angleStepDeg: 1, powerStep: 0.025 });
+      expect(r.min, k).toBe(l.par);
+      if (l.par === 1) expect(r.oneThrowCount / (r.samples * 41), k).toBeLessThan(0.04);
+    }
+  }, 120000);
+  it('returns the identical object when asked again (the answer is cached)', () => {
+    expect(dailyLevel('2027-02-02')).toBe(dailyLevel('2027-02-02'));
   });
   it('falls back to a safe level if no layout passes within the attempt budget', () => {
     const l = dailyLevel('2027-01-05', 0);
