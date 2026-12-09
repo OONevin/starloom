@@ -29,13 +29,13 @@ Rendering, input and audio only read the game state and the event list that `gam
 | # | Milestone | Status |
 | --- | --- | --- |
 | M0 | PRD and plan | done (session 1) |
-| M1 | Core physics, lighting, scoring, state machine + unit tests | planned |
-| M2 | Canvas renderer, pointer + keyboard input, procedural audio | planned |
-| M3 | Levels: 4 of 12 shipped, solver-verified; Daily Loom | planned |
-| M4 | Polish: particles, trail, threads, screens, saved progress | planned |
-| M5 | Mobile polish (390×844, touch) | planned |
-| M6 | Independent review agent pass and fix round | planned |
-| M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | planned |
+| M1 | Core physics, lighting, scoring, state machine + unit tests | done (session 1) |
+| M2 | Canvas renderer, pointer + keyboard input, procedural audio | done (session 1) |
+| M3 | Levels: 4 of 12 shipped, solver-verified; Daily Loom | partial: 4 levels (session 1); levels 5–12 and Daily Loom in session 2 |
+| M4 | Polish: particles, trail, threads, screens, saved progress | done for the slice (session 1) |
+| M5 | Mobile polish (390×844, touch) | basic: 390×844 touch smoke test passes (session 1); portrait scaling in session 2 |
+| M6 | Independent review agent pass and fix round | not started (on hold until the entrant says go) |
+| M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | partial: coverage report, smoke report, provenance (session 1); README in session 2; CI and Pages on hold |
 
 ## Test strategy
 - Unit tests for every module in `src/core` (physics determinism, gravity direction, collisions, link detection, scoring, state transitions, restart reset, storage failures).

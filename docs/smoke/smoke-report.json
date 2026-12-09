@@ -1,0 +1,71 @@
+{
+  "desktop": [
+    {
+      "level": "first-light",
+      "phase": "won",
+      "score": 1100,
+      "pick": {
+        "deg": 262,
+        "power": 0.4400000000000001,
+        "neighbours": 25,
+        "dragLen": 82.64000000000001,
+        "count": 449
+      }
+    },
+    {
+      "level": "the-bend",
+      "phase": "won",
+      "score": 1100,
+      "pick": {
+        "deg": 276,
+        "power": 0.18,
+        "neighbours": 25,
+        "dragLen": 42.08,
+        "count": 200
+      }
+    },
+    {
+      "level": "the-void",
+      "phase": "won",
+      "score": 1500,
+      "pick": {
+        "deg": 262,
+        "power": 0.21999999999999997,
+        "neighbours": 25,
+        "dragLen": 48.31999999999999,
+        "count": 431
+      }
+    },
+    {
+      "level": "slingshot",
+      "phase": "won",
+      "score": 1500,
+      "pick": {
+        "deg": 272,
+        "power": 0.14,
+        "neighbours": 24,
+        "dragLen": 35.84,
+        "count": 92
+      }
+    }
+  ],
+  "mobile": {
+    "phase": "won",
+    "scrollWidth": 390,
+    "scrollHeight": 844,
+    "view": {
+      "scale": 0.5254166666666666,
+      "ox": 5.850000000000023,
+      "oy": 260.85
+    }
+  },
+  "errors": [],
+  "restart": {
+    "mode": "play",
+    "phase": "aiming",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 3,
+    "level": "slingshot"
+  }
+}
