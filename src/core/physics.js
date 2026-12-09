@@ -51,15 +51,16 @@ export function hitBody(x, y, bodies) {
 
 /**
  * Predict the path from (x, y) with velocity (vx, vy) for `seconds`.
- * Stops early at a collision or when leaving the play area. Returns sampled points.
+ * `bodies` all pull (or push); only `solids` (default: all of them) end the path. Stops early at a collision or
+ * when leaving the play area. Returns sampled points.
  */
-export function predictPath(x, y, vx, vy, bodies, seconds, sampleEvery = 4) {
+export function predictPath(x, y, vx, vy, bodies, seconds, sampleEvery = 4, solids = bodies) {
   const p = { x, y, vx, vy };
   const steps = Math.max(0, Math.round(seconds / DT));
   const pts = [{ x, y }];
   for (let i = 1; i <= steps; i++) {
     step(p, bodies);
-    if (hitBody(p.x, p.y, bodies) !== -1 || isOutOfBounds(p.x, p.y, 0)) {
+    if (hitBody(p.x, p.y, solids) !== -1 || isOutOfBounds(p.x, p.y, 0)) {
       pts.push({ x: p.x, y: p.y });
       break;
     }

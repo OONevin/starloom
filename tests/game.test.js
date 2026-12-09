@@ -187,3 +187,31 @@ describe('createGame', () => {
     expect(g.preview(...UP).length).toBeGreaterThan(pts.length);
   });
 });
+
+describe('preview matches the real flight (R-07)', () => {
+  const lvl = { id: 'p', pad: { x: 360, y: 640 }, stars: [{ x: 360, y: 400, mass: 0 }, { x: 360, y: 200, mass: 0 }], launches: 1 };
+  it('flies through a star core instead of stopping at it', () => {
+    const g = createGame(lvl);
+    const pts = g.preview(0, -400, 1.5);
+    expect(pts.at(-1).y).toBeLessThan(400); // passed the star at y = 400 (core radius 13)
+    expect(pts.some((p) => Math.abs(p.y - 400) < 13)).toBe(true);
+  });
+  it('still stops at a giant core', () => {
+    const g = createGame({ ...lvl, giants: [{ x: 360, y: 500, mass: 0, r: 20 }] });
+    const pts = g.preview(0, -400, 1.5);
+    expect(pts.at(-1).y).toBeGreaterThan(470);
+  });
+  it('ends at the same place as the real flight on a real level', async () => {
+    const { LEVELS } = await import('../src/levels/levels.js');
+    for (const l of LEVELS.slice(0, 6)) {
+      const g = createGame(l);
+      const v = { vx: 40, vy: -300 };
+      const pts = g.preview(v.vx, v.vy, 0.4);
+      g.launch(v.vx, v.vy);
+      for (let i = 0; i < Math.round(0.4 / (1 / 120)) && g.phase === 'flight'; i++) g.tick();
+      if (g.phase !== 'flight') continue;
+      const last = pts.at(-1);
+      expect(Math.hypot(last.x - g.shuttle.x, last.y - g.shuttle.y)).toBeLessThan(8);
+    }
+  });
+});

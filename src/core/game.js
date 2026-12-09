@@ -71,7 +71,8 @@ export function createGame(rawLevel) {
   };
 
   game.preview = function preview(vx, vy, seconds = PREVIEW_SECONDS) {
-    return predictPath(level.pad.x, level.pad.y, vx, vy, bodies, seconds);
+    // R-07: only giants and voids stop the real shuttle, so only they stop the preview (stars are flown through)
+    return predictPath(level.pad.x, level.pad.y, vx, vy, bodies, seconds, 4, solid);
   };
 
   function lightStar(i) {
