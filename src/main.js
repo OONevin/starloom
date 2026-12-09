@@ -6,11 +6,12 @@ import { createProgress } from './core/progress.js';
 import { mulberry32 } from './core/rng.js';
 import { LEVELS } from './levels/levels.js';
 import { createRenderer } from './render/renderer.js';
-import { createParticles, createShake } from './render/particles.js';
+import { createParticles, createShake, screenVecToWorld } from './render/particles.js';
 import { attachPointerAim, attachKeyboard } from './input/input.js';
 import { createAudio } from './audio/audio.js';
 import { createUI } from './ui/ui.js';
 import { reasonText } from './ui/text.js';
+import { dailyLevel, dateKey, shareText } from './core/daily.js';
 
 const MAX_STEPS_PER_FRAME = 24;
 const KEY_TURN = 1.6; // radians per second
@@ -67,7 +68,18 @@ function resetFx() {
 
 function startLevel(i) {
   state.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, i));
-  const lvl = LEVELS[state.levelIndex];
+  state.daily = null;
+  play(LEVELS[state.levelIndex], state.levelIndex);
+}
+
+function startDaily() {
+  const key = dateKey();
+  state.daily = key;
+  play(dailyLevel(key), -1);
+}
+
+function play(lvl, index) {
+  state.rawLevel = lvl;
   state.game = createGame(lvl);
   state.mode = 'play';
   state.kb = { angle: -Math.PI / 2, power: 0.35, used: false };
@@ -75,7 +87,7 @@ function startLevel(i) {
   resetFx();
   ui.show(null);
   ui.hud(true);
-  ui.setLevel(state.levelIndex, lvl.name);
+  ui.setLevel(index, lvl.name);
   updateStats();
   ui.toast(lvl.hint, 4200);
 }
@@ -129,11 +141,13 @@ const pointer = attachPointerAim(canvas, {
     state.dragging = true;
   },
   onAim(dx, dy) {
-    setAim(dragToVelocity(dx, dy));
+    const w = screenVecToWorld(renderer.view, dx, dy);
+    setAim(dragToVelocity(w.x, w.y));
   },
   onRelease(dx, dy) {
     state.dragging = false;
-    launch(dragToVelocity(dx, dy));
+    const w = screenVecToWorld(renderer.view, dx, dy);
+    launch(dragToVelocity(w.x, w.y));
   },
   onCancel() {
     state.dragging = false;
@@ -233,9 +247,10 @@ function handleEvents() {
         const improved = progress.record(g.level.id, e.score, e.rating);
         updateStats();
         state.mode = 'result';
-        const isLast = state.levelIndex === LEVELS.length - 1;
+        const isLast = !state.daily && state.levelIndex === LEVELS.length - 1;
+        const share = state.daily ? shareText(state.daily, e.rating, e.score, e.launchesUsed) : null;
         state.pendingPanel = setTimeout(() => {
-          ui.showResult({ won: true, result: g.result, par: g.level.par, isLast, best: improved ? null : progress.get(g.level.id) });
+          ui.showResult({ won: true, result: g.result, par: g.level.par, isLast, best: improved ? null : progress.get(g.level.id), share });
         }, 1100);
         break;
       }
@@ -292,6 +307,8 @@ on('btn-play', () => {
   startLevel(firstOpen === -1 ? 0 : firstOpen);
 });
 on('btn-levels', openLevels);
+on('btn-daily', startDaily);
+document.getElementById('daily-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 on('btn-levels-back', () => {
   if (state.game) {
     state.mode = 'play';
@@ -324,8 +341,11 @@ if (new URLSearchParams(location.search).has('test')) {
       return g && { mode: state.mode, phase: g.phase, lit: g.litCount(), score: g.score, launchesLeft: g.launchesLeft(), level: g.level.id };
     },
     start: startLevel,
+    startDaily,
+    daily: (key) => dailyLevel(key),
     launch: (vx, vy) => launch({ vx, vy }),
     restart,
     view: () => renderer.view,
+    current: () => state.rawLevel,
   };
 }

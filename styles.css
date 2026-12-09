@@ -165,3 +165,6 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 @media (prefers-reduced-motion: reduce) {
   .screen, .card { animation: none; }
 }
+
+.btn.daily { min-width: 228px; background: rgba(40, 70, 120, 0.7); border-color: rgba(120, 230, 255, 0.35); }
+.daily-date { color: var(--cyan); font-weight: 500; margin-left: 4px; }

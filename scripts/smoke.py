@@ -5,6 +5,7 @@ level with real mouse drags (and level 1 with touch on a phone-sized screen), ch
 errors and horizontal scrolling, and saves screenshots.
 
 Usage: python3 scripts/smoke.py [output_dir] [--video]
+Each level is played with its designed witness throws; the Daily Loom for today is played too.
 Requires: Playwright for Python and a Chrome/Chromium binary (CHROME env var to override).
 """
 import json
@@ -23,25 +24,14 @@ VIDEO = '--video' in sys.argv
 PORT = int(os.environ.get('PORT', '8799'))
 URL = f'http://localhost:{PORT}/?test'
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+SHOT_LEVEL = int(os.environ.get('SHOT_LEVEL', '10'))  # level index for the mid-flight screenshot
 
-# Finds, for a level, the one-throw launch with the most winning neighbours (the most forgiving aim).
-PICK_JS = """
-async (i) => {
-  const { sampleThrows } = await import('/tests/solver.js');
-  const { speedForPower, MIN_DRAG, MAX_DRAG } = await import('/src/core/aim.js');
-  const level = window.starloom.levels[i];
-  const full = (1 << level.stars.length) - 1;
-  const wins = sampleThrows(level, { angleStepDeg: 1, powerStep: 0.02 }).filter(t => t.mask === full);
-  const key = (d, p) => `${d}|${Math.round(p * 50)}`;
-  const set = new Set(wins.map(t => key(t.deg, t.power)));
-  let best = null, bestN = -1;
-  for (const t of wins) {
-    let n = 0;
-    for (let dd = -2; dd <= 2; dd++) for (let dp = -2; dp <= 2; dp++) if (set.has(key((t.deg + dd + 360) % 360, t.power + dp * 0.02))) n++;
-    if (n > bestN) { bestN = n; best = t; }
-  }
-  const dragLen = MIN_DRAG + best.power * (MAX_DRAG - MIN_DRAG);
-  return { deg: best.deg, power: best.power, neighbours: bestN, dragLen, count: wins.length };
+# Drag lengths for a level's designed witness throws (each level ships the throws it was designed from).
+WITNESS_JS = """
+async () => {
+  const { MIN_DRAG, MAX_DRAG } = await import('/src/core/aim.js');
+  const level = window.starloom.current();
+  return level.witness.map(t => ({ deg: t.deg, power: t.power, dragLen: MIN_DRAG + t.power * (MAX_DRAG - MIN_DRAG) }));
 }
 """
 
@@ -52,8 +42,10 @@ def drag_points(page, pick, start=None):
     L = pick['dragLen'] * view['scale']
     vp = page.viewport_size
     sx, sy = start or (vp['width'] / 2, vp['height'] / 2)
-    # slingshot: drag opposite to the throw direction
-    return (sx, sy), (sx - math.cos(a) * L, sy - math.sin(a) * L)
+    # slingshot: drag opposite to the throw direction, in world units, then into screen space
+    wx, wy = -math.cos(a), -math.sin(a)
+    dx, dy = (-wy, wx) if view['rot'] else (wx, wy)
+    return (sx, sy), (sx + dx * L, sy + dy * L)
 
 
 def mouse_throw(page, pick, steps=20, hold_ms=0):
@@ -117,20 +109,35 @@ def main():
             for i in range(n):
                 st = page.evaluate('window.starloom.state')
                 assert st['level'] == page.evaluate(f'window.starloom.levels[{i}].id'), st
-                pick = page.evaluate(PICK_JS, i)
-                page.wait_for_timeout(400)
-                mouse_throw(page, pick, steps=30, hold_ms=500 if VIDEO else 120)
-                if i == n - 1:
-                    page.wait_for_timeout(1500)
-                    page.screenshot(path=str(OUT / '02-flight.png'))
+                throws = page.evaluate(WITNESS_JS)
+                for k, pick in enumerate(throws):
+                    wait_phase(page, ['aiming', 'won', 'lost'])
+                    page.wait_for_timeout(300)
+                    mouse_throw(page, pick, steps=30, hold_ms=500 if VIDEO else 120)
+                    if i == SHOT_LEVEL and k == len(throws) - 1:
+                        page.wait_for_timeout(1700)
+                        page.screenshot(path=str(OUT / '02-flight.png'))
+                    page.wait_for_timeout(200)
                 st = wait_phase(page, ['won', 'lost'])
-                report['desktop'].append({'level': st['level'], 'phase': st['phase'], 'score': st['score'], 'pick': pick})
+                report['desktop'].append({'level': st['level'], 'phase': st['phase'], 'score': st['score'], 'throws': len(throws)})
                 page.wait_for_timeout(1500)
-                if i == n - 1:
+                if i == SHOT_LEVEL:
                     page.screenshot(path=str(OUT / '03-result.png'))
                 if i < n - 1 and page.is_visible('#btn-next'):
                     page.click('#btn-next')
                     page.wait_for_timeout(1200 if VIDEO else 500)
+            # Daily Loom
+            page.evaluate('window.starloom.startDaily()')
+            page.wait_for_timeout(600)
+            for pick in page.evaluate(WITNESS_JS):
+                wait_phase(page, ['aiming', 'won', 'lost'])
+                page.wait_for_timeout(300)
+                mouse_throw(page, pick, steps=30, hold_ms=120)
+                page.wait_for_timeout(200)
+            st = wait_phase(page, ['won', 'lost'])
+            page.wait_for_timeout(1500)
+            page.screenshot(path=str(OUT / '05-daily.png'))
+            report['daily'] = {'level': st['level'], 'phase': st['phase'], 'score': st['score']}
             # restart resets state
             page.keyboard.press('KeyR')
             page.wait_for_timeout(300)
@@ -146,7 +153,7 @@ def main():
             mp.tap('#btn-play')
             mp.wait_for_timeout(600)
             cdp = m.new_cdp_session(mp)
-            pick = mp.evaluate(PICK_JS, 0)
+            pick = mp.evaluate(WITNESS_JS)[0]
             touch_throw(mp, cdp, pick)
             mp.wait_for_timeout(1000)
             mp.screenshot(path=str(OUT / '04-phone.png'))
@@ -156,6 +163,7 @@ def main():
                 'scrollWidth': mp.evaluate('document.documentElement.scrollWidth'),
                 'scrollHeight': mp.evaluate('document.documentElement.scrollHeight'),
                 'view': mp.evaluate('window.starloom.view()'),
+                'playAreaWidthShare': mp.evaluate('window.starloom.view().scale * 600 / 390'),
             }
             m.close()
             browser.close()
@@ -163,7 +171,7 @@ def main():
         server.terminate()
     (OUT / 'smoke-report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
-    ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won'
+    ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won'
           and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] == 3)
     print('SMOKE', 'PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)

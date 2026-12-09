@@ -18,7 +18,7 @@ export function createUI() {
   }
 
   function setLevel(index, name) {
-    $('hud-num').textContent = String(index + 1);
+    $('hud-num').textContent = index < 0 ? '' : String(index + 1);
     $('hud-name').textContent = name;
   }
 
@@ -65,7 +65,7 @@ export function createUI() {
     );
   }
 
-  function showResult({ won, result, lit, total, par, isLast, best }) {
+  function showResult({ won, result, lit, total, par, isLast, best, share }) {
     const rating = won ? result.rating : 0;
     const copy = resultCopy({ won, rating, launchesUsed: result?.launchesUsed ?? 0, par, lit, total, isLast });
     $('result-title').textContent = copy.title;
@@ -97,7 +97,22 @@ export function createUI() {
       if (best && best.score > result.score) line('Best', formatScore(best.score));
     }
     $('result-note').textContent = copy.note;
-    $('btn-next').hidden = !won || isLast;
+    $('btn-next').hidden = !won || isLast || !!share;
+    const sb = $('btn-share');
+    if (sb) {
+      sb.hidden = !(won && share);
+      sb.textContent = 'Copy result';
+      sb.onclick = share
+        ? async () => {
+            try {
+              await navigator.clipboard.writeText(share);
+              sb.textContent = 'Copied';
+            } catch {
+              sb.textContent = 'Copy failed';
+            }
+          }
+        : null;
+    }
     show('panel-result');
   }
 
