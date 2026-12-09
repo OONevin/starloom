@@ -109,6 +109,23 @@ function updateStats() {
   if (g) ui.setStats(g.launchesLeft(), g.level.launches, g.score);
 }
 
+function dailyTileInfo() {
+  const key = dateKey();
+  const pretty = new Date(`${key}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return { name: pretty, done: progress.get(`daily-${key}`), onPick: () => { audio.ensure(); audio.click(); startDaily(); } };
+}
+
+function refreshDailyLabel() {
+  document.getElementById('daily-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function showTitle() {
+  state.mode = 'title';
+  refreshDailyLabel();
+  ui.hud(false);
+  ui.show('screen-title');
+}
+
 function openLevels() {
   state.mode = 'levels';
   pointer.cancel();
@@ -117,7 +134,7 @@ function openLevels() {
     audio.ensure();
     audio.click();
     startLevel(i);
-  });
+  }, dailyTileInfo());
   ui.show('screen-levels');
 }
 
@@ -308,20 +325,27 @@ on('btn-play', () => {
 });
 on('btn-levels', openLevels);
 on('btn-daily', startDaily);
-document.getElementById('daily-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+refreshDailyLabel();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshDailyLabel();
+});
 on('btn-levels-back', () => {
   const g = state.game;
-  if (g && (g.phase === PHASE.WON || g.phase === PHASE.LOST)) {
+  if (!g) return showTitle();
+  if (g.phase === PHASE.WON || g.phase === PHASE.LOST) {
     // R-03: a finished board goes back to its result panel, not to a bare board
     state.mode = 'result';
     ui.showResult(state.lastResult);
-  } else if (g) {
+  } else {
     state.mode = 'play';
     ui.show(null);
-  } else {
-    state.mode = 'title';
-    ui.show('screen-title');
   }
+});
+on('btn-home', () => {
+  state.game = null;
+  fx.aim = null;
+  resetFx();
+  showTitle();
 });
 on('btn-menu', openLevels);
 on('btn-restart', restart);

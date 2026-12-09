@@ -313,3 +313,25 @@ describe('audio', () => {
     delete globalThis.AudioContext;
   });
 });
+
+describe('level select with a Daily Loom tile (R-04)', () => {
+  beforeEach(mountShell);
+  it('adds a full-width Daily tile first, showing new or done', () => {
+    const ui = createUI();
+    const mem = new Map();
+    const progress = createProgress({ getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) });
+    let picked = 0;
+    ui.renderLevels(LEVELS, progress, () => {}, { name: 'Dec 9', done: null, onPick: () => picked++ });
+    const grid = document.getElementById('level-grid');
+    expect(grid.firstElementChild.className).toBe('daily-tile');
+    expect(grid.firstElementChild.textContent).toContain('new today');
+    grid.firstElementChild.querySelector('button').click();
+    expect(picked).toBe(1);
+    ui.renderLevels(LEVELS, progress, () => {}, { name: 'Dec 9', done: { score: 900, rating: 2 }, onPick() {} });
+    const t = grid.firstElementChild;
+    expect(t.textContent).toContain('done today');
+    expect(t.textContent).toContain('✦✦·');
+    expect(t.querySelector('button').getAttribute('aria-label')).toContain('best 2 of 3');
+    expect(grid.children.length).toBe(LEVELS.length + 1);
+  });
+});

@@ -44,9 +44,25 @@ export function createUI() {
     toastTimer = setTimeout(() => t.classList.remove('show'), ms);
   }
 
-  function renderLevels(levels, progress, onPick) {
+  /** Daily Loom tile: `daily` = { name, done: {score, rating} | null, onPick }. */
+  function dailyTile(daily) {
+    const li = document.createElement('li');
+    li.className = 'daily-tile';
+    const b = document.createElement('button');
+    b.innerHTML = '<span class="n">Daily Loom</span><span class="nm"></span><span class="mk"></span>';
+    b.querySelector('.nm').textContent = daily.name;
+    const m = marks(daily.done?.rating ?? 0);
+    b.querySelector('.mk').textContent = daily.done ? `${m.on}${'·'.repeat(m.off.length)} done today` : 'new today';
+    b.setAttribute('aria-label', `Daily Loom, ${daily.name}, ${daily.done ? `done, best ${daily.done.rating} of 3` : 'not played yet'}`);
+    b.addEventListener('click', daily.onPick);
+    li.append(b);
+    return li;
+  }
+
+  function renderLevels(levels, progress, onPick, daily) {
     const grid = $('level-grid');
     grid.replaceChildren(
+      ...(daily ? [dailyTile(daily)] : []),
       ...levels.map((l, i) => {
         const li = document.createElement('li');
         const b = document.createElement('button');

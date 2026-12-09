@@ -69,6 +69,12 @@ afterEach(() => {
 });
 
 describe('main.js flows', () => {
+  it('starts on the title screen with the daily date and Play focusable', async () => {
+    await boot();
+    expect(visible('screen-title')).toBe(true);
+    expect($('daily-date').textContent).toMatch(/^[A-Z][a-z]{2} \d{1,2}$/);
+  });
+
   it('Play starts level 1 and the HUD appears', async () => {
     const sl = await boot();
     click('btn-play');
@@ -149,5 +155,66 @@ describe('main.js flows', () => {
     run(1300);
     window.dispatchEvent(new window.KeyboardEvent('keydown', { code: 'Enter' }));
     expect(sl.state.level).toBe('the-bend');
+  });
+
+  it('R-04: the level select has a Daily Loom tile and a Title button', async () => {
+    const sl = await boot();
+    click('btn-play');
+    click('btn-menu');
+    const tile = document.querySelector('.daily-tile button');
+    expect(tile).not.toBeNull();
+    expect(tile.textContent).toContain('new today');
+    click('btn-home');
+    expect(visible('screen-title')).toBe(true);
+    expect(visible('hud')).toBe(false);
+    expect(visible('screen-levels')).toBe(false);
+    click('btn-levels');
+    expect(document.querySelector('.daily-tile')).not.toBeNull();
+    document.querySelector('.daily-tile button').click();
+    expect(sl.state.level).toBe(`daily-${dateKey()}`);
+  });
+
+  it('R-04: finishing the Daily offers Copy result, and the tile then says done today', async () => {
+    const sl = await boot();
+    click('btn-daily');
+    expect(sl.state.level).toBe(`daily-${dateKey()}`);
+    playWitness(sl);
+    expect(sl.state.phase).toBe('won');
+    run(1300);
+    expect(visible('btn-share')).toBe(true);
+    expect(visible('btn-next')).toBe(false);
+    click('btn-result-levels');
+    expect(document.querySelector('.daily-tile button').textContent).toContain('done today');
+    click('btn-home');
+    expect(visible('screen-title')).toBe(true);
+  });
+
+  it('level 2 is locked until level 1 is done, and Retry restarts cleanly', async () => {
+    const sl = await boot();
+    click('btn-levels');
+    const buttons = [...document.querySelectorAll('#level-grid li:not(.daily-tile) button')];
+    expect(buttons.length).toBe(12);
+    expect(buttons[0].disabled).toBe(false);
+    expect(buttons[1].disabled).toBe(true);
+    buttons[0].click();
+    missThrow(sl);
+    expect(sl.state.launchesLeft).toBe(2);
+    click('btn-restart');
+    expect(sl.state).toMatchObject({ phase: 'aiming', launchesLeft: 3, score: 0, lit: 0 });
+  });
+
+  it('R-17: the title date label refreshes when the page becomes visible again', async () => {
+    await boot();
+    const before = $('daily-date').textContent;
+    $('daily-date').textContent = 'Stale';
+    document.dispatchEvent(new window.Event('visibilitychange'));
+    expect($('daily-date').textContent).toBe(before);
+  });
+
+  it('M mutes and the setting is saved', async () => {
+    await boot();
+    window.dispatchEvent(new window.KeyboardEvent('keydown', { code: 'KeyM' }));
+    expect($('btn-mute').getAttribute('aria-pressed')).toBe('true');
+    expect(window.localStorage.getItem('starloom.progress.v1')).toContain('"muted":true');
   });
 });
