@@ -42,6 +42,7 @@ const fx = {
 };
 
 const state = {
+  lastResult: null,
   mode: 'title', // title | levels | play | result
   levelIndex: 0,
   game: null,
@@ -176,7 +177,8 @@ const keyboard = attachKeyboard(window, (code, e) => {
       state.kb.used = true;
     }
   }
-  if (state.mode === 'result' && code === 'Enter') {
+  // R-19: Enter only acts once the result panel is actually on screen
+  if (state.mode === 'result' && code === 'Enter' && !document.getElementById('panel-result').hidden) {
     const next = document.getElementById('btn-next');
     (next.hidden ? document.getElementById('btn-retry') : next).click();
     e.preventDefault();
@@ -249,17 +251,15 @@ function handleEvents() {
         state.mode = 'result';
         const isLast = !state.daily && state.levelIndex === LEVELS.length - 1;
         const share = state.daily ? shareText(state.daily, e.rating, e.score, e.launchesUsed) : null;
-        state.pendingPanel = setTimeout(() => {
-          ui.showResult({ won: true, result: g.result, par: g.level.par, isLast, best: improved ? null : progress.get(g.level.id), share });
-        }, 1100);
+        state.lastResult = { won: true, result: g.result, par: g.level.par, isLast, best: improved ? null : progress.get(g.level.id), share };
+        state.pendingPanel = setTimeout(() => ui.showResult(state.lastResult), 1100);
         break;
       }
       case 'lose':
         audio.lose();
         state.mode = 'result';
-        state.pendingPanel = setTimeout(() => {
-          ui.showResult({ won: false, result: null, lit: e.lit, total: e.total, par: g.level.par, isLast: false });
-        }, 900);
+        state.lastResult = { won: false, result: null, lit: e.lit, total: e.total, par: g.level.par, isLast: false };
+        state.pendingPanel = setTimeout(() => ui.showResult(state.lastResult), 900);
         break;
       default:
         break;
@@ -310,7 +310,12 @@ on('btn-levels', openLevels);
 on('btn-daily', startDaily);
 document.getElementById('daily-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 on('btn-levels-back', () => {
-  if (state.game) {
+  const g = state.game;
+  if (g && (g.phase === PHASE.WON || g.phase === PHASE.LOST)) {
+    // R-03: a finished board goes back to its result panel, not to a bare board
+    state.mode = 'result';
+    ui.showResult(state.lastResult);
+  } else if (g) {
     state.mode = 'play';
     ui.show(null);
   } else {
