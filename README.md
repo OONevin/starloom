@@ -57,7 +57,7 @@ python3 scripts/smoke.py   # headless Chrome playtest (needs Playwright for Pyth
 - `docs/PRD.md`: product requirements. `docs/PLAN.md`: architecture, milestones, test strategy.
 - `docs/AI_PROVENANCE.md`: which agent wrote what, session by session. Every commit carries `AI-Agent:` and `Role:` trailers.
 - Levels were laid out by `scripts/design-levels.mjs` from the specs in `scripts/level-specs.mjs`: it weaves stars along designed throws, then keeps a layout only if the solver agrees on par, difficulty and the power rule.
-- Independent AI review: [`docs/REVIEW_FINDINGS.md`](docs/REVIEW_FINDINGS.md) (20 findings, 0 blockers, 2 major).
+- Independent AI review: [`docs/REVIEW_FINDINGS.md`](docs/REVIEW_FINDINGS.md) (20 findings, 0 blockers, 2 major). How each was handled: [`docs/REVIEW_RESPONSE.md`](docs/REVIEW_RESPONSE.md).
 
 ## Known limitations
 - Difficulty is measured by random-throw win chance, not by human playtesting; the real curve for people may differ.
