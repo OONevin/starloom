@@ -23,7 +23,8 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--'
 VIDEO = '--video' in sys.argv
 SITE = '--site' in sys.argv  # test the built _site folder instead of the repo (review R-02)
 PORT = int(os.environ.get('PORT', '8799'))
-URL = f'http://localhost:{PORT}/?test'
+BASE = os.environ.get('SMOKE_URL')  # e.g. the live GitHub Pages URL; when set, no local server is started
+URL = (BASE.rstrip('/') + '/?test') if BASE else f'http://localhost:{PORT}/?test'
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 SHOT_LEVEL = int(os.environ.get('SHOT_LEVEL', '10'))  # level index for the mid-flight screenshot
 
@@ -90,9 +91,9 @@ def main():
     if SITE:
         subprocess.run(['node', str(ROOT / 'scripts' / 'build.mjs')], check=True, cwd=ROOT)
     served = ROOT / '_site' if SITE else ROOT
-    server = subprocess.Popen(['node', str(ROOT / 'scripts' / 'serve.mjs'), str(served)], env={**os.environ, 'PORT': str(PORT)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    server = None if BASE else subprocess.Popen(['node', str(ROOT / 'scripts' / 'serve.mjs'), str(served)], env={**os.environ, 'PORT': str(PORT)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
-    report = {'servedFrom': '_site (built)' if SITE else 'repo root', 'desktop': [], 'mobile': {}, 'errors': []}
+    report = {'servedFrom': BASE or ('_site (built)' if SITE else 'repo root'), 'desktop': [], 'mobile': {}, 'errors': []}
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=CHROME, args=['--autoplay-policy=no-user-gesture-required'])
@@ -191,7 +192,8 @@ def main():
             m.close()
             browser.close()
     finally:
-        server.terminate()
+        if server:
+            server.terminate()
     (OUT / 'smoke-report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
     ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won' and report['landscapeLevelSelectFits']

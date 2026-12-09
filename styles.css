@@ -208,8 +208,11 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 /* R-13: on narrow phones keep the whole level name (the date of the Daily too) by dropping the level number */
 @media (max-width: 520px) {
   .hud-level span { display: none; }
-  .hud-level strong { font-size: 15px; }
-  .hud-stats { gap: 8px; }
+  .hud, .hud-stats { gap: 6px; }
+  .hud { padding-left: 6px; padding-right: 6px; }
+  .pips { gap: 3px; }
+  .score { min-width: 0; }
+  .hud-level strong { font-size: 14px; letter-spacing: 0; white-space: normal; line-height: 1.1; }
 }
 
 /* R-13: dock the result panel to the bottom of a portrait phone so the finished constellation stays visible */
