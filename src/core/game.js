@@ -5,7 +5,8 @@ import { chainPoints, launchBonus, rating } from './scoring.js';
 
 export const PHASE = Object.freeze({ AIMING: 'aiming', FLIGHT: 'flight', WON: 'won', LOST: 'lost' });
 export const TRAIL_MAX = 90;
-export const PREVIEW_SECONDS = 0.5;
+export const PREVIEW_SECONDS = 1.0; // R-06: twice as far as before, with a distance fade in the renderer
+const PATH_EVERY = 3; // the remembered path keeps every 3rd step
 
 export function createGame(rawLevel) {
   const level = normalizeLevel(rawLevel);
@@ -21,6 +22,9 @@ export function createGame(rawLevel) {
     threads: [], // [fromIndex, toIndex]
     shuttle: null, // {x, y, vx, vy}
     trail: [],
+    path: [], // sampled full path of the throw in flight
+    lastPath: [], // R-06: full path of the previous throw, shown as a ghost while aiming
+    lastEnd: null, // {x, y, reason} where it ended
     chain: 0,
     flightTime: 0,
     flightSteps: 0,
@@ -44,6 +48,9 @@ export function createGame(rawLevel) {
     game.threads = [];
     game.shuttle = null;
     game.trail = [];
+    game.path = [];
+    game.lastPath = [];
+    game.lastEnd = null;
     game.chain = 0;
     game.flightTime = 0;
     game.flightSteps = 0;
@@ -62,6 +69,9 @@ export function createGame(rawLevel) {
     game.launchesUsed += 1;
     game.shuttle = { x: level.pad.x, y: level.pad.y, vx, vy };
     game.trail = [{ x: level.pad.x, y: level.pad.y }];
+    game.path = [{ x: level.pad.x, y: level.pad.y }];
+    game.lastPath = [];
+    game.lastEnd = null;
     game.chain = 0;
     game.flightTime = 0;
     game.flightSteps = 0;
@@ -89,6 +99,10 @@ export function createGame(rawLevel) {
   function endThrow(reason) {
     const s = game.shuttle;
     emit('throwEnd', { reason, x: s.x, y: s.y, chain: game.chain });
+    game.path.push({ x: s.x, y: s.y });
+    game.lastPath = game.path;
+    game.lastEnd = { x: s.x, y: s.y, reason };
+    game.path = [];
     game.shuttle = null;
     if (game.launchesLeft() > 0) {
       game.phase = PHASE.AIMING;
@@ -117,6 +131,7 @@ export function createGame(rawLevel) {
     game.flightTime += dt;
     game.trail.push({ x: s.x, y: s.y });
     if (game.trail.length > TRAIL_MAX) game.trail.shift();
+    if (game.flightSteps % PATH_EVERY === 0) game.path.push({ x: s.x, y: s.y });
 
     for (let i = 0; i < level.stars.length; i++) {
       if (game.lit[i]) continue;

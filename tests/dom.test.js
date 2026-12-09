@@ -217,6 +217,14 @@ describe('renderer', () => {
     fx.shake.add(5);
     r.draw(g, fx, 0.6);
     r.draw(g, fx, 3);
+    // R-06: after a missed throw the ghost of its path is drawn while aiming
+    const g2 = createGame(LEVELS[0]);
+    g2.launch(-600, 0);
+    for (let i = 0; i < 4000 && g2.phase === 'flight'; i++) g2.tick();
+    expect(g2.phase).toBe('aiming');
+    const dashes = ctx.calls.setLineDash ?? 0;
+    r.draw(g2, fx, 1);
+    expect(ctx.calls.setLineDash).toBeGreaterThan(dashes);
     expect(ctx.calls.arc).toBeGreaterThan(20);
     expect(ctx.calls.fillText).toBeGreaterThan(0);
   });

@@ -216,6 +216,33 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.restore();
   }
 
+  // R-06: the previous throw stays on screen as a faint dashed ghost until the next launch,
+  // with a small mark where it ended, so a miss shows where the line went wrong.
+  function drawGhost(game) {
+    const pts = game.lastPath;
+    if (game.phase !== PHASE.AIMING || !pts || pts.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,214,150,0.32)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 7]);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const e = game.lastEnd;
+    if (e) {
+      ctx.strokeStyle = 'rgba(255,214,150,0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(e.x - 5, e.y - 5); ctx.lineTo(e.x + 5, e.y + 5);
+      ctx.moveTo(e.x + 5, e.y - 5); ctx.lineTo(e.x - 5, e.y + 5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function drawAim(game, aim, t) {
     if (!aim || game.phase !== PHASE.AIMING) return;
     const p = game.level.pad;
@@ -235,11 +262,11 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.beginPath();
     ctx.arc(p.x, p.y, 24, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0.02, aim.power));
     ctx.stroke();
-    // dotted preview of the first half second
+    // dotted preview of the first second, fading with distance
     const pts = aim.preview || [];
     for (let i = 1; i < pts.length; i++) {
       const k = 1 - i / pts.length;
-      ctx.fillStyle = `rgba(200,245,255,${0.85 * k})`;
+      ctx.fillStyle = `rgba(200,245,255,${0.12 + 0.73 * k * k})`;
       ctx.beginPath();
       ctx.arc(pts[i].x, pts[i].y, 1.2 + 2 * k + (i % 3 === Math.floor(t * 8) % 3 ? 0.8 : 0), 0, TAU);
       ctx.fill();
@@ -296,6 +323,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     for (const v of game.level.voids) drawVoid(v, t);
     game.level.stars.forEach((s, i) => drawStar(s, i, game.lit[i], fx.litAt.get(i), t));
     drawTrail(game.phase === PHASE.FLIGHT ? game.trail : fx.fadingTrail);
+    drawGhost(game);
     drawPad(game, t);
     drawAim(game, fx.aim, t);
     if (game.shuttle) drawShuttle(game.shuttle.x, game.shuttle.y, t);

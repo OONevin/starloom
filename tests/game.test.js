@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createGame, PHASE, TRAIL_MAX } from '../src/core/game.js';
+import { createGame, PHASE, TRAIL_MAX, PREVIEW_SECONDS } from '../src/core/game.js';
 import { LAUNCH_BONUS } from '../src/core/scoring.js';
 
 // Massless stars so the shuttle flies straight and the outcomes are easy to reason about.
@@ -213,5 +213,39 @@ describe('preview matches the real flight (R-07)', () => {
       const last = pts.at(-1);
       expect(Math.hypot(last.x - g.shuttle.x, last.y - g.shuttle.y)).toBeLessThan(8);
     }
+  });
+});
+
+describe('feedback on a miss (R-06)', () => {
+  const run = (g) => { for (let i = 0; i < 4000 && g.phase === PHASE.FLIGHT; i++) g.tick(); };
+  it('remembers the whole path of the last throw, not just the tail of the trail', () => {
+    const g = createGame(lineLevel({ giants: [] }));
+    g.launch(...LEFT); // flies off the left edge
+    run(g);
+    expect(g.phase).toBe(PHASE.AIMING);
+    expect(g.lastPath.length).toBeGreaterThan(5);
+    expect(g.lastPath[0]).toEqual({ x: 360, y: 640 });
+    expect(g.lastEnd.reason).toBe('lost');
+    expect(g.lastPath.at(-1)).toEqual({ x: g.lastEnd.x, y: g.lastEnd.y });
+    expect(g.lastPath.length).toBeGreaterThanOrEqual(g.trail.length / 3);
+  });
+  it('clears the ghost on the next launch and on restart', () => {
+    const g = createGame(lineLevel());
+    g.launch(...LEFT);
+    run(g);
+    expect(g.lastPath.length).toBeGreaterThan(0);
+    g.launch(...UP);
+    expect(g.lastPath).toEqual([]);
+    g.restart();
+    expect(g.lastPath).toEqual([]);
+    expect(g.lastEnd).toBeNull();
+  });
+  it('previews one second, still far short of a whole throw', () => {
+    expect(PREVIEW_SECONDS).toBe(1);
+    const g = createGame(lineLevel());
+    const pts = g.preview(0, -230);
+    const steps = (pts.length - 1) * 4;
+    expect(steps).toBeLessThanOrEqual(Math.round(PREVIEW_SECONDS * 120));
+    expect(steps).toBeLessThan(Math.round(g.level.maxFlight * 120) / 2);
   });
 });
