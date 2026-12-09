@@ -199,7 +199,8 @@ describe('renderer', () => {
     r.resize();
     expect(canvas.width).toBeGreaterThan(0);
     const v = r.view;
-    const w = r.screenToWorld(v.ox + 360 * v.scale, v.oy + 100 * v.scale);
+    expect(v.rot).toBe(true);
+    const w = r.screenToWorld(v.ox + (v.H - 100) * v.scale, v.oy + 360 * v.scale);
     expect(w.x).toBeCloseTo(360);
     expect(w.y).toBeCloseTo(100);
 

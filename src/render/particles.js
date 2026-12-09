@@ -53,9 +53,43 @@ export function createShake(rng = Math.random) {
   };
 }
 
-/** Fit the square world into a viewport, centred. */
+/**
+ * Fit the portrait world into a viewport, centred. On landscape viewports the world is shown rotated
+ * 90 degrees (pad on the left, throwing right) so it fills the screen. Returns a view used by
+ * worldToScreen / screenToWorld / screenVecToWorld.
+ */
 export function fitView(cssW, cssH, world, padTop = 0, margin = 0.97) {
   const availH = Math.max(1, cssH - padTop);
-  const scale = Math.min(cssW / world.w, availH / world.h) * margin;
-  return { scale, ox: (cssW - world.w * scale) / 2, oy: padTop + (availH - world.h * scale) / 2 };
+  const availW = Math.max(1, cssW);
+  const rot = availW > availH;
+  const dw = rot ? world.h : world.w; // displayed width in world units
+  const dh = rot ? world.w : world.h;
+  const scale = Math.min(availW / dw, availH / dh) * margin;
+  return { scale, rot, H: world.h, ox: (cssW - dw * scale) / 2, oy: padTop + (availH - dh * scale) / 2 };
+}
+
+/** World point to screen point. Rotation maps (x, y) to (H - y, x). */
+export function worldToScreen(view, x, y) {
+  const { scale: s, ox, oy } = view;
+  return view.rot ? { x: ox + (view.H - y) * s, y: oy + x * s } : { x: ox + x * s, y: oy + y * s };
+}
+
+export function screenToWorld(view, sx, sy) {
+  const { scale: s, ox, oy } = view;
+  return view.rot ? { x: (sy - oy) / s, y: view.H - (sx - ox) / s } : { x: (sx - ox) / s, y: (sy - oy) / s };
+}
+
+/** A screen-space vector (already divided by scale) to a world vector. */
+export function screenVecToWorld(view, dx, dy) {
+  return view.rot ? { x: dy, y: -dx } : { x: dx, y: dy };
+}
+
+export function worldVecToScreen(view, x, y) {
+  return view.rot ? { x: -y, y: x } : { x, y };
+}
+
+/** Canvas transform [a, b, c, d, e, f] for drawing in world units (before devicePixelRatio). */
+export function viewMatrix(view, shakeX = 0, shakeY = 0) {
+  const s = view.scale;
+  return view.rot ? [0, s, -s, 0, view.ox + view.H * s + shakeX, view.oy + shakeY] : [s, 0, 0, s, view.ox + shakeX, view.oy + shakeY];
 }

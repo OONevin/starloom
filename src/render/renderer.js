@@ -1,7 +1,7 @@
 // Canvas 2D renderer. Reads game state and visual effects; never changes gameplay.
 import { WORLD } from '../core/physics.js';
 import { PHASE } from '../core/game.js';
-import { fitView } from './particles.js';
+import { fitView, screenToWorld as s2w, worldToScreen, viewMatrix } from './particles.js';
 import { renderSky, makeTwinkles } from './background.js';
 
 const TAU = Math.PI * 2;
@@ -28,7 +28,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     twinkles = makeTwinkles(cssW, cssH);
   }
 
-  const screenToWorld = (sx, sy) => ({ x: (sx - view.ox) / view.scale, y: (sy - view.oy) / view.scale });
+  const screenToWorld = (sx, sy) => s2w(view, sx, sy);
 
   function glowDot(x, y, r, color, alpha = 1) {
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -261,15 +261,18 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.restore();
   }
 
-  function drawPopups(list) {
+  // Popups are drawn in screen space so text stays upright when the world is rotated.
+  function drawPopups(list, sh) {
     ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, dpr * sh.x, dpr * sh.y);
     ctx.textAlign = 'center';
-    ctx.font = '600 18px system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.font = '600 17px system-ui, -apple-system, "Segoe UI", sans-serif';
     for (const p of list) {
       const k = p.age / p.life;
+      const q = worldToScreen(view, p.x, p.y);
       ctx.globalAlpha = 1 - k;
       ctx.fillStyle = p.color || '#ffe9b0';
-      ctx.fillText(p.text, p.x, p.y - 22 - k * 30);
+      ctx.fillText(p.text, q.x, q.y - 22 - k * 30);
     }
     ctx.restore();
   }
@@ -285,7 +288,8 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.globalAlpha = 1;
     if (!game) return;
     const sh = fx.shake.offset();
-    ctx.setTransform(dpr * view.scale, 0, 0, dpr * view.scale, dpr * (view.ox + sh.x), dpr * (view.oy + sh.y));
+    const m = viewMatrix(view, sh.x, sh.y);
+    ctx.setTransform(...m.map((v) => v * dpr));
     drawArena(t);
     drawThreads(game, fx, t);
     for (const g of game.level.giants) drawGiant(g, t);
@@ -296,7 +300,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     drawAim(game, fx.aim, t);
     if (game.shuttle) drawShuttle(game.shuttle.x, game.shuttle.y, t);
     drawParticles(fx.particles.list);
-    drawPopups(fx.popups);
+    drawPopups(fx.popups, sh);
   }
 
   return { resize, draw, screenToWorld, get view() { return view; } };

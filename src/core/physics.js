@@ -1,5 +1,7 @@
 // Deterministic point-mass gravity. No DOM, no randomness.
-export const WORLD = Object.freeze({ w: 720, h: 720 });
+// Canonical play area is portrait. Landscape screens show it rotated 90 degrees (see render/particles.js fitView);
+// a rotation is an isometry, so the physics and every level are unchanged by it.
+export const WORLD = Object.freeze({ w: 600, h: 960 });
 export const DT = 1 / 120; // fixed simulation step (seconds)
 export const G = 1.5e6; // gravity constant: mu = G * mass
 export const SOFTENING = 12; // avoids infinite acceleration near a body centre

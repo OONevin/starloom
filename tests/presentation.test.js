@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createParticles, createShake, fitView } from '../src/render/particles.js';
+import { createParticles, createShake, fitView, worldToScreen, screenToWorld, screenVecToWorld, worldVecToScreen, viewMatrix } from '../src/render/particles.js';
 import { reasonText, marks, formatScore, resultCopy, REASONS } from '../src/ui/text.js';
 import { chimeFrequency } from '../src/audio/audio.js';
 import { mulberry32 } from '../src/core/rng.js';
@@ -49,20 +49,40 @@ describe('shake', () => {
   });
 });
 
-describe('fitView', () => {
-  it('fits a landscape screen by height, below the HUD', () => {
+describe('fitView and view transforms', () => {
+  it('rotates the portrait world on landscape screens to fill them', () => {
     const v = fitView(1280, 800, WORLD, 56, 1);
-    expect(v.scale).toBeCloseTo(744 / 720);
-    expect(v.oy).toBeCloseTo(56);
-    expect(v.ox).toBeCloseTo((1280 - 720 * v.scale) / 2);
+    expect(v.rot).toBe(true);
+    expect(v.scale).toBeCloseTo(Math.min(1280 / WORLD.h, 744 / WORLD.w));
+    expect(WORLD.h * v.scale).toBeLessThanOrEqual(1280 + 1e-9);
   });
-  it('fits a phone screen by width', () => {
-    const v = fitView(390, 844, WORLD, 56);
-    expect(720 * v.scale).toBeLessThanOrEqual(390);
-    expect(v.ox).toBeGreaterThanOrEqual(0);
-    expect(v.oy + 720 * v.scale).toBeLessThanOrEqual(844);
+  it('keeps the world upright on a phone and fills its width', () => {
+    const v = fitView(390, 844, WORLD, 56, 1);
+    expect(v.rot).toBe(false);
+    expect(WORLD.w * v.scale).toBeCloseTo(390);
+    expect(v.oy + WORLD.h * v.scale).toBeLessThanOrEqual(844);
   });
-  it('never returns a negative or zero scale', () => {
+  it.each([[false], [true]])('round-trips points and vectors (rotated: %s)', (rot) => {
+    const v = rot ? fitView(1280, 720, WORLD, 56) : fitView(390, 844, WORLD, 56);
+    expect(v.rot).toBe(rot);
+    const p = worldToScreen(v, 123, 456);
+    const w = screenToWorld(v, p.x, p.y);
+    expect(w.x).toBeCloseTo(123);
+    expect(w.y).toBeCloseTo(456);
+    const sv = worldVecToScreen(v, 3, -4);
+    expect(screenVecToWorld(v, sv.x, sv.y)).toEqual({ x: 3, y: -4 });
+    // the canvas matrix agrees with worldToScreen
+    const [a, b, c, d, e, f] = viewMatrix(v);
+    expect(a * 123 + c * 456 + e).toBeCloseTo(p.x);
+    expect(b * 123 + d * 456 + f).toBeCloseTo(p.y);
+  });
+  it('puts the pad on the left when rotated (throwing up becomes throwing right)', () => {
+    const v = fitView(1280, 720, WORLD, 56);
+    const padS = worldToScreen(v, 300, 900);
+    const topS = worldToScreen(v, 300, 100);
+    expect(padS.x).toBeLessThan(topS.x);
+  });
+  it('never returns a negative scale', () => {
     expect(fitView(0, 0, WORLD, 56).scale).toBeGreaterThanOrEqual(0);
   });
 });
