@@ -31,7 +31,7 @@ SHOT_LEVEL = int(os.environ.get('SHOT_LEVEL', '10'))  # level index for the mid-
 # Drag lengths for a level's designed witness throws (each level ships the throws it was designed from).
 WITNESS_JS = """
 async () => {
-  const { MIN_DRAG, MAX_DRAG } = await import('/src/core/aim.js');
+  const { MIN_DRAG, MAX_DRAG } = await import(new URL('src/core/aim.js', location.href.split('?')[0]).href);
   const level = window.starloom.current();
   return level.witness.map(t => ({ deg: t.deg, power: t.power, dragLen: MIN_DRAG + t.power * (MAX_DRAG - MIN_DRAG) }));
 }
