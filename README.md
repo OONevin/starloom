@@ -1,0 +1,61 @@
+# Starloom
+
+**Slingshot physics as a threading puzzle.** Drag back to fling a shuttle of light through a field of stars. Gravity bends every throw; every star you graze lights up and is threaded to the one before it. Thread them all before your launches run out.
+
+Browser game, plain HTML5 Canvas 2D and JavaScript modules, no runtime dependencies, no network calls, no third-party assets (art is drawn in code, sound is synthesised with Web Audio).
+
+Built for the PWR Global Build Challenge, Season 1. **All code, tests, scripts and documents in this repository were written by an AI development agent** (see [docs/AI_PROVENANCE.md](docs/AI_PROVENANCE.md)).
+
+## Play locally
+Requirements: Node.js 18 or newer.
+
+```sh
+npm install        # dev tools only (Vitest, happy-dom); the game itself has no dependencies
+npm start          # serves the game at http://localhost:8080
+```
+Any static file server works too (the game is `index.html` + `styles.css` + `src/`). ES modules need http(s), so opening `index.html` from the file system will not work.
+
+## Controls
+| Input | Action |
+| --- | --- |
+| Mouse or touch: drag back from anywhere, release | Throw (the band shows direction and power; dots preview the first half second) |
+| ← → / ↑ ↓, Space | Keyboard aim, power, throw |
+| R | Restart level |
+| M | Mute |
+| Esc | Level select |
+
+## What's in the game
+- **12 levels** (par 1, 2 and 3) teaching giants (pull, solid core), voids (push, solid core), hard throws that escape gravity, soft throws that bend around it, and multi-throw plans.
+- **Daily Loom**: one seeded puzzle per local calendar day, the same for every player, with a copyable result (no links, no tracking).
+- Local best scores and ratings (localStorage), mute setting, progressive unlocks.
+- Portrait play area (600 × 960 world units). Phones show it upright; landscape screens show it rotated so it fills the screen.
+
+## Tests and evidence
+```sh
+npm test           # Vitest unit + DOM tests
+npm run coverage   # same, with a v8 coverage report in docs/coverage-report/
+python3 scripts/smoke.py   # headless Chrome playtest (needs Playwright for Python and Chrome)
+```
+- **Unit tests** cover the deterministic core (gravity, aim, lighting, threads, scoring, state machine, level validation, saved progress, weaving, Daily Loom), the renderer (against a fake 2D context), input, UI and audio (against a fake AudioContext).
+- **Level tests** use a brute-force solver (`tests/solver.js`, 4,680 sampled launches per level) to prove each level is winnable, that par equals the fewest throws the solver can find, that each level's designed throws win at par, that difficulty rises across the campaign, and that some levels need hard throws and others soft ones.
+- **Daily Loom tests** check 120 consecutive days: each is deterministic, valid, well spaced and winnable at par by the throws it was built from.
+- **Smoke playtest** (`scripts/smoke.py`): plays all 12 levels and today's Daily Loom in headless Chrome with real mouse drags, plays a throw by touch on a 390 × 844 phone, and checks console errors, horizontal scroll and restart. Report and screenshots: `docs/smoke/`.
+- **Coverage**: `docs/coverage-report/index.html`. `src/main.js` (wiring and the frame loop) is exercised by the smoke playtest, not by unit tests.
+
+## How it was built
+- `docs/PRD.md`: product requirements. `docs/PLAN.md`: architecture, milestones, test strategy.
+- `docs/AI_PROVENANCE.md`: which agent wrote what, session by session. Every commit carries `AI-Agent:` and `Role:` trailers.
+- Levels were laid out by `scripts/design-levels.mjs` from the specs in `scripts/level-specs.mjs`: it weaves stars along designed throws, then keeps a layout only if the solver agrees on par, difficulty and the power rule.
+- Independent AI review findings will be in `docs/REVIEW_FINDINGS.md` (not yet run).
+
+## Known limitations
+- Difficulty is measured by random-throw win chance, not by human playtesting; the real curve for people may differ.
+- The solver samples launches every 2° and 0.04 power, so a slightly better throw than "par" could exist between samples.
+- Fun has not been judged by people yet, and no real-phone testing has been done (only an emulated 390 × 844 touch screen).
+- Rotating the play area on landscape screens means the same level looks different on a phone and a laptop (pad at the bottom vs. on the left).
+- Daily Loom difficulty varies from day to day; its par is the number of throws it was built from, which the best players may beat.
+- Sound needs a first tap or key press (browser autoplay rules). No settings for volume or reduced motion beyond the CSS media query.
+- No online leaderboard (by design: the game makes no network requests).
+
+## Licence
+MIT, see [LICENSE](LICENSE).

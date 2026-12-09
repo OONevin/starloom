@@ -14,7 +14,9 @@ src/core/                   pure, deterministic game logic (no DOM)
   scoring.js                chain score, launch bonus, rating
   rng.js                    seeded PRNG (mulberry32)
   progress.js               saved progress with injectable storage
-src/levels/levels.js        level data
+src/levels/levels.js        level data (12 levels, each with its designed witness throws)
+src/core/weave.js           weave stars along designed throws; witness replay
+src/core/daily.js           seeded Daily Loom
 src/render/                 Canvas 2D renderer, particles, background
 src/input/                  pointer (mouse+touch) and keyboard input
 src/audio/                  Web Audio synthesis
@@ -31,11 +33,11 @@ Rendering, input and audio only read the game state and the event list that `gam
 | M0 | PRD and plan | done (session 1) |
 | M1 | Core physics, lighting, scoring, state machine + unit tests | done (session 1) |
 | M2 | Canvas renderer, pointer + keyboard input, procedural audio | done (session 1) |
-| M3 | Levels: 4 of 12 shipped, solver-verified; Daily Loom | partial: 4 levels (session 1); levels 5–12 and Daily Loom in session 2 |
-| M4 | Polish: particles, trail, threads, screens, saved progress | done for the slice (session 1) |
-| M5 | Mobile polish (390×844, touch) | basic: 390×844 touch smoke test passes (session 1); portrait scaling in session 2 |
+| M3 | Levels: 4 of 12 shipped, solver-verified; Daily Loom | done: 12 levels and Daily Loom (session 2) |
+| M4 | Polish: particles, trail, threads, screens, saved progress | done (sessions 1–2) |
+| M5 | Mobile polish (390×844, touch) | done in emulation: portrait world fills 97% of a 390-wide phone; rotated on landscape (session 2); real-device test pending |
 | M6 | Independent review agent pass and fix round | not started (on hold until the entrant says go) |
-| M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | partial: coverage report, smoke report, provenance (session 1); README in session 2; CI and Pages on hold |
+| M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | partial: README, coverage, smoke report, provenance (sessions 1–2); CI and Pages on hold |
 
 ## Test strategy
 - Unit tests for every module in `src/core` (physics determinism, gravity direction, collisions, link detection, scoring, state transitions, restart reset, storage failures).
