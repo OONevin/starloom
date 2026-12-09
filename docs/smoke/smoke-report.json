@@ -4,49 +4,73 @@
       "level": "first-light",
       "phase": "won",
       "score": 1100,
-      "pick": {
-        "deg": 262,
-        "power": 0.4400000000000001,
-        "neighbours": 25,
-        "dragLen": 82.64000000000001,
-        "count": 449
-      }
+      "throws": 1
     },
     {
       "level": "the-bend",
       "phase": "won",
       "score": 1100,
-      "pick": {
-        "deg": 276,
-        "power": 0.18,
-        "neighbours": 25,
-        "dragLen": 42.08,
-        "count": 200
-      }
+      "throws": 1
+    },
+    {
+      "level": "escape-velocity",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
     },
     {
       "level": "the-void",
       "phase": "won",
       "score": 1500,
-      "pick": {
-        "deg": 262,
-        "power": 0.21999999999999997,
-        "neighbours": 25,
-        "dragLen": 48.31999999999999,
-        "count": 431
-      }
+      "throws": 1
+    },
+    {
+      "level": "binary",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
     },
     {
       "level": "slingshot",
       "phase": "won",
       "score": 1500,
-      "pick": {
-        "deg": 272,
-        "power": 0.14,
-        "neighbours": 24,
-        "dragLen": 35.84,
-        "count": 92
-      }
+      "throws": 1
+    },
+    {
+      "level": "two-hands",
+      "phase": "won",
+      "score": 1100,
+      "throws": 2
+    },
+    {
+      "level": "fork",
+      "phase": "won",
+      "score": 1400,
+      "throws": 2
+    },
+    {
+      "level": "gatekeepers",
+      "phase": "won",
+      "score": 1500,
+      "throws": 1
+    },
+    {
+      "level": "orbit",
+      "phase": "won",
+      "score": 1400,
+      "throws": 2
+    },
+    {
+      "level": "tangle",
+      "phase": "won",
+      "score": 1400,
+      "throws": 3
+    },
+    {
+      "level": "the-loom",
+      "phase": "won",
+      "score": 2000,
+      "throws": 3
     }
   ],
   "mobile": {
@@ -54,18 +78,26 @@
     "scrollWidth": 390,
     "scrollHeight": 844,
     "view": {
-      "scale": 0.5254166666666666,
+      "scale": 0.6305,
+      "rot": false,
+      "H": 960,
       "ox": 5.850000000000023,
-      "oy": 260.85
-    }
+      "oy": 147.36
+    },
+    "playAreaWidthShare": 0.9699999999999999
   },
   "errors": [],
+  "daily": {
+    "level": "daily-2026-12-09",
+    "phase": "won",
+    "score": 1100
+  },
   "restart": {
     "mode": "play",
     "phase": "aiming",
     "lit": 0,
     "score": 0,
     "launchesLeft": 3,
-    "level": "slingshot"
+    "level": "daily-2026-12-09"
   }
 }
