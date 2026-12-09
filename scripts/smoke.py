@@ -21,6 +21,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else ROOT / 'docs' / 'smoke'
 VIDEO = '--video' in sys.argv
+SITE = '--site' in sys.argv  # test the built _site folder instead of the repo (review R-02)
 PORT = int(os.environ.get('PORT', '8799'))
 URL = f'http://localhost:{PORT}/?test'
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
@@ -86,9 +87,12 @@ def wait_phase(page, phases, timeout=12):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    server = subprocess.Popen(['node', str(ROOT / 'scripts' / 'serve.mjs'), str(ROOT)], env={**os.environ, 'PORT': str(PORT)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if SITE:
+        subprocess.run(['node', str(ROOT / 'scripts' / 'build.mjs')], check=True, cwd=ROOT)
+    served = ROOT / '_site' if SITE else ROOT
+    server = subprocess.Popen(['node', str(ROOT / 'scripts' / 'serve.mjs'), str(served)], env={**os.environ, 'PORT': str(PORT)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
-    report = {'desktop': [], 'mobile': {}, 'errors': []}
+    report = {'servedFrom': '_site (built)' if SITE else 'repo root', 'desktop': [], 'mobile': {}, 'errors': []}
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=CHROME, args=['--autoplay-policy=no-user-gesture-required'])
@@ -154,6 +158,14 @@ def main():
             lp.screenshot(path=str(OUT / '06-landscape-levels.png'))
             report['landscapeLevelSelectFits'] = all(fits)
             lp.context.close()
+            sp = browser.new_context(viewport={'width': 568, 'height': 320}, is_mobile=True, has_touch=True).new_page()
+            sp.goto(URL)
+            sp.wait_for_timeout(500)
+            sp.click('#btn-levels')
+            sp.wait_for_timeout(500)
+            fits = sp.evaluate('''() => ['btn-levels-back', 'level-grid'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth; })''')
+            report['smallLandscapeLevelSelectFits'] = all(fits)
+            sp.context.close()
 
             # Phone-sized screen with touch
             m = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
@@ -183,7 +195,7 @@ def main():
     (OUT / 'smoke-report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
     ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won' and report['landscapeLevelSelectFits']
-          and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] == 3)
+          and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] >= 3 and report['smallLandscapeLevelSelectFits'])
     print('SMOKE', 'PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)
 

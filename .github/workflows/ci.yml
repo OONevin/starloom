@@ -1,0 +1,24 @@
+# Tests and coverage on every push and pull request (review R-02).
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run coverage
+      - name: Build the deployable folder and check it
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: docs/coverage-report
