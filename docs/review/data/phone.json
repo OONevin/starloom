@@ -1,0 +1,154 @@
+{
+ "errors": [],
+ "checks": {
+  "phone_title_card_fits": {
+   "top": 205.59375,
+   "bottom": 638.40625,
+   "h": 844
+  },
+  "phone_levels_card": {
+   "top": 65,
+   "bottom": 779,
+   "h": 844
+  },
+  "phone_l1": {
+   "mode": "result",
+   "phase": "won",
+   "lit": 3,
+   "score": 1100,
+   "launchesLeft": 2,
+   "level": "first-light"
+  },
+  "phone_l12": {
+   "mode": "result",
+   "phase": "won",
+   "lit": 8,
+   "score": 2000,
+   "launchesLeft": 2,
+   "level": "the-loom"
+  },
+  "phone_daily": {
+   "mode": "result",
+   "phase": "won",
+   "lit": 3,
+   "score": 1100,
+   "launchesLeft": 2,
+   "level": "daily-2026-12-09"
+  },
+  "phone_scroll": [
+   390,
+   844
+  ],
+  "phone_tap_targets": [
+   {
+    "id": "btn-menu",
+    "w": 40,
+    "h": 40
+   },
+   {
+    "id": "btn-restart",
+    "w": 40,
+    "h": 40
+   },
+   {
+    "id": "btn-mute",
+    "w": 40,
+    "h": 40
+   },
+   {
+    "id": "btn-share",
+    "w": 126,
+    "h": 48
+   },
+   {
+    "id": "btn-retry",
+    "w": 108,
+    "h": 48
+   },
+   {
+    "id": "btn-result-levels",
+    "w": 108,
+    "h": 48
+   }
+  ],
+  "land844_title_card": {
+   "top": 16,
+   "bottom": 447,
+   "h": 390
+  },
+  "land844_play_btn_in_view": {
+   "top": 201,
+   "bottom": 249,
+   "h": 390
+  },
+  "land844_daily_btn": {
+   "top": 257,
+   "bottom": 305,
+   "h": 390
+  },
+  "land844_levels_card": {
+   "cardTop": 16,
+   "cardBottom": 730,
+   "backBottom": 707,
+   "h": 390
+  },
+  "land844_play": {
+   "mode": "result",
+   "phase": "won",
+   "lit": 3,
+   "score": 1100,
+   "launchesLeft": 2,
+   "level": "first-light"
+  },
+  "land844_result_card": {
+   "top": 38,
+   "bottom": 352,
+   "btnBottoms": [
+    329,
+    329,
+    329
+   ],
+   "h": 390
+  },
+  "land568_title_card": {
+   "top": 16,
+   "bottom": 447,
+   "h": 320
+  },
+  "land568_play_btn_in_view": {
+   "top": 201,
+   "bottom": 249,
+   "h": 320
+  },
+  "land568_daily_btn": {
+   "top": 257,
+   "bottom": 305,
+   "h": 320
+  },
+  "land568_levels_card": {
+   "cardTop": 16,
+   "cardBottom": 730,
+   "backBottom": 707,
+   "h": 320
+  },
+  "land568_play": {
+   "mode": "result",
+   "phase": "won",
+   "lit": 3,
+   "score": 1100,
+   "launchesLeft": 2,
+   "level": "first-light"
+  },
+  "land568_result_card": {
+   "top": 16,
+   "bottom": 330,
+   "btnBottoms": [
+    307,
+    307,
+    307
+   ],
+   "h": 320
+  }
+ },
+ "external": []
+}

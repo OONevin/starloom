@@ -1,0 +1,169 @@
+{
+ "errors": [],
+ "levels": [
+  [
+   "first-light",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 3,
+    "score": 1100,
+    "launchesLeft": 2,
+    "level": "first-light"
+   }
+  ],
+  [
+   "the-bend (bad throws)",
+   {
+    "mode": "result",
+    "phase": "lost",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 0,
+    "level": "the-bend"
+   }
+  ],
+  [
+   "the-bend",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 3,
+    "score": 1100,
+    "launchesLeft": 2,
+    "level": "the-bend"
+   }
+  ],
+  [
+   "level3",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 3,
+    "score": 1100,
+    "launchesLeft": 2,
+    "level": "escape-velocity"
+   }
+  ],
+  [
+   "level4",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 4,
+    "score": 1500,
+    "launchesLeft": 2,
+    "level": "the-void"
+   }
+  ],
+  [
+   "level5",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 3,
+    "score": 1100,
+    "launchesLeft": 2,
+    "level": "binary"
+   }
+  ],
+  [
+   "level6",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 4,
+    "score": 1500,
+    "launchesLeft": 2,
+    "level": "slingshot"
+   }
+  ],
+  [
+   "level7",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 4,
+    "score": 1100,
+    "launchesLeft": 2,
+    "level": "two-hands"
+   }
+  ],
+  [
+   "level8",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 5,
+    "score": 1400,
+    "launchesLeft": 2,
+    "level": "fork"
+   }
+  ],
+  [
+   "level9",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 4,
+    "score": 1500,
+    "launchesLeft": 2,
+    "level": "gatekeepers"
+   }
+  ],
+  [
+   "level10",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 5,
+    "score": 1400,
+    "launchesLeft": 2,
+    "level": "orbit"
+   }
+  ],
+  [
+   "level11",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 6,
+    "score": 1400,
+    "launchesLeft": 2,
+    "level": "tangle"
+   }
+  ],
+  [
+   "level12",
+   {
+    "mode": "result",
+    "phase": "won",
+    "lit": 8,
+    "score": 2000,
+    "launchesLeft": 2,
+    "level": "the-loom"
+   }
+  ]
+ ],
+ "after_back_state": {
+  "mode": "play",
+  "phase": "won",
+  "lit": 8,
+  "score": 2000,
+  "launchesLeft": 2,
+  "level": "the-loom"
+ },
+ "after_back_visible_panels": [],
+ "daily": {
+  "mode": "result",
+  "phase": "won",
+  "lit": 3,
+  "score": 1100,
+  "launchesLeft": 2,
+  "level": "daily-2026-12-09"
+ },
+ "share_visible": true,
+ "stored": "{\"levels\":{\"first-light\":{\"score\":1100,\"rating\":3},\"the-bend\":{\"score\":1100,\"rating\":3},\"escape-velocity\":{\"score\":1100,\"rating\":3},\"the-void\":{\"score\":1500,\"rating\":3},\"binary\":{\"score\":1100,\"rating\":3},\"slingshot\":{\"score\":1500,\"rating\":3},\"two-hands\":{\"score\":1100,\"rating\":3},\"fork\":{\"score\":1400,\"rating\":3},\"gatekeepers\":{\"score\":1500,\"rating\":3},\"orbit\":{\"score\":1400,\"rating\":3},\"tangle\":{\"score\":1400,\"rating\":3},\"the-loom\":{\"score\":2000,\"rating\":3},\"daily-2026-12-09\":{\"score\":1100,\"rating\":3}},\"muted\":false}",
+ "external_requests": [],
+ "request_count": 42
+}

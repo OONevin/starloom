@@ -1,0 +1,201 @@
+{
+ "land_levels_overflow": {
+  "overflowY": "visible",
+  "scrollH": 730,
+  "clientH": 390,
+  "bodyOverflow": "hidden"
+ },
+ "land_levels_scrollTop_after_set": 0,
+ "land_back_btn_hittable": {
+  "y": 658.5599365234375,
+  "inView": false
+ },
+ "focus_after_mute_click": "btn-mute",
+ "space_on_focused_mute_btn": {
+  "before": "true",
+  "after": "true",
+  "state": {
+   "mode": "play",
+   "phase": "flight",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 2,
+   "level": "first-light"
+  }
+ },
+ "keyboard_throw": {
+  "mode": "result",
+  "phase": "won",
+  "lit": 3,
+  "score": 1100,
+  "launchesLeft": 2,
+  "level": "first-light"
+ },
+ "kb_tap_note": "see frame count below",
+ "kb_tap_frames": 24,
+ "rapid_space": {
+  "mode": "play",
+  "phase": "flight",
+  "lit": 0,
+  "score": 0,
+  "launchesLeft": 2,
+  "level": "first-light"
+ },
+ "rapid_R": {
+  "mode": "play",
+  "phase": "aiming",
+  "lit": 0,
+  "score": 0,
+  "launchesLeft": 3,
+  "level": "first-light"
+ },
+ "rapid_drags": {
+  "mode": "play",
+  "phase": "flight",
+  "lit": 0,
+  "score": 0,
+  "launchesLeft": 2,
+  "level": "first-light"
+ },
+ "esc_midflight": {
+  "at_esc": {
+   "mode": "play",
+   "phase": "flight",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 2,
+   "level": "first-light"
+  },
+  "while_menu_1.5s": {
+   "mode": "levels",
+   "phase": "flight",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 2,
+   "level": "first-light"
+  },
+  "after_back_1.5s": {
+   "mode": "result",
+   "phase": "won",
+   "lit": 3,
+   "score": 1100,
+   "launchesLeft": 2,
+   "level": "first-light"
+  }
+ },
+ "enter_during_win_delay": {
+  "state": {
+   "mode": "play",
+   "phase": "aiming",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 3,
+   "level": "the-bend"
+  },
+  "panels": []
+ },
+ "resize_middrag_view": {
+  "scale": 0.6305,
+  "rot": false,
+  "H": 960,
+  "ox": 5.850000000000023,
+  "oy": 147.36
+ },
+ "resize_middrag_after_release": {
+  "mode": "play",
+  "phase": "flight",
+  "lit": 0,
+  "score": 0,
+  "launchesLeft": 2,
+  "level": "first-light"
+ },
+ "resize_midflight": {
+  "state": {
+   "mode": "play",
+   "phase": "flight",
+   "lit": 2,
+   "score": 300,
+   "launchesLeft": 2,
+   "level": "first-light"
+  },
+  "canvas": [
+   300,
+   300
+  ]
+ },
+ "right_click": {
+  "mode": "play",
+  "phase": "aiming",
+  "lit": 0,
+  "score": 0,
+  "launchesLeft": 3,
+  "level": "first-light"
+ },
+ "double_launch": {
+  "mode": "play",
+  "phase": "flight",
+  "lit": 0,
+  "score": 0,
+  "launchesLeft": 2,
+  "level": "first-light"
+ },
+ "frame_idle_l12": {
+  "n": 179,
+  "median_ms": 16.7,
+  "p95_ms": 16.7,
+  "max_ms": 16.8
+ },
+ "frame_play_l12": {
+  "n": 517,
+  "median_ms": 16.7,
+  "p95_ms": 16.7,
+  "max_ms": 16.8
+ },
+ "leak": {
+  "heap_before_MB": 3.2,
+  "heap_after_MB": 2.2,
+  "dom_nodes_before": 147,
+  "dom_nodes_after": 147
+ },
+ "frozen_resume": {
+  "ok": true,
+  "state_100ms_after_resume": {
+   "mode": "play",
+   "phase": "aiming",
+   "lit": 2,
+   "score": 300,
+   "launchesLeft": 4,
+   "level": "the-loom"
+  }
+ },
+ "ls_getter_throws": {
+  "won": "won",
+  "level_select_ok": true,
+  "result_best_line": null
+ },
+ "ls_setItem_quota": {
+  "won": "won",
+  "level_select_ok": true,
+  "result_best_line": null
+ },
+ "ls_corrupt_json": {
+  "won": "won",
+  "level_select_ok": true,
+  "result_best_line": null
+ },
+ "ls_corrupt_shape": {
+  "won": "won",
+  "level_select_ok": true,
+  "result_best_line": null
+ },
+ "ls_unlock_all_json": {
+  "won": "won",
+  "level_select_ok": true,
+  "result_best_line": null
+ },
+ "reduced_motion": {
+  "matches": true,
+  "card_animation_name_title": "0.3s, 0.3s"
+ },
+ "errors": []
+}

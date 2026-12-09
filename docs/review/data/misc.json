@@ -1,0 +1,12 @@
+{
+ "label_before": "Dec 9",
+ "label_after_midnight_no_reload": "Dec 9",
+ "daily_level_after_midnight": "daily-2026-12-10",
+ "levels_screen_buttons": [
+  "Level 1First Light",
+  "btn-levels-back"
+ ],
+ "title_visible_possible": false,
+ "title_initial_focus": "BODY",
+ "enter_on_title_starts": null
+}

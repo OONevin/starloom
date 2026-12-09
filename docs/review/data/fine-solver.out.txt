@@ -1,0 +1,19 @@
+{"id":"first-light","par":1,"launches":3,"stars":3,"solverMin":1,"oneThrowWinShare":3.339,"oneThrowWinCells":613,"winDegBands":17,"lightsAnythingShare":6.1,"ms":759}
+{"id":"the-bend","par":1,"launches":3,"stars":3,"solverMin":1,"oneThrowWinShare":1.187,"oneThrowWinCells":218,"winDegBands":24,"lightsAnythingShare":10.1,"ms":646}
+{"id":"escape-velocity","par":1,"launches":3,"stars":3,"solverMin":1,"oneThrowWinShare":1.187,"oneThrowWinCells":218,"winDegBands":16,"lightsAnythingShare":9,"ms":534}
+{"id":"the-void","par":1,"launches":3,"stars":4,"solverMin":1,"oneThrowWinShare":1.612,"oneThrowWinCells":296,"winDegBands":43,"lightsAnythingShare":14.3,"ms":661}
+{"id":"binary","par":1,"launches":3,"stars":3,"solverMin":1,"oneThrowWinShare":0.948,"oneThrowWinCells":174,"winDegBands":17,"lightsAnythingShare":8.9,"ms":677}
+{"id":"slingshot","par":1,"launches":3,"stars":4,"solverMin":1,"oneThrowWinShare":0.833,"oneThrowWinCells":153,"winDegBands":19,"lightsAnythingShare":9,"ms":574}
+{"id":"two-hands","par":2,"launches":4,"stars":4,"solverMin":2,"oneThrowWinShare":0,"oneThrowWinCells":0,"winDegBands":0,"lightsAnythingShare":11.7,"ms":580}
+{"id":"fork","par":2,"launches":4,"stars":5,"solverMin":2,"oneThrowWinShare":0,"oneThrowWinCells":0,"winDegBands":0,"lightsAnythingShare":14,"ms":616}
+{"id":"gatekeepers","par":1,"launches":3,"stars":4,"solverMin":1,"oneThrowWinShare":0.245,"oneThrowWinCells":45,"winDegBands":8,"lightsAnythingShare":7.6,"ms":575}
+{"id":"orbit","par":2,"launches":4,"stars":5,"solverMin":2,"oneThrowWinShare":0,"oneThrowWinCells":0,"winDegBands":0,"lightsAnythingShare":15.8,"ms":636}
+{"id":"tangle","par":3,"launches":5,"stars":6,"solverMin":3,"oneThrowWinShare":0,"oneThrowWinCells":0,"winDegBands":0,"lightsAnythingShare":24.5,"ms":743}
+{"id":"the-loom","par":3,"launches":5,"stars":8,"solverMin":3,"oneThrowWinShare":0,"oneThrowWinCells":0,"winDegBands":0,"lightsAnythingShare":24.5,"ms":907}
+DAILY 2026-12-09 {"id":"daily-2026-12-09","par":1,"launches":3,"stars":3,"solverMin":1,"oneThrowWinShare":2.952,"oneThrowWinCells":542,"winDegBands":19,"lightsAnythingShare":9.3,"ms":616,"attempts":4,"fallback":false}
+DAILY 2026-12-10 {"id":"daily-2026-12-10","par":1,"launches":3,"stars":2,"solverMin":1,"oneThrowWinShare":2.255,"oneThrowWinCells":414,"winDegBands":23,"lightsAnythingShare":6,"ms":560,"attempts":6,"fallback":false}
+DAILY 2026-12-11 {"id":"daily-2026-12-11","par":1,"launches":3,"stars":3,"solverMin":1,"oneThrowWinShare":5.359,"oneThrowWinCells":984,"winDegBands":44,"lightsAnythingShare":14.2,"ms":706,"attempts":1,"fallback":false}
+DAILY 2026-12-12 {"id":"daily-2026-12-12","par":1,"launches":3,"stars":2,"solverMin":1,"oneThrowWinShare":8.813,"oneThrowWinCells":1618,"winDegBands":48,"lightsAnythingShare":12.6,"ms":509,"attempts":3,"fallback":false}
+DAILY 2026-12-13 {"id":"daily-2026-12-13","par":1,"launches":3,"stars":2,"solverMin":1,"oneThrowWinShare":9.515,"oneThrowWinCells":1747,"winDegBands":53,"lightsAnythingShare":13.4,"ms":495,"attempts":3,"fallback":false}
+DAILY 2026-12-14 {"id":"daily-2026-12-14","par":2,"launches":4,"stars":5,"solverMin":2,"oneThrowWinShare":0,"oneThrowWinCells":0,"winDegBands":0,"lightsAnythingShare":19.5,"ms":882,"attempts":4,"fallback":false}
+DAILY 2026-12-15 {"id":"daily-2026-12-15","par":1,"launches":3,"stars":2,"solverMin":1,"oneThrowWinShare":4.096,"oneThrowWinCells":752,"winDegBands":20,"lightsAnythingShare":5,"ms":503,"attempts":1,"fallback":false}

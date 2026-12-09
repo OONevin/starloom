@@ -1,0 +1,50 @@
+{
+ "desktop_x1": {
+  "frames": 567,
+  "median_ms": 16.7,
+  "p95_ms": 16.8,
+  "max_ms": 33.3,
+  "main_thread_busy_ms_per_frame": 3.33,
+  "script_ms_per_frame": 0.39
+ },
+ "desktop_x4": {
+  "frames": 594,
+  "median_ms": 16.7,
+  "p95_ms": 16.7,
+  "max_ms": 33.4,
+  "main_thread_busy_ms_per_frame": 14.18,
+  "script_ms_per_frame": 1.18
+ },
+ "desktop_x6": {
+  "frames": 587,
+  "median_ms": 16.7,
+  "p95_ms": 33.4,
+  "max_ms": 50,
+  "main_thread_busy_ms_per_frame": 19.56,
+  "script_ms_per_frame": 1.8
+ },
+ "phone_x1": {
+  "frames": 579,
+  "median_ms": 16.7,
+  "p95_ms": 16.8,
+  "max_ms": 16.8,
+  "main_thread_busy_ms_per_frame": 3.87,
+  "script_ms_per_frame": 0.34
+ },
+ "phone_x4": {
+  "frames": 580,
+  "median_ms": 16.7,
+  "p95_ms": 16.8,
+  "max_ms": 33.5,
+  "main_thread_busy_ms_per_frame": 15.44,
+  "script_ms_per_frame": 1.15
+ },
+ "phone_x6": {
+  "frames": 439,
+  "median_ms": 16.7,
+  "p95_ms": 33.4,
+  "max_ms": 66.6,
+  "main_thread_busy_ms_per_frame": 23.65,
+  "script_ms_per_frame": 1.95
+ }
+}
