@@ -204,3 +204,20 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* R-13: on narrow phones keep the whole level name (the date of the Daily too) by dropping the level number */
+@media (max-width: 520px) {
+  .hud-level span { display: none; }
+  .hud-level strong { font-size: 15px; }
+  .hud-stats { gap: 8px; }
+}
+
+/* R-13: dock the result panel to the bottom of a portrait phone so the finished constellation stays visible */
+@media (max-width: 600px) and (orientation: portrait) {
+  #panel-result { align-items: end; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  #panel-result .result-card { padding: 16px 18px 14px; }
+}
+
+/* R-20: HUD icon buttons are 44 px and restart is set apart from mute */
+.icon-btn { width: 44px; height: 44px; }
+#btn-restart { margin-right: 8px; }
