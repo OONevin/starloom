@@ -1,0 +1,1040 @@
+{
+ "about": "Evidence collected by the independent re-review agent (review/QA role) on 2026-12-09 (CT) against the live site https://oonevin.github.io/starloom/ at commit 879bb27. See docs/review/RE_REVIEW.md.",
+ "tests": {
+  "npm_test": "14 files, 346 passed",
+  "timezones": {
+   "UTC": "346 passed",
+   "Pacific/Kiritimati": "346 passed",
+   "America/Los_Angeles": "346 passed"
+  }
+ },
+ "coverage": {
+  "lines_pct": 95.15,
+  "statements_pct": 94.77,
+  "branches_pct": 90.99,
+  "functions_pct": 94.83,
+  "main_js_lines_pct": 89.62,
+  "excluding_main_js_lines_pct": 96.58,
+  "src_core_lines_pct": 99.73
+ },
+ "live_smoke": {
+  "servedFrom": "https://oonevin.github.io/starloom/",
+  "mobile": {
+   "phase": "won",
+   "scrollWidth": 390,
+   "scrollHeight": 844,
+   "view": {
+    "scale": 0.6305,
+    "rot": false,
+    "H": 960,
+    "ox": 5.850000000000023,
+    "oy": 147.36
+   },
+   "playAreaWidthShare": 0.9699999999999999
+  },
+  "errors": [],
+  "daily": {
+   "level": "daily-2026-12-09",
+   "phase": "won",
+   "score": 1700
+  },
+  "restart": {
+   "mode": "play",
+   "phase": "aiming",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 4,
+   "level": "daily-2026-12-09"
+  },
+  "landscapeLevelSelectFits": true,
+  "smallLandscapeLevelSelectFits": true,
+  "desktop_levels_won": "12/12"
+ },
+ "live_site_matches_build": {
+  "index.html": true,
+  "styles.css": true,
+  "src/main.js": true,
+  "src/render/renderer.js": true,
+  "src/core/daily.js": true
+ },
+ "daily_distribution_2027_365_days": {
+  "par": {
+   "1": 91,
+   "2": 229,
+   "3": 45
+  },
+  "stars": {
+   "4": 57,
+   "5": 34,
+   "6": 85,
+   "7": 148,
+   "8": 39,
+   "9": 2
+  },
+  "fallbacks": 0
+ },
+ "daily_fine_grid_1deg_0.02": {
+  "par1Days": 91,
+  "par1DaysOver3pct": 1,
+  "oneThrowShareMin": 0.00196,
+  "oneThrowShareMedian": 0.0209,
+  "oneThrowShareMax": 0.0302,
+  "daysWhereFineMinBelowPar": [
+   [
+    "2027-05-05",
+    3,
+    2
+   ]
+  ]
+ },
+ "preview_vs_star_cores": {
+  "previews_cut_short_at_star_core": 0,
+  "sampled": 6768,
+  "previous_review": 496
+ },
+ "dev_server_r16": {
+  "listen": "127.0.0.1:8899",
+  "status": {
+   "/": 200,
+   "/index.html": 200,
+   "/styles.css": 200,
+   "/src/main.js": 200,
+   "/package.json": 404,
+   "/.git/config": 404,
+   "/docs/AI_PROVENANCE.md": 404,
+   "/src/": 404,
+   "/src/../package.json": 404,
+   "/%2e%2e/package.json": 404,
+   "/src/%2e%2e/package.json": 404
+  }
+ },
+ "npm_audit": "0 vulnerabilities",
+ "flows": {
+  "R11_focus_on_load": "btn-play",
+  "R11_enter_without_tab_starts": {
+   "mode": "play",
+   "phase": "aiming",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 3,
+   "level": "first-light"
+  },
+  "R11_shift_fine": {
+   "delta_normal_300ms_rad": null,
+   "delta_shift_300ms_rad": 0.096
+  },
+  "R06_after_miss_state": {
+   "mode": "play",
+   "phase": "aiming",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 2,
+   "level": "the-bend"
+  },
+  "R06_toast": "Drifted into the dark. 0 of 3 stars lit, 2 launches left.",
+  "R19_enter_during_win_delay": {
+   "panel_visible_at_enter": false,
+   "state_after_enter": {
+    "mode": "result",
+    "phase": "won",
+    "lit": 3,
+    "score": 1100,
+    "launchesLeft": 2,
+    "level": "first-light"
+   },
+   "level_name": "First Light"
+  },
+  "R19_panel_after_delay": true,
+  "R03_loss_state": {
+   "mode": "result",
+   "phase": "lost",
+   "lit": 0,
+   "score": 0,
+   "launchesLeft": 0,
+   "level": "the-bend"
+  },
+  "R03_after_loss_levels_back": {
+   "state": {
+    "mode": "result",
+    "phase": "lost",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 0,
+    "level": "the-bend"
+   },
+   "resultPanelVisible": true
+  },
+  "R17_midnight": {
+   "label_before": "Dec 9",
+   "label_after_visibilitychange": "Dec 10",
+   "daily_started": "daily-2026-12-10"
+  },
+  "R09_no-preference": {
+   "max_particles": 14,
+   "css": {
+    "toastTransition": "0.3s, 0.3s",
+    "screenAnim": "fade"
+   }
+  },
+  "R09_reduce": {
+   "max_particles": 5,
+   "css": {
+    "toastTransition": "0s",
+    "screenAnim": "none"
+   }
+  },
+  "errors": []
+ },
+ "keyboard_shift_r11": {
+  "R11_aim_deg": [
+   -79.3,
+   -41.11,
+   -33.78
+  ],
+  "normal_deg_400ms": 38.19,
+  "shift_deg_400ms": 7.33
+ },
+ "viewports": {
+  "portrait390x844": {
+   "title_focus": "btn-play",
+   "levels_rects": {
+    "btn-levels-back": {
+     "x": 82,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 200,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    },
+    "level-grid": {
+     "x": 41,
+     "y": 91,
+     "w": 308,
+     "h": 652,
+     "inView": true,
+     "hittable": true,
+     "text": "Daily Loom Dec 9 new today Level 1 First Light Level 2 Locke"
+    }
+   },
+   "levels_buttons_offscreen": {
+    "scrollable": false,
+    "scrollH": 844,
+    "clientH": 844,
+    "offscreen": [],
+    "total": 15
+   },
+   "levels_after_scroll_back_visible": {
+    "btn-levels-back": {
+     "x": 82,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 200,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    }
+   },
+   "hud_level12": {
+    "text": "The Loom",
+    "numVisible": false,
+    "clipped": true,
+    "w": 68.15625,
+    "h": 15.390625
+   },
+   "hud_daily": {
+    "text": "Daily Loom · Dec 9",
+    "clipped": true,
+    "w": 126.3
+   },
+   "hud_buttons": {
+    "btn-menu": {
+     "x": 6,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-restart": {
+     "x": 282,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-mute": {
+     "x": 340,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    }
+   },
+   "hud_gap_restart_mute": 14,
+   "result_card": {
+    "y": 490,
+    "bottom": 832,
+    "h": 342,
+    "vh": 844,
+    "centreOffsetShare": 0.283
+   },
+   "R03_levels_screen": true,
+   "R03_after_back": {
+    "state": {
+     "mode": "result",
+     "phase": "won",
+     "lit": 8,
+     "score": 2000,
+     "launchesLeft": 2,
+     "level": "the-loom"
+    },
+    "resultPanelVisible": true,
+    "levelsVisible": false
+   },
+   "home_button": {
+    "titleVisible": true,
+    "focus": "btn-play"
+   },
+   "daily_state": {
+    "mode": "play",
+    "phase": "aiming",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 4,
+    "level": "daily-2026-12-09"
+   },
+   "daily_result_state": {
+    "mode": "result",
+    "phase": "won",
+    "lit": 6,
+    "score": 1700,
+    "launchesLeft": 2,
+    "level": "daily-2026-12-09"
+   },
+   "levels_daily_tile": {
+    "text": "Daily Loom Dec 9 new today",
+    "label": "Daily Loom, Dec 9, not played yet",
+    "y": 91,
+    "h": 88,
+    "inView": true
+   },
+   "levels_daily_tile_after": {
+    "text": "Daily Loom Dec 9 ✦✦✦ done today",
+    "label": "Daily Loom, Dec 9, done, best 3 of 3"
+   }
+  },
+  "portrait360x640": {
+   "title_focus": "btn-play",
+   "levels_rects": {
+    "btn-levels-back": {
+     "x": 67,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": false,
+     "hittable": false,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 185,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": false,
+     "hittable": false,
+     "text": "Title"
+    },
+    "level-grid": {
+     "x": 41,
+     "y": 91,
+     "w": 278,
+     "h": 652,
+     "inView": false,
+     "hittable": true,
+     "text": "Daily Loom Dec 9 new today Level 1 First Light Level 2 Locke"
+    }
+   },
+   "levels_buttons_offscreen": {
+    "scrollable": true,
+    "scrollH": 844,
+    "clientH": 640,
+    "offscreen": [
+     "Level 9 Locked",
+     "Level 10 Locked",
+     "Level 11 Locked",
+     "Level 12 Locked",
+     "Back",
+     "Title"
+    ],
+    "total": 15
+   },
+   "levels_after_scroll_back_visible": {
+    "btn-levels-back": {
+     "x": 67,
+     "y": 553,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 185,
+     "y": 553,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    }
+   },
+   "hud_level12": {
+    "text": "The Loom",
+    "numVisible": false,
+    "clipped": true,
+    "w": 68.15625,
+    "h": 15.390625
+   },
+   "hud_daily": {
+    "text": "Daily Loom · Dec 9",
+    "clipped": false,
+    "w": 119.8
+   },
+   "hud_buttons": {
+    "btn-menu": {
+     "x": 6,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-restart": {
+     "x": 252,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-mute": {
+     "x": 310,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    }
+   },
+   "hud_gap_restart_mute": 14,
+   "result_card": {
+    "y": 286,
+    "bottom": 628,
+    "h": 342,
+    "vh": 640,
+    "centreOffsetShare": 0.214
+   },
+   "R03_levels_screen": true,
+   "R03_after_back": {
+    "state": {
+     "mode": "result",
+     "phase": "won",
+     "lit": 8,
+     "score": 2000,
+     "launchesLeft": 2,
+     "level": "the-loom"
+    },
+    "resultPanelVisible": true,
+    "levelsVisible": false
+   },
+   "home_button": {
+    "titleVisible": true,
+    "focus": "btn-play"
+   },
+   "daily_state": {
+    "mode": "play",
+    "phase": "aiming",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 4,
+    "level": "daily-2026-12-09"
+   },
+   "daily_result_state": {
+    "mode": "result",
+    "phase": "won",
+    "lit": 6,
+    "score": 1700,
+    "launchesLeft": 2,
+    "level": "daily-2026-12-09"
+   },
+   "levels_daily_tile": {
+    "text": "Daily Loom Dec 9 new today",
+    "label": "Daily Loom, Dec 9, not played yet",
+    "y": 91,
+    "h": 88,
+    "inView": true
+   },
+   "levels_daily_tile_after": {
+    "text": "Daily Loom Dec 9 ✦✦✦ done today",
+    "label": "Daily Loom, Dec 9, done, best 3 of 3"
+   }
+  },
+  "land844x390": {
+   "title_focus": "btn-play",
+   "levels_rects": {
+    "btn-levels-back": {
+     "x": 325,
+     "y": 314.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 427,
+     "y": 314.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    },
+    "level-grid": {
+     "x": 119,
+     "y": 68.5,
+     "w": 606,
+     "h": 238,
+     "inView": true,
+     "hittable": true,
+     "text": "Daily Loom Dec 9 new today Level 1 First Light Level 2 Locke"
+    }
+   },
+   "levels_buttons_offscreen": {
+    "scrollable": false,
+    "scrollH": 390,
+    "clientH": 390,
+    "offscreen": [],
+    "total": 15
+   },
+   "levels_after_scroll_back_visible": {
+    "btn-levels-back": {
+     "x": 325,
+     "y": 314.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 427,
+     "y": 314.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    }
+   },
+   "hud_level12": {
+    "text": "The Loom",
+    "numVisible": true,
+    "clipped": false,
+    "w": 80.453125,
+    "h": 22
+   },
+   "hud_daily": {
+    "text": "Daily Loom · Dec 9",
+    "clipped": false,
+    "w": 150.1
+   },
+   "hud_buttons": {
+    "btn-menu": {
+     "x": 10,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-restart": {
+     "x": 730,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-mute": {
+     "x": 790,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    }
+   },
+   "hud_gap_restart_mute": 16,
+   "result_card": {
+    "y": 56,
+    "bottom": 334,
+    "h": 278,
+    "vh": 390,
+    "centreOffsetShare": 0
+   },
+   "R03_levels_screen": true,
+   "R03_after_back": {
+    "state": {
+     "mode": "result",
+     "phase": "won",
+     "lit": 8,
+     "score": 2000,
+     "launchesLeft": 2,
+     "level": "the-loom"
+    },
+    "resultPanelVisible": true,
+    "levelsVisible": false
+   },
+   "home_button": {
+    "titleVisible": true,
+    "focus": "btn-play"
+   },
+   "daily_state": {
+    "mode": "play",
+    "phase": "aiming",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 4,
+    "level": "daily-2026-12-09"
+   },
+   "daily_result_state": {
+    "mode": "result",
+    "phase": "won",
+    "lit": 6,
+    "score": 1700,
+    "launchesLeft": 2,
+    "level": "daily-2026-12-09"
+   },
+   "levels_daily_tile": {
+    "text": "Daily Loom Dec 9 new today",
+    "label": "Daily Loom, Dec 9, not played yet",
+    "y": 68.5,
+    "h": 64,
+    "inView": true
+   },
+   "levels_daily_tile_after": {
+    "text": "Daily Loom Dec 9 ✦✦✦ done today",
+    "label": "Daily Loom, Dec 9, done, best 3 of 3"
+   }
+  },
+  "land568x320": {
+   "title_focus": "btn-play",
+   "levels_rects": {
+    "btn-levels-back": {
+     "x": 187,
+     "y": 238.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 289,
+     "y": 238.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    },
+    "level-grid": {
+     "x": 21,
+     "y": 74.5,
+     "w": 526,
+     "h": 156,
+     "inView": true,
+     "hittable": true,
+     "text": "Daily Loom Dec 9 new today First Light Locked Locked Locked "
+    }
+   },
+   "levels_buttons_offscreen": {
+    "scrollable": false,
+    "scrollH": 320,
+    "clientH": 320,
+    "offscreen": [],
+    "total": 15
+   },
+   "levels_after_scroll_back_visible": {
+    "btn-levels-back": {
+     "x": 187,
+     "y": 238.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 289,
+     "y": 238.5,
+     "w": 92,
+     "h": 42,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    }
+   },
+   "hud_level12": {
+    "text": "The Loom",
+    "numVisible": true,
+    "clipped": false,
+    "w": 80.453125,
+    "h": 22
+   },
+   "hud_daily": {
+    "text": "Daily Loom · Dec 9",
+    "clipped": false,
+    "w": 150.1
+   },
+   "hud_buttons": {
+    "btn-menu": {
+     "x": 10,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-restart": {
+     "x": 454,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-mute": {
+     "x": 514,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    }
+   },
+   "hud_gap_restart_mute": 16,
+   "result_card": {
+    "y": 25,
+    "bottom": 295,
+    "h": 270,
+    "vh": 320,
+    "centreOffsetShare": 0
+   },
+   "R03_levels_screen": true,
+   "R03_after_back": {
+    "state": {
+     "mode": "result",
+     "phase": "won",
+     "lit": 8,
+     "score": 2000,
+     "launchesLeft": 2,
+     "level": "the-loom"
+    },
+    "resultPanelVisible": true,
+    "levelsVisible": false
+   },
+   "home_button": {
+    "titleVisible": true,
+    "focus": "btn-play"
+   },
+   "daily_state": {
+    "mode": "play",
+    "phase": "aiming",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 4,
+    "level": "daily-2026-12-09"
+   },
+   "daily_result_state": {
+    "mode": "result",
+    "phase": "won",
+    "lit": 6,
+    "score": 1700,
+    "launchesLeft": 2,
+    "level": "daily-2026-12-09"
+   },
+   "levels_daily_tile": {
+    "text": "Daily Loom Dec 9 new today",
+    "label": "Daily Loom, Dec 9, not played yet",
+    "y": 74.5,
+    "h": 64,
+    "inView": true
+   },
+   "levels_daily_tile_after": {
+    "text": "Daily Loom Dec 9 ✦✦✦ done today",
+    "label": "Daily Loom, Dec 9, done, best 3 of 3"
+   }
+  },
+  "desktop1280x720": {
+   "title_focus": "btn-play",
+   "levels_rects": {
+    "btn-levels-back": {
+     "x": 527,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": false,
+     "hittable": false,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 645,
+     "y": 757,
+     "w": 108,
+     "h": 48,
+     "inView": false,
+     "hittable": false,
+     "text": "Title"
+    },
+    "level-grid": {
+     "x": 445,
+     "y": 91,
+     "w": 390,
+     "h": 652,
+     "inView": false,
+     "hittable": true,
+     "text": "Daily Loom Dec 9 new today Level 1 First Light Level 2 Locke"
+    }
+   },
+   "levels_buttons_offscreen": {
+    "scrollable": true,
+    "scrollH": 844,
+    "clientH": 720,
+    "offscreen": [
+     "Level 11 Locked",
+     "Level 12 Locked",
+     "Back",
+     "Title"
+    ],
+    "total": 15
+   },
+   "levels_after_scroll_back_visible": {
+    "btn-levels-back": {
+     "x": 527,
+     "y": 633,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Back"
+    },
+    "btn-home": {
+     "x": 645,
+     "y": 633,
+     "w": 108,
+     "h": 48,
+     "inView": true,
+     "hittable": true,
+     "text": "Title"
+    }
+   },
+   "hud_level12": {
+    "text": "The Loom",
+    "numVisible": true,
+    "clipped": false,
+    "w": 80.453125,
+    "h": 22
+   },
+   "hud_daily": {
+    "text": "Daily Loom · Dec 9",
+    "clipped": false,
+    "w": 150.1
+   },
+   "hud_buttons": {
+    "btn-menu": {
+     "x": 10,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-restart": {
+     "x": 1166,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    },
+    "btn-mute": {
+     "x": 1226,
+     "y": 6,
+     "w": 44,
+     "h": 44,
+     "inView": true,
+     "hittable": true,
+     "text": ""
+    }
+   },
+   "hud_gap_restart_mute": 16,
+   "result_card": {
+    "y": 180,
+    "bottom": 540,
+    "h": 360,
+    "vh": 720,
+    "centreOffsetShare": 0
+   },
+   "R03_levels_screen": true,
+   "R03_after_back": {
+    "state": {
+     "mode": "result",
+     "phase": "won",
+     "lit": 8,
+     "score": 2000,
+     "launchesLeft": 2,
+     "level": "the-loom"
+    },
+    "resultPanelVisible": true,
+    "levelsVisible": false
+   },
+   "home_button": {
+    "titleVisible": true,
+    "focus": "btn-play"
+   },
+   "daily_state": {
+    "mode": "play",
+    "phase": "aiming",
+    "lit": 0,
+    "score": 0,
+    "launchesLeft": 4,
+    "level": "daily-2026-12-09"
+   },
+   "daily_result_state": {
+    "mode": "result",
+    "phase": "won",
+    "lit": 6,
+    "score": 1700,
+    "launchesLeft": 2,
+    "level": "daily-2026-12-09"
+   },
+   "levels_daily_tile": {
+    "text": "Daily Loom Dec 9 new today",
+    "label": "Daily Loom, Dec 9, not played yet",
+    "y": 91,
+    "h": 88,
+    "inView": true
+   },
+   "levels_daily_tile_after": {
+    "text": "Daily Loom Dec 9 ✦✦✦ done today",
+    "label": "Daily Loom, Dec 9, done, best 3 of 3"
+   }
+  }
+ },
+ "viewport_run_errors": [],
+ "viewport_run_external_requests": [],
+ "viewport_run_request_count": 110,
+ "level_select_scroll": {
+  "portrait360x640": {
+   "overflowY": "auto",
+   "scrollH": 844,
+   "clientH": 640,
+   "backBottom": 805,
+   "vh": 640,
+   "cardTop": 16,
+   "cardBottom": 828,
+   "scrollbarWidth": 0,
+   "scrollTop_after_wheel": 204,
+   "back_after_wheel": {
+    "top": 553,
+    "bottom": 601,
+    "inView": true
+   }
+  },
+  "desktop1280x720": {
+   "overflowY": "auto",
+   "scrollH": 844,
+   "clientH": 720,
+   "backBottom": 805,
+   "vh": 720,
+   "cardTop": 16,
+   "cardBottom": 828,
+   "scrollbarWidth": 0,
+   "scrollTop_after_wheel": 124,
+   "back_after_wheel": {
+    "top": 633,
+    "bottom": 681,
+    "inView": true
+   }
+  },
+  "desktop1366x768": {
+   "overflowY": "auto",
+   "scrollH": 844,
+   "clientH": 768,
+   "backBottom": 805,
+   "vh": 768,
+   "cardTop": 16,
+   "cardBottom": 828,
+   "scrollbarWidth": 0,
+   "scrollTop_after_wheel": 76,
+   "back_after_wheel": {
+    "top": 681,
+    "bottom": 729,
+    "inView": true
+   }
+  },
+  "portrait390x667": {
+   "overflowY": "auto",
+   "scrollH": 844,
+   "clientH": 667,
+   "backBottom": 805,
+   "vh": 667,
+   "cardTop": 16,
+   "cardBottom": 828,
+   "scrollbarWidth": 0,
+   "scrollTop_after_wheel": 177,
+   "back_after_wheel": {
+    "top": 580,
+    "bottom": 628,
+    "inView": true
+   }
+  }
+ }
+}
