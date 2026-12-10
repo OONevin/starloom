@@ -85,6 +85,18 @@ describe('fitView and view transforms', () => {
   it('never returns a negative scale', () => {
     expect(fitView(0, 0, WORLD, 56).scale).toBeGreaterThanOrEqual(0);
   });
+  it('keeps the world below the HUD and inside safe-area insets', () => {
+    const plain = fitView(390, 844, WORLD, 56, 1);
+    const same = fitView(390, 844, WORLD, 56, 1, { top: 0, right: 0, bottom: 0, left: 0 });
+    expect(same).toEqual(plain);
+    const inset = fitView(390, 844, WORLD, 56, 1, { top: 47, right: 0, bottom: 34, left: 0 });
+    expect(inset.rot).toBe(false);
+    expect(inset.oy).toBeGreaterThanOrEqual(56 + 47);
+    expect(inset.oy + WORLD.h * inset.scale).toBeLessThanOrEqual(844 - 34 + 1e-6);
+    const side = fitView(800, 400, WORLD, 0, 1, { top: 0, right: 20, bottom: 0, left: 40 });
+    expect(side.ox).toBeGreaterThanOrEqual(40);
+    expect(side.ox + WORLD.h * side.scale).toBeLessThanOrEqual(800 - 20 + 1e-6);
+  });
 });
 
 describe('ui text', () => {

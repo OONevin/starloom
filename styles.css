@@ -6,19 +6,29 @@
   --panel: rgba(12, 16, 44, 0.82);
   --edge: rgba(140, 160, 255, 0.25);
   --hud-h: 56px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--ink);
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
+  width: 100%;
   height: 100%;
+  position: fixed;
+  inset: 0;
   overflow: hidden;
   background: #05071a;
   overscroll-behavior: none;
+  touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 #stage {
   position: fixed;
@@ -28,6 +38,7 @@ html, body {
   height: 100dvh;
   display: block;
   touch-action: none;
+  -webkit-touch-callout: none;
   cursor: crosshair;
 }
 .hud {
@@ -35,8 +46,8 @@ html, body {
   top: 0;
   left: 0;
   right: 0;
-  height: var(--hud-h);
-  padding: env(safe-area-inset-top) 10px 0;
+  height: calc(var(--hud-h) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) calc(10px + env(safe-area-inset-right, 0px)) 0 calc(10px + env(safe-area-inset-left, 0px));
   display: flex;
   align-items: center;
   gap: 8px;
@@ -69,6 +80,7 @@ html, body {
 .icon-btn[aria-pressed='true'] .waves { display: none; }
 .icon-btn[aria-pressed='true'] .slash { display: inline; }
 .icon-btn:hover, .btn:hover { border-color: rgba(160, 190, 255, 0.6); }
+.icon-btn:active, .btn:active { transform: scale(0.98); }
 .icon-btn:focus-visible, .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 .screen {
@@ -78,7 +90,7 @@ html, body {
   place-items: safe center;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
   background: radial-gradient(ellipse at center, rgba(5, 7, 26, 0.35), rgba(5, 7, 26, 0.75));
   animation: fade 0.35s ease-out;
 }
@@ -175,7 +187,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 
 /* Short landscape screens (phones on their side): compact menus that fit without scrolling. */
 @media (max-height: 520px) {
-  .screen { padding: 8px; }
+  .screen { padding: calc(8px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px)); }
   .card { padding: 12px 16px 12px; border-radius: 16px; width: min(640px, 100%); }
   h2 { font-size: 20px; margin-bottom: 8px; }
   .logo { font-size: 38px; margin: 0 0 2px; }
@@ -216,7 +228,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 @media (max-width: 520px) {
   .hud-level span { display: none; }
   .hud, .hud-stats { gap: 6px; }
-  .hud { padding-left: 6px; padding-right: 6px; }
+  .hud { padding-left: calc(6px + env(safe-area-inset-left, 0px)); padding-right: calc(6px + env(safe-area-inset-right, 0px)); }
   .pips { gap: 3px; }
   .score { min-width: 0; }
   .hud-level strong { font-size: 14px; letter-spacing: 0; white-space: normal; line-height: 1.1; }
@@ -224,7 +236,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 
 /* R-13: dock the result panel to the bottom of a portrait phone so the finished constellation stays visible */
 @media (max-width: 600px) and (orientation: portrait) {
-  #panel-result { align-items: end; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  #panel-result { align-items: end; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   #panel-result .result-card { padding: 16px 18px 14px; }
 }
 
@@ -234,7 +246,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 
 /* N-01: medium-height screens (portrait phones, 720p laptops): three columns of compact tiles so the level select fits without scrolling */
 @media (max-height: 860px) and (min-height: 521px) {
-  #screen-levels { padding: 10px; }
+  #screen-levels { padding: calc(10px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px)); }
   #screen-levels .card { padding: 14px 16px 12px; width: min(520px, 100%); }
   #screen-levels h2 { font-size: 22px; margin-bottom: 8px; }
   #screen-levels .level-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }

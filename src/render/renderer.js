@@ -2,6 +2,7 @@
 import { WORLD } from '../core/physics.js';
 import { PHASE } from '../core/game.js';
 import { fitView, screenToWorld as s2w, worldToScreen, viewMatrix } from './particles.js';
+import { readSafeArea } from '../ui/safe-area.js';
 import { renderSky, makeTwinkles } from './background.js';
 
 const TAU = Math.PI * 2;
@@ -24,7 +25,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     cssH = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.floor(cssW * dpr);
     canvas.height = Math.floor(cssH * dpr);
-    view = fitView(cssW, cssH, WORLD, hudHeight);
+    view = fitView(cssW, cssH, WORLD, hudHeight, 0.97, readSafeArea());
     sky = renderSky(cssW, cssH, dpr);
     twinkles = makeTwinkles(cssW, cssH);
   }

@@ -95,6 +95,21 @@ export function createAudio() {
       muted = !!m;
       if (master) master.gain.setTargetAtTime(muted ? 0 : 0.7, ctx.currentTime, 0.02);
     },
+    // The Web Audio context is suspended while the app is in the background and resumed
+    // when it is visible again. The mute flag itself lives in saved progress.
+    suspend() {
+      if (!ctx || ctx.state !== 'running' || typeof ctx.suspend !== 'function') return Promise.resolve(false);
+      return Promise.resolve()
+        .then(() => ctx.suspend())
+        .then(() => true, () => false);
+    },
+    resume() {
+      if (!ctx || ctx.state === 'closed' || typeof ctx.resume !== 'function') return Promise.resolve(false);
+      if (ctx.state === 'running') return Promise.resolve(true);
+      return Promise.resolve()
+        .then(() => ctx.resume())
+        .then(() => true, () => false);
+    },
     chime(chain) {
       const f = chimeFrequency(chain);
       voice(f, { type: 'sine', dur: 1.1, vol: 0.22 });
