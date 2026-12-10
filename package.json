@@ -11,7 +11,8 @@
     "coverage": "vitest run --coverage",
     "build": "node scripts/build.mjs",
     "preview": "npm run build && node scripts/serve.mjs _site",
-    "smoke": "python3 scripts/smoke.py docs/smoke"
+    "smoke": "python3 scripts/smoke.py docs/smoke",
+    "check:daily": "node scripts/check-daily.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",

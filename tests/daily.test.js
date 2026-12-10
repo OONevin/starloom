@@ -3,7 +3,7 @@ import { dailyLevel, dateKey, dailySeed, shareText } from '../src/core/daily.js'
 import { normalizeLevel } from '../src/core/level.js';
 import { replay, spacing } from '../src/core/weave.js';
 import { WORLD } from '../src/core/physics.js';
-import { assess } from '../src/core/solver.js';
+import { assess, assessGrids } from '../src/core/solver.js';
 import { MAX_ONE_THROW_SHARE } from '../src/core/daily.js';
 import { solve } from './solver.js';
 
@@ -72,7 +72,7 @@ describe('dailyLevel', () => {
       if (l.par === 1) expect(assess(l).oneThrowShare).toBeLessThanOrEqual(MAX_ONE_THROW_SHARE);
     }
   }, 60000);
-  it('has no cheaper solution than par on an independent, finer grid (every 8th day)', () => {
+  it('has no cheaper solution than par on an independent finer grid, every 8th day', () => {
     for (const k of KEYS.filter((_, i) => i % 8 === 0)) {
       const l = dailyLevel(k);
       const r = solve(l, { angleStepDeg: 1, powerStep: 0.025 });
@@ -80,6 +80,10 @@ describe('dailyLevel', () => {
       if (l.par === 1) expect(r.oneThrowCount / (r.samples * 41), k).toBeLessThan(0.04);
     }
   }, 120000);
+  it('regenerates the day the re-review found solvable below par (2027-05-05, N-03)', () => {
+    const l = dailyLevel('2027-05-05');
+    expect(assessGrids(l).min).toBe(l.par);
+  }, 60000);
   it('returns the identical object when asked again (the answer is cached)', () => {
     expect(dailyLevel('2027-02-02')).toBe(dailyLevel('2027-02-02'));
   });

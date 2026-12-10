@@ -2,7 +2,7 @@
 import { mulberry32, hashString } from './rng.js';
 import { WORLD } from './physics.js';
 import { buildLevel } from './weave.js';
-import { assess } from './solver.js';
+import { assess, assessGrids } from './solver.js';
 
 // R-05 difficulty targets: about 30% one-throw days, 45% two-throw days, 25% three-throw days.
 export const MAX_ONE_THROW_SHARE = 0.03; // at most 3% of sampled throws may win a par-1 day by themselves
@@ -59,6 +59,9 @@ function attempt(rnd) {
     const a = assess(level, grid);
     if (level.par === 1 ? a.oneThrowShare > MAX_ONE_THROW_SHARE : a.min < level.par) return null;
   }
+  // N-03: a last pass that pools three grids (down to 1 degree x 0.02 power). If it finds a solution
+  // cheaper than par, the layout is rejected and the next one is tried (regenerated).
+  if (level.par > 1 && assessGrids(level).min < level.par) return null;
   return level;
 }
 
