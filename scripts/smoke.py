@@ -168,6 +168,28 @@ def main():
             report['smallLandscapeLevelSelectFits'] = all(fits)
             sp.context.close()
 
+            # N-01/N-04/N-05: the whole level select (every tile, Back, Title) is on screen without scrolling,
+            # level numbers are shown, and the Back/Title buttons are at least 44 px tall
+            FIT_JS = '''() => {
+              const scr = document.getElementById('screen-levels');
+              const btns = [...document.querySelectorAll('#level-grid button, #btn-levels-back, #btn-home')];
+              const off = btns.filter(b => { const r = b.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth; }).length;
+              const labels = [...document.querySelectorAll('#level-grid li:not(.daily-tile) .n')].filter(n => n.getClientRects().length && getComputedStyle(n).display !== 'none').length;
+              const h = id => Math.round(document.getElementById(id).getBoundingClientRect().height);
+              return { offscreen: off, scrollable: scr.scrollHeight - scr.clientHeight > 1, levelLabels: labels, backHeight: h('btn-levels-back'), titleHeight: h('btn-home') };
+            }'''
+            report['levelSelect'] = {}
+            for (vw, vh) in [(360, 640), (390, 667), (1280, 720), (1366, 768), (390, 844), (844, 390), (568, 320)]:
+                fp = browser.new_context(viewport={'width': vw, 'height': vh}).new_page()
+                fp.goto(URL)
+                fp.wait_for_timeout(400)
+                fp.click('#btn-levels')
+                fp.wait_for_timeout(400)
+                report['levelSelect'][f'{vw}x{vh}'] = fp.evaluate(FIT_JS)
+                if (vw, vh) == (360, 640):
+                    fp.screenshot(path=str(OUT / '07-portrait360-levels.png'))
+                fp.context.close()
+
             # Phone-sized screen with touch
             m = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
             mp = m.new_page()
@@ -197,7 +219,8 @@ def main():
     (OUT / 'smoke-report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
     ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won' and report['landscapeLevelSelectFits']
-          and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] >= 3 and report['smallLandscapeLevelSelectFits'])
+          and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] >= 3 and report['smallLandscapeLevelSelectFits']
+          and all(v['offscreen'] == 0 and not v['scrollable'] and v['levelLabels'] == 12 and v['backHeight'] >= 44 and v['titleHeight'] >= 44 for v in report['levelSelect'].values()))
     print('SMOKE', 'PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)
 

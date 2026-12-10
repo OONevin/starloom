@@ -26,3 +26,18 @@ The independent review (`docs/REVIEW_FINDINGS.md`, commit `f5703e9`, reviewing `
 | R-20 | nit | HUD buttons 40 px | **Fixed (CSS)**: 44 px, restart set 8 px further from mute | `33ba7fe` |
 
 Summary: 19 fixed, 1 deferred (R-18), 0 won't-fix. R-02's deployment was prepared locally and is published only after the entrant approved the public repository.
+
+## Re-review (`docs/review/RE_REVIEW.md`, commit `8a0543c`)
+
+The re-review verified 17 of the 20 earlier findings fixed, called R-05 and R-14 partial, left R-18 deferred, and added 6 new findings (N-01 to N-06). How the development agent handled them:
+
+| ID | Severity | Finding | Status | Commit(s) |
+| --- | --- | --- | --- | --- |
+| N-01 | minor | Level select runs off the bottom of 360×640, 390×667, 1280×720, 1366×768 | **Fixed**: three columns of compact tiles on screens 521–860 px tall; all tiles, Back and Title fit without scrolling (headless Chrome). The smoke test checks 7 viewport sizes | `0bf9481` |
+| N-02 | minor | Docs still say unpublished; no live URL; "first half second"; stale provenance note | **Fixed**: README links https://oonevin.github.io/starloom/ and says published; preview is "the first second"; PLAN M7 published; provenance session 3 note marked "since corrected" | `5d64bab` |
+| N-03 (R-05) | nit | Daily solver check coarser than the claim (2027-05-05 par 3 solvable in 2) | **Fixed by regeneration**: the generator adds a pooled pass over three grids down to 1° × 0.02 power and rejects layouts solvable below par; 2027-05-05 is now par 2. `scripts/check-daily.mjs` checks every day of 365: 0 below par, no fallbacks. Limit: solutions between the 1° × 0.02 samples are not ruled out (a 0.5° × 0.01 run was not completed) | `67de85a` |
+| N-04 | nit | Level numbers hidden at 568×320 | **Fixed**: the "Level N" label stays, beside the name | `0bf9481` |
+| N-05 | nit | Level-select Back/Title 42 px on landscape phones | **Fixed**: at least 44 px | `0bf9481` |
+| N-06 | nit | "every level in this preview" on the last result | **Fixed**: "That is every level." | `5d64bab` |
+| R-14 | nit | Doc drift | **Fixed** (the new drift is N-02, fixed above) | `1cdfd4a`, `5d64bab` |
+| R-18 | nit | Gradient cost | **Deferred** (unchanged) | none |

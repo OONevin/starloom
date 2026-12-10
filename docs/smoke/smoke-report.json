@@ -102,5 +102,56 @@
     "level": "daily-2026-12-09"
   },
   "landscapeLevelSelectFits": true,
-  "smallLandscapeLevelSelectFits": true
+  "smallLandscapeLevelSelectFits": true,
+  "levelSelect": {
+    "360x640": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 48,
+      "titleHeight": 48
+    },
+    "390x667": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 48,
+      "titleHeight": 48
+    },
+    "1280x720": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 48,
+      "titleHeight": 48
+    },
+    "1366x768": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 48,
+      "titleHeight": 48
+    },
+    "390x844": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 48,
+      "titleHeight": 48
+    },
+    "844x390": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 44,
+      "titleHeight": 44
+    },
+    "568x320": {
+      "offscreen": 0,
+      "scrollable": false,
+      "levelLabels": 12,
+      "backHeight": 44,
+      "titleHeight": 44
+    }
+  }
 }
