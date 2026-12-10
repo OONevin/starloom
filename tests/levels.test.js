@@ -6,9 +6,11 @@ import { solve, sampleThrows, throwMask, difficulty } from './solver.js';
 import { replay } from '../src/core/weave.js';
 
 describe('level data', () => {
-  it('ships 12 levels with unique ids', () => {
-    expect(LEVELS.length).toBe(12);
+  it('ships 24 levels with unique ids', () => {
+    expect(LEVELS.length).toBe(24);
     expect(new Set(LEVELS.map((l) => l.id)).size).toBe(LEVELS.length);
+    expect(LEVELS[12].id).toBe('the-needle');
+    expect(LEVELS.at(-1).id).toBe('night-loom');
   });
   it.each(LEVELS.map((l) => [l.id, l]))('%s is valid and has a name and hint', (_id, l) => {
     const n = normalizeLevel(l);
@@ -63,9 +65,21 @@ describe('level solvability (brute-force solver)', () => {
     return profiles.get(l.id);
   };
 
-  it('has a real difficulty curve: the random-throw win chance falls across the campaign', () => {
+  it('has a real difficulty curve: the first campaign falls, then the new pack teaches and climbs', () => {
     const p = LEVELS.map((l) => prof(l).p);
-    for (let i = 1; i < p.length; i++) expect(p[i]).toBeLessThanOrEqual(p[i - 1] * 1.5);
+    const first = p.slice(0, 12);
+    for (let i = 1; i < first.length; i++) expect(first[i], LEVELS[i].id).toBeLessThanOrEqual(first[i - 1] * 1.5);
+    expect(first.at(-1)).toBeLessThan(first[0] / 50);
+    const pack = p.slice(12);
+    // A new chapter, easier than the first finale, then harder again aside from two breathers.
+    expect(pack[0]).toBeGreaterThan(first.at(-1) * 5);
+    const breathers = new Set(['quiet-sky', 'open-hands']);
+    for (let i = 1; i < pack.length; i++) {
+      const id = LEVELS[12 + i].id;
+      if (breathers.has(id)) expect(pack[i], id).toBeGreaterThan(pack[i - 1]);
+      else expect(pack[i], id).toBeLessThanOrEqual(pack[i - 1] * 1.5);
+    }
+    expect(pack.at(-1)).toBeLessThan(pack[0] / 8);
     expect(p.at(-1)).toBeLessThan(p[0] / 50);
     expect(p.every((x) => x > 0)).toBe(true);
   });
@@ -74,6 +88,7 @@ describe('level solvability (brute-force solver)', () => {
     const pars = LEVELS.map((l) => l.par);
     expect(new Set(pars)).toEqual(new Set([1, 2, 3]));
     expect(pars.slice(0, 4).every((p) => p === 1)).toBe(true);
+    expect(pars.slice(12, 17).every((p) => p === 1)).toBe(true);
     expect(pars.slice(-2).every((p) => p === 3)).toBe(true);
   });
 

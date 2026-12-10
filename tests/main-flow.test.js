@@ -193,9 +193,10 @@ describe('main.js flows', () => {
     const sl = await boot();
     click('btn-levels');
     const buttons = [...document.querySelectorAll('#level-grid li:not(.daily-tile) button')];
-    expect(buttons.length).toBe(12);
+    expect(buttons.length).toBe(24);
     expect(buttons[0].disabled).toBe(false);
     expect(buttons[1].disabled).toBe(true);
+    expect(buttons[12].disabled).toBe(true);
     buttons[0].click();
     missThrow(sl);
     expect(sl.state.launchesLeft).toBe(2);

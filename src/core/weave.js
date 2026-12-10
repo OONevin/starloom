@@ -9,6 +9,8 @@ import { DEFAULTS } from './level.js';
 const withDefaults = (base) => ({
   giants: (base.giants ?? []).map((g) => ({ mass: DEFAULTS.giantMass, r: DEFAULTS.giantR, ...g })),
   voids: (base.voids ?? []).map((v) => ({ mass: DEFAULTS.voidMass, r: DEFAULTS.voidR, ...v })),
+  moons: (base.moons ?? []).map((m) => ({ mass: DEFAULTS.moonMass, r: DEFAULTS.moonR, ...m })),
+  needles: (base.needles ?? []).map((n) => ({ r: DEFAULTS.needleR, ...n, mass: 0 })),
 });
 
 /** Path of a throw from the pad, as points with cumulative arc length `s`. Stops at a solid body, near the edge, or at the flight limit. */
@@ -34,14 +36,14 @@ export function tracePath(pad, vx, vy, bodies, solids, { inset = 30, seconds = D
  * throws: [{ deg, power, fracs: [0..1] }]. Iterates because the new stars' own gravity bends the paths.
  */
 export function placeStars(base, throws, { iterations = 8, starMass = DEFAULTS.starMass } = {}) {
-  const { giants, voids } = withDefaults(base);
-  const solids = [...giants, ...voids];
+  const { giants, voids, moons, needles } = withDefaults(base);
+  const solids = [...giants, ...voids, ...needles];
   let stars = [];
   for (let it = 0; it < iterations; it++) {
     const next = [];
     for (const t of throws) {
       const v = aimToVelocity((t.deg * Math.PI) / 180, t.power);
-      const pts = tracePath(base.pad, v.vx, v.vy, [...stars, ...giants, ...voids], solids);
+      const pts = tracePath(base.pad, v.vx, v.vy, [...stars, ...giants, ...voids, ...moons], solids);
       const L = pts[pts.length - 1].s;
       if (L < 1) return null;
       for (const f of t.fracs) {
@@ -54,9 +56,9 @@ export function placeStars(base, throws, { iterations = 8, starMass = DEFAULTS.s
   return stars;
 }
 
-/** Smallest distance between any two bodies (stars, giants, voids) and from the pad to any body. */
+/** Smallest distance between any two bodies and from the pad to any body. */
 export function spacing(level) {
-  const all = [...level.stars, ...(level.giants ?? []), ...(level.voids ?? [])];
+  const all = [...level.stars, ...(level.giants ?? []), ...(level.voids ?? []), ...(level.moons ?? []), ...(level.needles ?? [])];
   let minPair = Infinity;
   for (let i = 0; i < all.length; i++) {
     for (let j = i + 1; j < all.length; j++) minPair = Math.min(minPair, Math.hypot(all[i].x - all[j].x, all[i].y - all[j].y));
@@ -85,7 +87,7 @@ export function buildLevel(base, throws, { minPair = 70, minPad = 90, edge = 40 
   const stars = placeStars(base, throws);
   if (!stars) return null;
   if (stars.some((s) => s.x < edge || s.y < edge || s.x > WORLD.w - edge || s.y > WORLD.h - edge)) return null;
-  const level = { id: 'woven', ...base, stars, witness: throws.map(({ deg, power }) => ({ deg, power })) };
+  const level = { id: 'woven', ...base, ...withDefaults(base), stars, witness: throws.map(({ deg, power }) => ({ deg, power })) };
   const sp = spacing(level);
   if (sp.minPair < minPair || sp.minPad < minPad) return null;
   let used;

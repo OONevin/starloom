@@ -48,7 +48,7 @@ describe('service worker cache', () => {
   const pages = 'https://oonevin.github.io/starloom/sw.js';
 
   it('keeps a versioned cache name the worker can embed', () => {
-    expect(CACHE_NAME).toBe('starloom-v1');
+    expect(CACHE_NAME).toBe('starloom-v2');
     expect(CACHE_NAME.startsWith(CACHE_PREFIX)).toBe(true);
     expect(retiredCaches.toString()).toContain(CACHE_PREFIX);
   });
@@ -71,8 +71,8 @@ describe('service worker cache', () => {
   });
 
   it('forgets older Starloom caches and leaves the current one', () => {
-    expect(retiredCaches(['starloom-v1', 'starloom-v0', 'other', 3], CACHE_NAME)).toEqual(['starloom-v0']);
-    expect(retiredCaches(['starloom-v1'], CACHE_NAME)).toEqual([]);
+    expect(retiredCaches(['starloom-v2', 'starloom-v1', 'other', 3], CACHE_NAME)).toEqual(['starloom-v1']);
+    expect(retiredCaches(['starloom-v2'], CACHE_NAME)).toEqual([]);
   });
 
   it('the committed worker matches the generator and names every game file', () => {

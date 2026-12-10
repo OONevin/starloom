@@ -10,8 +10,8 @@ const PATH_EVERY = 3; // the remembered path keeps every 3rd step
 
 export function createGame(rawLevel) {
   const level = normalizeLevel(rawLevel);
-  const bodies = [...level.stars, ...level.giants, ...level.voids]; // everything pulls (or pushes)
-  const solid = [...level.giants, ...level.voids]; // only giants and voids can be hit
+  const bodies = [...level.stars, ...level.giants, ...level.voids, ...level.moons]; // needles have no gravity
+  const solid = [...level.giants, ...level.voids, ...level.needles]; // moons and stars are flown through
   const game = {
     level,
     phase: PHASE.AIMING,
@@ -81,7 +81,7 @@ export function createGame(rawLevel) {
   };
 
   game.preview = function preview(vx, vy, seconds = PREVIEW_SECONDS) {
-    // R-07: only giants and voids stop the real shuttle, so only they stop the preview (stars are flown through)
+    // R-07: stars and moons are flown through, so only solids stop the preview
     return predictPath(level.pad.x, level.pad.y, vx, vy, bodies, seconds, 4, solid);
   };
 
@@ -144,7 +144,8 @@ export function createGame(rawLevel) {
 
     const hit = hitBody(s.x, s.y, solid);
     if (hit !== -1) {
-      return endThrow(hit < level.giants.length ? 'giant' : 'void');
+      const reason = hit < level.giants.length ? 'giant' : hit < level.giants.length + level.voids.length ? 'void' : 'needle';
+      return endThrow(reason);
     }
     if (isOutOfBounds(s.x, s.y)) return endThrow('lost');
     if (game.flightSteps >= maxFlightSteps) return endThrow('timeout');

@@ -108,6 +108,28 @@ describe('createGame', () => {
     expect(g.drainEvents().at(-1)).toMatchObject({ type: 'throwEnd', reason: 'void' });
   });
 
+  it('flies through a moon and the moon bends the throw', () => {
+    const straight = createGame(lineLevel());
+    straight.launch(...UP);
+    for (let i = 0; i < 80; i++) straight.tick();
+    const bent = createGame(lineLevel({ moons: [{ x: 430, y: 500, mass: 8, r: 30 }] }));
+    bent.launch(...UP);
+    for (let i = 0; i < 80; i++) bent.tick();
+    expect(bent.phase).toBe(PHASE.FLIGHT);
+    expect(bent.shuttle.x).toBeGreaterThan(straight.shuttle.x);
+  });
+
+  it('ends the throw on a needle and the needle does not pull', () => {
+    const g = createGame(lineLevel({ needles: [{ x: 360, y: 520, r: 14 }] }));
+    g.launch(...UP);
+    g.runThrow();
+    expect(g.drainEvents().at(-1)).toMatchObject({ type: 'throwEnd', reason: 'needle' });
+    const past = createGame(lineLevel({ needles: [{ x: 520, y: 400, r: 10 }] }));
+    past.launch(...UP);
+    for (let i = 0; i < 40; i++) past.tick();
+    expect(past.shuttle.x).toBeCloseTo(360, 0);
+  });
+
   it('a void pushes the shuttle away', () => {
     const g = createGame(lineLevel({ voids: [{ x: 400, y: 400, mass: -3, r: 10 }] }));
     g.launch(...UP);

@@ -140,8 +140,9 @@ h2 { margin: 0 0 12px; font-size: 26px; }
 .controls { list-style: none; padding: 0; margin: 20px 0 0; color: var(--dim); font-size: 13px; line-height: 1.9; }
 kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; border: 1px solid var(--edge); border-radius: 5px; font: 12px/1.5 ui-monospace, monospace; color: var(--ink); }
 
-.level-grid { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.level-grid button { width: 100%; min-height: 84px; padding: 10px; border-radius: 14px; border: 1px solid var(--edge); background: rgba(30, 38, 90, 0.6); color: var(--ink); font: inherit; cursor: pointer; display: grid; gap: 4px; }
+.level-grid { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.level-grid button { width: 100%; min-height: 72px; padding: 8px; border-radius: 14px; border: 1px solid var(--edge); background: rgba(30, 38, 90, 0.6); color: var(--ink); font: inherit; cursor: pointer; display: grid; gap: 2px; min-width: 0; }
+.level-grid .nm { overflow: hidden; text-overflow: ellipsis; }
 .level-grid button:disabled { opacity: 0.4; cursor: not-allowed; }
 .level-grid .daily-tile { grid-column: 1 / -1; }
 .level-grid .daily-tile button { min-height: 64px; border-color: rgba(120, 230, 255, 0.4); background: rgba(40, 70, 120, 0.6); }
@@ -193,9 +194,9 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
   .logo { font-size: 38px; margin: 0 0 2px; }
   .tagline { margin-bottom: 8px; font-size: 14px; }
   .controls { display: none; }
-  .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  .level-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 8px; }
   .level-grid .daily-tile button { min-height: 44px; }
-  .level-grid button { min-height: 52px; padding: 4px; gap: 1px; }
+  .level-grid button { min-height: 44px; padding: 4px; gap: 1px; }
   .level-grid .daily-tile { grid-column: 1 / -1; }
   .level-grid .n { font-size: 11px; }
   .level-grid .nm { font-size: 13px; }
@@ -203,14 +204,27 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
   .lines { margin-bottom: 4px; }
   .btn { padding: 9px 14px; min-width: 92px; }
 }
+/* 844×390 and similar: six columns of 24 tiles still overflow, so use eight */
+@media (max-height: 420px) {
+  .screen { padding: calc(4px + env(safe-area-inset-top, 0px)) calc(6px + env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left, 0px)); }
+  .card { padding: 6px 10px; }
+  h2 { font-size: 16px; margin-bottom: 4px; }
+  .level-grid { grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 4px; }
+  .level-grid button { min-height: 44px; }
+  .level-grid .daily-tile button { min-height: 44px; }
+}
 /* N-04: the "Level N" label stays, on the same line as the name, so locked tiles can be told apart */
 @media (max-height: 360px) {
-  .level-grid { grid-template-columns: repeat(6, 1fr); }
-  .level-grid button { min-height: 44px; padding: 2px; grid-auto-flow: column; align-content: center; justify-content: center; gap: 3px; }
-  .level-grid .n { font-size: 10px; white-space: nowrap; }
-  .level-grid .nm { font-size: 11px; }
+  .screen { padding: calc(4px + env(safe-area-inset-top, 0px)) calc(4px + env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) calc(4px + env(safe-area-inset-left, 0px)); }
+  .card { padding: 6px 8px; }
+  h2 { font-size: 16px; margin-bottom: 4px; }
+  .level-grid { grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .level-grid button { min-height: 44px; padding: 2px 3px; grid-auto-flow: row; align-content: center; justify-content: center; gap: 0; }
+  .level-grid .nw { display: none; }
+  .level-grid .n { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .level-grid .nm { font-size: 10px; white-space: nowrap; }
   .level-grid li:not(.daily-tile) .mk { display: none; }
-  .level-grid .daily-tile button { min-height: 40px; grid-auto-flow: row; }
+  .level-grid .daily-tile button { min-height: 44px; grid-auto-flow: row; }
   .level-grid button .nm { white-space: nowrap; }
   .level-grid .daily-tile .n::after { content: ' ·'; }
   .card { padding: 8px 12px; }
@@ -244,12 +258,14 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 .icon-btn { width: 44px; height: 44px; }
 #btn-restart { margin-right: 8px; }
 
-/* N-01: medium-height screens (portrait phones, 720p laptops): three columns of compact tiles so the level select fits without scrolling */
+/* 24 levels plus the Daily tile: four columns of 44 px targets so a phone and a 720p screen fit without scrolling */
 @media (max-height: 860px) and (min-height: 521px) {
-  #screen-levels { padding: calc(10px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px)); }
-  #screen-levels .card { padding: 14px 16px 12px; width: min(520px, 100%); }
-  #screen-levels h2 { font-size: 22px; margin-bottom: 8px; }
-  #screen-levels .level-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-  #screen-levels .level-grid button { min-height: 58px; padding: 6px 4px; gap: 2px; }
-  #screen-levels .level-grid .daily-tile button { min-height: 46px; }
+  #screen-levels { padding: calc(8px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px)); }
+  #screen-levels .card { padding: 10px 12px 10px; width: min(720px, 100%); }
+  #screen-levels h2 { font-size: 20px; margin-bottom: 6px; }
+  #screen-levels .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  #screen-levels .level-grid button { min-height: 44px; padding: 4px; gap: 1px; }
+  #screen-levels .level-grid .n { font-size: 11px; }
+  #screen-levels .level-grid .nm { font-size: 13px; white-space: nowrap; }
+  #screen-levels .level-grid .daily-tile button { min-height: 44px; }
 }

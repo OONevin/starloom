@@ -37,6 +37,16 @@ describe('progress', () => {
     expect(p.get('a')).toBeNull();
     expect(createProgress(s).muted).toBe(true);
   });
+  it('keeps an old save working when new levels are added after it', () => {
+    const campaign = [{ id: 'the-loom' }, { id: 'the-needle' }, { id: 'needle-gate' }];
+    const saved = JSON.stringify({ levels: { 'the-loom': { score: 2000, rating: 3 }, 'first-light': { score: 100, rating: 1 } }, muted: true });
+    const p = createProgress(memStorage({ [STORAGE_KEY]: saved }));
+    expect(p.get('the-loom')).toEqual({ score: 2000, rating: 3 });
+    expect(p.get('the-needle')).toBeNull();
+    expect(p.isUnlocked(campaign, 1)).toBe(true);
+    expect(p.isUnlocked(campaign, 2)).toBe(false);
+    expect(p.muted).toBe(true);
+  });
   it('ignores corrupt data', () => {
     const p = createProgress(memStorage({ [STORAGE_KEY]: '{not json' }));
     expect(p.get('a')).toBeNull();

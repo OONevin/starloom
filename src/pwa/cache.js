@@ -2,7 +2,7 @@
 // drop every previously cached file at once. While the player is online the worker
 // still refreshes files it can fetch, so a bump is only required to discard stale URLs.
 export const CACHE_PREFIX = 'starloom-';
-export const CACHE_NAME = `${CACHE_PREFIX}v1`;
+export const CACHE_NAME = `${CACHE_PREFIX}v2`;
 
 /** Cache names from older Starloom builds. `current` is kept.
  * The prefix is a literal so the function can be copied into the classic service worker. */

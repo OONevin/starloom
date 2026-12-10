@@ -17,6 +17,8 @@ describe('normalizeLevel', () => {
     expect(l.maxFlight).toBe(DEFAULTS.maxFlight);
     expect(l.giants).toEqual([]);
     expect(l.voids).toEqual([]);
+    expect(l.moons).toEqual([]);
+    expect(l.needles).toEqual([]);
     expect(l.stars[0]).toEqual({ x: 360, y: 300, mass: DEFAULTS.starMass, r: DEFAULTS.starR, link: DEFAULTS.starR + DEFAULTS.linkPad });
   });
   it('keeps giants and voids with their defaults', () => {
@@ -37,6 +39,8 @@ describe('normalizeLevel', () => {
     ['link inside core', { ...base(), stars: [{ x: 300, y: 300, r: 20, link: 10 }] }, /link/],
     ['body on the pad', { ...base(), giants: [{ x: 360, y: 630 }] }, /too close/],
     ['zero radius void', { ...base(), voids: [{ x: 100, y: 100, r: 0 }] }, /radius/],
+    ['moon that pushes', { ...base(), moons: [{ x: 100, y: 200, mass: -1 }] }, /positive/],
+    ['needle on the pad', { ...base(), needles: [{ x: 360, y: 640, r: 8 }] }, /too close/],
     ['bad launches', { ...base(), launches: 0 }, /launches/],
     ['fractional launches', { ...base(), launches: 1.5 }, /launches/],
     ['par above launches', { ...base(), launches: 2, par: 3 }, /par/],

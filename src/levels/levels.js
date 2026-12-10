@@ -1,11 +1,14 @@
+import { PACK } from './pack.js';
+
 // Level data in the 600 x 960 portrait play area (y grows downward; landscape screens show it rotated).
 // stars  : targets to light (small mass, can be flown through)
 // giants : heavy attracting bodies with a solid core
 // voids  : repelling bodies with a solid core
+// moons  : pass-through attractors (chapter 2). needles: solid points with no gravity.
 // witness: the throws each level was designed from ({deg, power}); it wins at par.
 // Levels were laid out by scripts/design-levels.mjs (specs in scripts/level-specs.mjs) and are checked by
-// tests/levels.test.js: solvable, par equals the solver's minimum, difficulty falls level by level, power matters.
-export const LEVELS = [
+// tests/levels.test.js: solvable, par equals the solver's minimum, and the difficulty curve holds.
+const CAMPAIGN = [
   {"id": "first-light", "name": "First Light", "hint": "Drag back from anywhere and let go. Graze a star to light it.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 335, "y": 650}, {"x": 353, "y": 523}, {"x": 391, "y": 258}], "launches": 3, "par": 1, "witness": [{"deg": 278, "power": 0.69}]},
   {"id": "the-bend", "name": "The Bend", "hint": "Giants pull your throw. A soft throw bends the most.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 400, "y": 670}, {"x": 363, "y": 466}, {"x": 217, "y": 360}], "giants": [{"x": 327, "y": 545, "mass": 8, "r": 24}], "launches": 3, "par": 1, "witness": [{"deg": 300, "power": 0.08}]},
   {"id": "escape-velocity", "name": "Escape Velocity", "hint": "Soft throws get captured. Throw hard to break free.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 267, "y": 657}, {"x": 295, "y": 392}, {"x": 365, "y": 201}], "giants": [{"x": 368, "y": 530, "mass": 9, "r": 24}], "launches": 3, "par": 1, "witness": [{"deg": 261, "power": 0.9}]},
@@ -19,3 +22,5 @@ export const LEVELS = [
   {"id": "tangle", "name": "Tangle", "hint": "Three throws, three paths. Every star counts.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 197, "y": 733}, {"x": 92, "y": 547}, {"x": 285, "y": 732}, {"x": 237, "y": 545}, {"x": 374, "y": 802}, {"x": 456, "y": 681}], "giants": [{"x": 178, "y": 370, "mass": 7, "r": 22}, {"x": 432, "y": 329, "mass": 7, "r": 22}], "voids": [{"x": 348, "y": 587, "mass": -3, "r": 22}], "launches": 5, "par": 3, "witness": [{"deg": 237, "power": 0.9}, {"deg": 264, "power": 0.39}, {"deg": 310, "power": 0.11}]},
   {"id": "the-loom", "name": "The Loom", "hint": "Everything you have learned. Weave the whole sky.", "pad": {"x": 300, "y": 900}, "stars": [{"x": 182, "y": 638}, {"x": 180, "y": 518}, {"x": 221, "y": 269}, {"x": 298, "y": 770}, {"x": 298, "y": 673}, {"x": 380, "y": 740}, {"x": 411, "y": 636}, {"x": 438, "y": 429}], "giants": [{"x": 158, "y": 310, "mass": 8, "r": 24}, {"x": 434, "y": 293, "mass": 8, "r": 24}, {"x": 288, "y": 542, "mass": 5, "r": 20}], "voids": [{"x": 286, "y": 196, "mass": -3, "r": 22}], "launches": 5, "par": 3, "witness": [{"deg": 228, "power": 0.08}, {"deg": 269, "power": 0.49}, {"deg": 301, "power": 0.46}]},
 ];
+
+export const LEVELS = [...CAMPAIGN, ...PACK];

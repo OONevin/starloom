@@ -18,7 +18,7 @@ Starloom is a slingshot puzzle in a small sky of stars.
 
 Drag back and release. Gravity bends the throw. Every star you graze lights up and is stitched to the one before it. Thread them all before your launches run out.
 
-- Twelve hand-built levels, from a straight throw to orbits, voids and three-throw finales
+- Twenty-four hand-built levels: giants, voids, then moons you can fly through and needles you must miss
 - A Daily Loom: one new puzzle each day, the same puzzle for everyone on that local date
 - Best scores and ratings saved on this device
 - Sound you can mute, and it stays muted
@@ -33,7 +33,7 @@ Pull back. Let go. Watch the curve.
 - Stars pull, giants have a solid core, voids push you away
 - Chain lighting scores more when one throw lights several stars
 - Par for each level, and a one-to-three mark rating
-- Levels unlock as you clear them
+- Levels unlock as you clear them, from the first throw to the Night Loom
 - Daily Loom with a result you can copy
 - Works on a phone in portrait, and rotates the sky to fill landscape
 - Offline, on device, with progress kept in local storage

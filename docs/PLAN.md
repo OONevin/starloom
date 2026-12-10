@@ -14,7 +14,7 @@ src/core/                   pure, deterministic game logic (no DOM)
   scoring.js                chain score, launch bonus, rating
   rng.js                    seeded PRNG (mulberry32)
   progress.js               saved progress with injectable storage
-src/levels/levels.js        level data (12 levels, each with its designed witness throws)
+src/levels/levels.js        level data (24 levels: campaign plus chapter 2 in pack.js)
 src/core/weave.js           weave stars along designed throws; witness replay
 src/core/daily.js           seeded Daily Loom
 src/render/                 Canvas 2D renderer, particles, background
@@ -39,6 +39,7 @@ Rendering, input and audio only read the game state and the event list that `gam
 | M6 | Independent review agent pass and fix round | review done (session 3, `docs/REVIEW_FINDINGS.md`); fix round done (session 4, `docs/REVIEW_RESPONSE.md`) |
 | M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | done: published at https://oonevin.github.io/starloom/ (public repo OONevin/starloom, Pages from GitHub Actions) |
 | M8 | Installable PWA and Capacitor Android shell | done (session 7): manifest, icons, versioned offline worker under `/starloom/`, pause/resume, safe area; Android project `io.github.oonevin.starloom`. No store account. |
+| M9 | Level pack 13–24 (moons and needles) | done (session 8): solver-checked par, level select fits 24 tiles, cache `starloom-v2`. |
 
 ## Test strategy
 - Unit tests for every module in `src/core` (physics determinism, gravity direction, collisions, link detection, scoring, state transitions, restart reset, storage failures).

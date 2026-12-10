@@ -168,8 +168,8 @@ def main():
             report['smallLandscapeLevelSelectFits'] = all(fits)
             sp.context.close()
 
-            # N-01/N-04/N-05: the whole level select (every tile, Back, Title) is on screen without scrolling,
-            # level numbers are shown, and the Back/Title buttons are at least 44 px tall
+            # The whole level select (every tile, Back, Title) is on screen without scrolling,
+            # all 24 level numbers are shown, and the Back/Title buttons are at least 44 px tall
             FIT_JS = '''() => {
               const scr = document.getElementById('screen-levels');
               const btns = [...document.querySelectorAll('#level-grid button, #btn-levels-back, #btn-home')];
@@ -220,7 +220,7 @@ def main():
     print(json.dumps(report, indent=2))
     ok = (not report['errors'] and all(r['phase'] == 'won' for r in report['desktop']) and report['mobile'].get('phase') == 'won' and report['daily']['phase'] == 'won' and report['landscapeLevelSelectFits']
           and report['mobile']['scrollWidth'] <= 390 and report['restart']['score'] == 0 and report['restart']['launchesLeft'] >= 3 and report['smallLandscapeLevelSelectFits']
-          and all(v['offscreen'] == 0 and not v['scrollable'] and v['levelLabels'] == 12 and v['backHeight'] >= 44 and v['titleHeight'] >= 44 for v in report['levelSelect'].values()))
+          and all(v['offscreen'] == 0 and not v['scrollable'] and v['levelLabels'] == 24 and v['backHeight'] >= 44 and v['titleHeight'] >= 44 for v in report['levelSelect'].values()))
     print('SMOKE', 'PASS' if ok else 'FAIL')
     sys.exit(0 if ok else 1)
 

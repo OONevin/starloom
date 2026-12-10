@@ -101,7 +101,7 @@ describe('fitView and view transforms', () => {
 
 describe('ui text', () => {
   it('explains every way a throw can end', () => {
-    for (const r of ['lost', 'timeout', 'giant', 'void']) expect(reasonText(r)).toBe(REASONS[r]);
+    for (const r of ['lost', 'timeout', 'giant', 'void', 'needle']) expect(reasonText(r)).toBe(REASONS[r]);
     expect(reasonText('other')).toBe('Throw over.');
   });
   it('builds rating marks', () => {

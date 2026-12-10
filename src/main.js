@@ -289,8 +289,9 @@ function handleEvents() {
         break;
       case 'throwEnd':
         fx.fadingTrail = g.trail.slice();
-        if (e.reason === 'giant' || e.reason === 'void') {
-          fx.particles.burst(e.x, e.y, { count: burstCount(40), speed: 220, life: 0.7, color: e.reason === 'void' ? '#b77bff' : '#ff9a5c' });
+        if (e.reason === 'giant' || e.reason === 'void' || e.reason === 'needle') {
+          const color = e.reason === 'void' ? '#b77bff' : e.reason === 'needle' ? '#d7f6ff' : '#ff9a5c';
+          fx.particles.burst(e.x, e.y, { count: burstCount(40), speed: 220, life: 0.7, color });
           if (!motion.reduced) fx.shake.add(10);
           audio.crash();
         } else {

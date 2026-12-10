@@ -227,6 +227,11 @@ describe('renderer', () => {
     expect(ctx.calls.setLineDash).toBeGreaterThan(dashes);
     expect(ctx.calls.arc).toBeGreaterThan(20);
     expect(ctx.calls.fillText).toBeGreaterThan(0);
+    // Chapter 2: moons (pass-through) and needles (a cross of strokes) both draw.
+    const arcs = ctx.calls.arc;
+    r.draw(createGame(LEVELS.find((l) => l.id === 'the-eye')), fx, 1);
+    r.draw(createGame(LEVELS.find((l) => l.id === 'two-moons')), fx, 1.4);
+    expect(ctx.calls.arc).toBeGreaterThan(arcs);
   });
   it('pre-renders a seeded sky and twinkles', () => {
     window.HTMLCanvasElement.prototype.getContext = () => fakeContext();

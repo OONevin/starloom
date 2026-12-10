@@ -2,10 +2,25 @@
 // For one level spec it samples designed throws, weaves stars along them (src/core/weave.js),
 // and keeps a candidate only if the brute-force solver agrees on par, the difficulty p is in range,
 // and the power rule holds. Usage: node scripts/design-levels.mjs <spec-id> [seed] [tries]
-import { buildLevel } from '../src/core/weave.js';
+import { buildLevel, tracePath } from '../src/core/weave.js';
+import { aimToVelocity } from '../src/core/aim.js';
 import { mulberry32 } from '../src/core/rng.js';
 import { solve, difficulty } from '../tests/solver.js';
 import { SPECS } from './level-specs.mjs';
+
+/** Closest a witness throw comes to a body. */
+function witnessClearance(level, body) {
+  let best = Infinity;
+  const gravity = [...level.stars, ...(level.giants ?? []), ...(level.voids ?? []), ...(level.moons ?? [])];
+  const solids = [...(level.giants ?? []), ...(level.voids ?? []), ...(level.needles ?? [])];
+  for (const t of level.witness) {
+    const v = aimToVelocity((t.deg * Math.PI) / 180, t.power);
+    for (const p of tracePath(level.pad, v.vx, v.vy, gravity, solids)) {
+      best = Math.min(best, Math.hypot(p.x - body.x, p.y - body.y));
+    }
+  }
+  return best;
+}
 
 const [id, seedArg, triesArg] = process.argv.slice(2);
 const spec = SPECS.find((s) => s.id === id);
@@ -23,6 +38,8 @@ for (let i = 0; i < tries; i++) {
     pad: spec.pad,
     giants: (spec.giants ?? []).map((g) => jitter(g, spec.jitter ?? 30)),
     voids: (spec.voids ?? []).map((v) => jitter(v, spec.jitter ?? 30)),
+    moons: (spec.moons ?? []).map((m) => jitter(m, spec.jitter ?? 30)),
+    needles: (spec.needles ?? []).map((n) => jitter(n, spec.jitter ?? 24)),
   };
   const throws = spec.throws.map((t) => {
     const k = t.k;
@@ -53,6 +70,23 @@ for (let i = 0; i < tries; i++) {
     no('hardWins');
     continue;
   }
+  if (spec.skimNeedles) {
+    const skim = (level.needles ?? []).every((n) => {
+      const c = witnessClearance(level, n);
+      return c > n.r + 8 && c < n.r + 96;
+    });
+    if (!skim) {
+      no('needleFar');
+      continue;
+    }
+  }
+  if (spec.throughMoon) {
+    const through = (level.moons ?? []).every((m) => witnessClearance(level, m) < m.r * 0.95);
+    if (!through) {
+      no('missedMoon');
+      continue;
+    }
+  }
   const out = {
     id: spec.id,
     name: spec.name,
@@ -61,6 +95,8 @@ for (let i = 0; i < tries; i++) {
     stars: level.stars.map(({ x, y }) => ({ x, y })),
     giants: level.giants,
     voids: level.voids,
+    moons: level.moons,
+    needles: level.needles,
     launches: level.launches,
     par: level.par,
     witness: level.witness,

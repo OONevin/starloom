@@ -25,7 +25,7 @@ Any static file server works too (the game is `index.html` + `styles.css` + `src
 | Esc | Level select |
 
 ## What's in the game
-- **12 levels** (par 1, 2 and 3) teaching giants (pull, solid core), voids (push, solid core), hard throws that escape gravity, soft throws that bend around it, and multi-throw plans.
+- **24 levels** (par 1, 2 and 3). The first 12 teach giants (pull, solid core), voids (push, solid core), hard throws, soft throws, and multi-throw plans. Levels 13–24 add moons (pull, and you can fly through them) and needles (no pull; a touch ends the throw), with two easier breaths along the way.
 - **Daily Loom**: one seeded puzzle per local calendar day, the same for every player, with a copyable result (no links, no tracking).
 - Local best scores and ratings (localStorage), mute setting, progressive unlocks.
 - Portrait play area (600 × 960 world units). Phones show it upright; landscape screens show it rotated so it fills the screen.
@@ -86,8 +86,8 @@ python3 scripts/smoke.py   # headless Chrome playtest (needs Playwright for Pyth
 - **Unit tests** cover the deterministic core (gravity, aim, lighting, threads, scoring, state machine, level validation, saved progress, weaving, Daily Loom), the renderer (against a fake 2D context), input, UI and audio (against a fake AudioContext).
 - **Level tests** use a brute-force solver (`tests/solver.js`, 4,680 sampled launches per level) to prove each level is winnable, that par equals the fewest throws the solver can find, that each level's designed throws win at par, that difficulty rises across the campaign, and that some levels need hard throws and others soft ones.
 - **Daily Loom tests** check 120 consecutive days: each is deterministic, valid, well spaced and winnable at par by the throws it was built from.
-- **Smoke playtest** (`scripts/smoke.py`): plays all 12 levels and today's Daily Loom in headless Chrome with real mouse drags, plays a throw by touch on a 390 × 844 phone, and checks console errors, horizontal scroll and restart. Report and screenshots: `docs/smoke/`.
-- **PWA and mobile shell**: the service-worker scope (including a `/starloom/` base path), the installable manifest, generated icons, pause/resume, safe-area insets and the Capacitor bridge hooks. Latest run on this branch: 373 tests. Coverage of `src/`: lines 95.98%, statements 95.65%, branches 92.05%, functions 95.68%.
+- **Smoke playtest** (`scripts/smoke.py`): plays all 24 levels and today's Daily Loom in headless Chrome with real mouse drags, plays a throw by touch on a 390 × 844 phone, and checks console errors, horizontal scroll and restart. Report and screenshots: `docs/smoke/`.
+- **PWA and mobile shell**: the service-worker scope (including a `/starloom/` base path), the installable manifest, generated icons, pause/resume, safe-area insets and the Capacitor bridge hooks. Latest run on this branch: 438 tests. Coverage of `src/`: lines 95.97%, statements 95.66%, branches 91.76%, functions 95.01%.
 - **Coverage**: `docs/coverage-report/index.html`. `src/main.js` (wiring and the frame loop) is exercised by the DOM flow tests and the smoke playtest.
 
 ## How it was built

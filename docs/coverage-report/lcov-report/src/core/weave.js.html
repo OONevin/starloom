@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.64% </span>
+                <span class="strong">96.05% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>73/74</span>
+                <span class='fraction'>73/76</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">97.91% </span>
+                <span class="strong">96.42% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>47/48</span>
+                <span class='fraction'>54/56</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">85.71% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>12/14</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.18% </span>
+                <span class="strong">94.73% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>54/55</span>
+                <span class='fraction'>54/57</span>
             </div>
         
             
@@ -173,7 +173,9 @@
 <a name='L97'></a><a href='#L97'>97</a>
 <a name='L98'></a><a href='#L98'>98</a>
 <a name='L99'></a><a href='#L99'>99</a>
-<a name='L100'></a><a href='#L100'>100</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -181,9 +183,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2181x</span>
-<span class="cline-any cline-yes">3020x</span>
-<span class="cline-any cline-yes">836x</span>
+<span class="cline-any cline-yes">4335x</span>
+<span class="cline-any cline-yes">6003x</span>
+<span class="cline-any cline-yes">1672x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -242,12 +246,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">440x</span>
-<span class="cline-any cline-yes">440x</span>
-<span class="cline-any cline-yes">687x</span>
-<span class="cline-any cline-yes">687x</span>
-<span class="cline-any cline-yes">686x</span>
-<span class="cline-any cline-yes">686x</span>
+<span class="cline-any cline-yes">452x</span>
+<span class="cline-any cline-yes">452x</span>
+<span class="cline-any cline-yes">707x</span>
+<span class="cline-any cline-yes">707x</span>
+<span class="cline-any cline-yes">706x</span>
+<span class="cline-any cline-yes">706x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">30x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -283,6 +287,8 @@ import { DEFAULTS } from './level.js';
 const withDefaults = (base) =&gt; ({
   giants: (base.giants ?? []).map((g) =&gt; ({ mass: DEFAULTS.giantMass, r: DEFAULTS.giantR, ...g })),
   voids: (base.voids ?? []).map((v) =&gt; ({ mass: DEFAULTS.voidMass, r: DEFAULTS.voidR, ...v })),
+  moons: (base.moons ?? []).map(<span class="fstat-no" title="function not covered" >(m</span>) =&gt; (<span class="cstat-no" title="statement not covered" >{ mass: DEFAULTS.moonMass, r: DEFAULTS.moonR, ...m })</span>),
+  needles: (base.needles ?? []).map(<span class="fstat-no" title="function not covered" >(n</span>) =&gt; (<span class="cstat-no" title="statement not covered" >{ r: DEFAULTS.needleR, ...n, mass: 0 })</span>),
 });
 &nbsp;
 /** Path of a throw from the pad, as points with cumulative arc length `s`. Stops at a solid body, near the edge, or at the flight limit. */
@@ -308,14 +314,14 @@ export function tracePath(pad, vx, vy, bodies, solids, { inset = 30, seconds = D
  * throws: [{ deg, power, fracs: [0..1] }]. Iterates because the new stars' own gravity bends the paths.
  */
 export function placeStars(base, throws, { iterations = 8, starMass = DEFAULTS.starMass } = {}) {
-  const { giants, voids } = withDefaults(base);
-  const solids = [...giants, ...voids];
+  const { giants, voids, moons, needles } = withDefaults(base);
+  const solids = [...giants, ...voids, ...needles];
   let stars = [];
   for (let it = 0; it &lt; iterations; it++) {
     const next = [];
     for (const t of throws) {
       const v = aimToVelocity((t.deg * Math.PI) / 180, t.power);
-      const pts = tracePath(base.pad, v.vx, v.vy, [...stars, ...giants, ...voids], solids);
+      const pts = tracePath(base.pad, v.vx, v.vy, [...stars, ...giants, ...voids, ...moons], solids);
       const L = pts[pts.length - 1].s;
       if (L &lt; 1) return null;
       for (const f of t.fracs) {
@@ -328,9 +334,9 @@ export function placeStars(base, throws, { iterations = 8, starMass = DEFAULTS.s
   return stars;
 }
 &nbsp;
-/** Smallest distance between any two bodies (stars, giants, voids) and from the pad to any body. */
+/** Smallest distance between any two bodies and from the pad to any body. */
 export function spacing(level) {
-  const all = [...level.stars, ...(level.giants ?? []), ...(level.voids ?? [])];
+  const all = [...level.stars, ...(level.giants ?? <span class="branch-1 cbranch-no" title="branch not covered" >[])</span>, ...(level.voids ?? []), ...(level.moons ?? []), ...(level.needles ?? [])];
   let minPair = Infinity;
   for (let i = 0; i &lt; all.length; i++) {
     for (let j = i + 1; j &lt; all.length; j++) minPair = Math.min(minPair, Math.hypot(all[i].x - all[j].x, all[i].y - all[j].y));
@@ -359,7 +365,7 @@ export function buildLevel(base, throws, { minPair = 70, minPad = 90, edge = 40 
   const stars = placeStars(base, throws);
   if (!stars) return null;
   if (stars.some((s) =&gt; s.x &lt; edge || s.y &lt; edge || s.x &gt; WORLD.w - edge || s.y &gt; WORLD.h - edge)) return null;
-  const level = { id: 'woven', ...base, stars, witness: throws.map(({ deg, power }) =&gt; ({ deg, power })) };
+  const level = { id: 'woven', ...base, ...withDefaults(base), stars, witness: throws.map(({ deg, power }) =&gt; ({ deg, power })) };
   const sp = spacing(level);
   if (sp.minPair &lt; minPair || sp.minPad &lt; minPad) return null;
   let used;
@@ -378,7 +384,7 @@ export function buildLevel(base, throws, { minPair = 70, minPad = 90, edge = 40 
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-10T01:55:17.348Z
+                at 2026-12-10T04:42:35.572Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

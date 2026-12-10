@@ -11,6 +11,9 @@ export const DEFAULTS = Object.freeze({
   giantMass: 4,
   giantR: 20,
   voidMass: -2.5, // voids push the shuttle away
+  moonMass: 5, // pass-through attractors: they bend a throw and do not end it
+  moonR: 28,
+  needleR: 12, // solid points with no gravity
 });
 
 function num(v, name) {
@@ -60,8 +63,15 @@ export function normalizeLevel(raw) {
   // Giants attract and have a solid core. Voids repel and have a solid core. Neither needs lighting.
   const giants = (raw.giants ?? []).map((g, i) => body('giant', g, i, DEFAULTS.giantMass, DEFAULTS.giantR));
   const voids = (raw.voids ?? []).map((v, i) => body('void', v, i, DEFAULTS.voidMass, DEFAULTS.voidR));
+  // Moons pull like a small giant and can be flown through. Needles are only a point: no pull, and a touch ends the throw.
+  const moons = (raw.moons ?? []).map((m, i) => {
+    const o = body('moon', m, i, DEFAULTS.moonMass, DEFAULTS.moonR);
+    if (o.mass <= 0) throw new Error(`${id}: moon ${i} mass must be positive`);
+    return o;
+  });
+  const needles = (raw.needles ?? []).map((n, i) => ({ ...body('needle', n, i, 0, DEFAULTS.needleR), mass: 0 }));
 
-  for (const [i, b] of [...stars, ...giants, ...voids].entries()) {
+  for (const [i, b] of [...stars, ...giants, ...voids, ...moons, ...needles].entries()) {
     const d = Math.hypot(b.x - pad.x, b.y - pad.y);
     if (d < b.r + DEFAULTS.padClearance) throw new Error(`${id}: body ${i} is too close to the pad`);
   }
@@ -79,6 +89,8 @@ export function normalizeLevel(raw) {
     stars,
     giants,
     voids,
+    moons,
+    needles,
     launches,
     par,
     maxFlight: num(raw.maxFlight ?? DEFAULTS.maxFlight, `${id}: maxFlight`),
