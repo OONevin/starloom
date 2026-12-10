@@ -39,6 +39,16 @@ The Needle's designed throw passes 79 px outside the needle (radius 16). Needle 
 
 Random-throw win chance drops from about 0.027 on Quiet Sky to about 0.004 on Sling and Pin, the largest step down in the chapter. It still obeys the rule that a level may get harder without a cap, and Sling and Pin gives par + 2 launches. Not a defect. Noted so the curve is not described as even.
 
+## Responses (development, after this review)
+
+### LP-01 — fixed
+
+The Needle moved from (378, 534) to (330, 520). The designed throw now clears the core by 32 px instead of 79 px, still wins in one throw, and the solver's minimum stays 1. Needle Gate's needles moved from x = 199 and 401 to x = 230 and 360, beside the same star line. Clearance outside the cores is 51 px instead of 82–92 px. Spacing stays above 60 px, the witness still wins, and par stays 1. Later levels were already closer (Sling and Pin 16 px, Night Loom 33 px) and were left as they were.
+
+### LP-02 — no code change
+
+The step from Quiet Sky into Sling and Pin is the first par-2 combination after the breaths, and that level still has two spare launches. Making Quiet Sky harder would remove the breather. Left as designed.
+
 ## What checked out
 
 - No blocker. Every new level is winnable at its shipped par, and the smoke playtest won all 24.
