@@ -1,5 +1,5 @@
 {
-  "servedFrom": "_site (built)",
+  "servedFrom": "repo root",
   "desktop": [
     {
       "level": "first-light",
@@ -89,17 +89,17 @@
   },
   "errors": [],
   "daily": {
-    "level": "daily-2026-12-09",
+    "level": "daily-2026-12-10",
     "phase": "won",
-    "score": 1700
+    "score": 2000
   },
   "restart": {
     "mode": "play",
     "phase": "aiming",
     "lit": 0,
     "score": 0,
-    "launchesLeft": 4,
-    "level": "daily-2026-12-09"
+    "launchesLeft": 5,
+    "level": "daily-2026-12-10"
   },
   "landscapeLevelSelectFits": true,
   "smallLandscapeLevelSelectFits": true,

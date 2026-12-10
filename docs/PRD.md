@@ -17,7 +17,7 @@ One-sentence pitch: **slingshot physics used as a threading puzzle: bend your th
 ## 3. Non-goals (for this season)
 - Online leaderboards, accounts, analytics, ads, or any network traffic.
 - Level editor.
-- Native/mobile app builds.
+- Native/mobile app builds were out of scope for the first season. A later session added an installable PWA and a Capacitor Android shell around the same web build (see the README). The game still makes no network calls of its own.
 
 ## 4. Core rules
 | Element | Rule |

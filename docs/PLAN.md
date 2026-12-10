@@ -38,6 +38,7 @@ Rendering, input and audio only read the game state and the event list that `gam
 | M5 | Mobile polish (390×844, touch) | done in emulation: portrait world fills 97% of a 390-wide phone; rotated on landscape (session 2); real-device test pending |
 | M6 | Independent review agent pass and fix round | review done (session 3, `docs/REVIEW_FINDINGS.md`); fix round done (session 4, `docs/REVIEW_RESPONSE.md`) |
 | M7 | Evidence: README, coverage, provenance, CI, GitHub Pages | done: published at https://oonevin.github.io/starloom/ (public repo OONevin/starloom, Pages from GitHub Actions) |
+| M8 | Installable PWA and Capacitor Android shell | done (session 7): manifest, icons, versioned offline worker under `/starloom/`, pause/resume, safe area; Android project `io.github.oonevin.starloom`. No store account. |
 
 ## Test strategy
 - Unit tests for every module in `src/core` (physics determinism, gravity direction, collisions, link detection, scoring, state transitions, restart reset, storage failures).
