@@ -185,20 +185,27 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
   .level-grid .daily-tile button { min-height: 44px; }
   .level-grid button { min-height: 52px; padding: 4px; gap: 1px; }
   .level-grid .daily-tile { grid-column: 1 / -1; }
-.level-grid .daily-tile button { min-height: 64px; border-color: rgba(120, 230, 255, 0.4); background: rgba(40, 70, 120, 0.6); }
-.level-grid .n { font-size: 11px; }
+  .level-grid .n { font-size: 11px; }
   .level-grid .nm { font-size: 13px; }
   .marks { font-size: 26px; margin: 0; }
   .lines { margin-bottom: 4px; }
   .btn { padding: 9px 14px; min-width: 92px; }
 }
+/* N-04: the "Level N" label stays, on the same line as the name, so locked tiles can be told apart */
 @media (max-height: 360px) {
   .level-grid { grid-template-columns: repeat(6, 1fr); }
-  .level-grid button { min-height: 40px; }
-  .level-grid .n { display: none; }
-  .level-grid .daily-tile button { min-height: 36px; }
-  .level-grid .daily-tile .n { display: inline; }
+  .level-grid button { min-height: 44px; padding: 2px; grid-auto-flow: column; align-content: center; justify-content: center; gap: 3px; }
+  .level-grid .n { font-size: 10px; white-space: nowrap; }
+  .level-grid .nm { font-size: 11px; }
+  .level-grid li:not(.daily-tile) .mk { display: none; }
+  .level-grid .daily-tile button { min-height: 40px; grid-auto-flow: row; }
+  .level-grid button .nm { white-space: nowrap; }
+  .level-grid .daily-tile .n::after { content: ' ·'; }
   .card { padding: 8px 12px; }
+}
+/* N-05: level-select Back and Title are at least 44 px tall on short screens */
+@media (max-height: 520px) {
+  #screen-levels .btn { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -224,3 +231,13 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; bo
 /* R-20: HUD icon buttons are 44 px and restart is set apart from mute */
 .icon-btn { width: 44px; height: 44px; }
 #btn-restart { margin-right: 8px; }
+
+/* N-01: medium-height screens (portrait phones, 720p laptops): three columns of compact tiles so the level select fits without scrolling */
+@media (max-height: 860px) and (min-height: 521px) {
+  #screen-levels { padding: 10px; }
+  #screen-levels .card { padding: 14px 16px 12px; width: min(520px, 100%); }
+  #screen-levels h2 { font-size: 22px; margin-bottom: 8px; }
+  #screen-levels .level-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  #screen-levels .level-grid button { min-height: 58px; padding: 6px 4px; gap: 2px; }
+  #screen-levels .level-grid .daily-tile button { min-height: 46px; }
+}
