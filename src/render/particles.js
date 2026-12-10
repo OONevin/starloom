@@ -58,14 +58,18 @@ export function createShake(rng = Math.random) {
  * 90 degrees (pad on the left, throwing right) so it fills the screen. Returns a view used by
  * worldToScreen / screenToWorld / screenVecToWorld.
  */
-export function fitView(cssW, cssH, world, padTop = 0, margin = 0.97) {
-  const availH = Math.max(1, cssH - padTop);
-  const availW = Math.max(1, cssW);
+export function fitView(cssW, cssH, world, padTop = 0, margin = 0.97, insets = {}) {
+  const top = padTop + (insets.top || 0);
+  const right = insets.right || 0;
+  const bottom = insets.bottom || 0;
+  const left = insets.left || 0;
+  const availH = Math.max(1, cssH - top - bottom);
+  const availW = Math.max(1, cssW - left - right);
   const rot = availW > availH;
   const dw = rot ? world.h : world.w; // displayed width in world units
   const dh = rot ? world.w : world.h;
   const scale = Math.min(availW / dw, availH / dh) * margin;
-  return { scale, rot, H: world.h, ox: (cssW - dw * scale) / 2, oy: padTop + (availH - dh * scale) / 2 };
+  return { scale, rot, H: world.h, ox: left + (availW - dw * scale) / 2, oy: top + (availH - dh * scale) / 2 };
 }
 
 /** World point to screen point. Rotation maps (x, y) to (H - y, x). */

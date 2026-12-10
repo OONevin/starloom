@@ -1,6 +1,6 @@
 # Starloom: Product Requirements Document
 
-Status: v0.2 (12 levels + Daily Loom). Written by the development agent from the concept the entrant approved.
+Status: v0.3 (24 levels + Daily Loom). Written by the development agent from the concept the entrant approved.
 
 ## 1. Summary
 Starloom is a small browser arcade puzzle. You are a weaver of light. Drag back to fling a glowing shuttle into a field of stars. Each star's gravity bends the shuttle's path, and every star the shuttle grazes lights up and is threaded to the previous one. Thread every star in the level within a limited number of launches.
@@ -17,7 +17,7 @@ One-sentence pitch: **slingshot physics used as a threading puzzle: bend your th
 ## 3. Non-goals (for this season)
 - Online leaderboards, accounts, analytics, ads, or any network traffic.
 - Level editor.
-- Native/mobile app builds.
+- Native/mobile app builds were out of scope for the first season. A later session added an installable PWA and a Capacitor Android shell around the same web build (see the README). The game still makes no network calls of its own.
 
 ## 4. Core rules
 | Element | Rule |
@@ -40,7 +40,8 @@ One-sentence pitch: **slingshot physics used as a threading puzzle: bend your th
 - The best score and best rating per level are saved locally (localStorage). If storage is unavailable, the game still works.
 
 ## 6. Content
-- 12 levels (7 at par 1, 3 at par 2, 2 at par 3) that introduce, in order: a straight throw; a soft throw bending round a giant; a hard throw escaping one; a void; a gap between two giants; a slingshot; two-throw plans; voids guarding a gate; an orbit; three-throw finales.
+- 24 levels. The first 12 (7 at par 1, 3 at par 2, 2 at par 3) introduce, in order: a straight throw; a soft throw bending round a giant; a hard throw escaping one; a void; a gap between two giants; a slingshot; two-throw plans; voids guarding a gate; an orbit; three-throw finales.
+- Levels 13–24 are a second chapter. A **moon** pulls like a giant and can be flown through. A **needle** has no gravity and ends the throw on contact. Each is taught on its own, then combined with giants and voids. Two levels (Quiet Sky, Open Hands) are easier breaths. The chapter ends on two par-3 levels.
 - Power must matter: some levels are won only by hard throws, others only by soft ones (enforced by tests).
 - Difficulty rises across the campaign, measured as the chance that par random throws win (enforced by tests).
 - Daily Loom: one seeded level per local calendar day, winnable at par by construction.

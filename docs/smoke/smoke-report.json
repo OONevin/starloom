@@ -1,5 +1,5 @@
 {
-  "servedFrom": "_site (built)",
+  "servedFrom": "repo root",
   "desktop": [
     {
       "level": "first-light",
@@ -72,6 +72,78 @@
       "phase": "won",
       "score": 2000,
       "throws": 3
+    },
+    {
+      "level": "the-needle",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
+    },
+    {
+      "level": "needle-gate",
+      "phase": "won",
+      "score": 1500,
+      "throws": 1
+    },
+    {
+      "level": "the-eye",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
+    },
+    {
+      "level": "moonrise",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
+    },
+    {
+      "level": "quiet-sky",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
+    },
+    {
+      "level": "sling-and-pin",
+      "phase": "won",
+      "score": 1400,
+      "throws": 2
+    },
+    {
+      "level": "two-moons",
+      "phase": "won",
+      "score": 1100,
+      "throws": 2
+    },
+    {
+      "level": "the-briar",
+      "phase": "won",
+      "score": 1100,
+      "throws": 2
+    },
+    {
+      "level": "open-hands",
+      "phase": "won",
+      "score": 1100,
+      "throws": 1
+    },
+    {
+      "level": "moonwell",
+      "phase": "won",
+      "score": 1100,
+      "throws": 2
+    },
+    {
+      "level": "constellation",
+      "phase": "won",
+      "score": 1400,
+      "throws": 3
+    },
+    {
+      "level": "night-loom",
+      "phase": "won",
+      "score": 1400,
+      "throws": 3
     }
   ],
   "mobile": {
@@ -89,17 +161,17 @@
   },
   "errors": [],
   "daily": {
-    "level": "daily-2026-12-09",
+    "level": "daily-2026-12-10",
     "phase": "won",
-    "score": 1700
+    "score": 2000
   },
   "restart": {
     "mode": "play",
     "phase": "aiming",
     "lit": 0,
     "score": 0,
-    "launchesLeft": 4,
-    "level": "daily-2026-12-09"
+    "launchesLeft": 5,
+    "level": "daily-2026-12-10"
   },
   "landscapeLevelSelectFits": true,
   "smallLandscapeLevelSelectFits": true,
@@ -107,49 +179,49 @@
     "360x640": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 48,
       "titleHeight": 48
     },
     "390x667": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 48,
       "titleHeight": 48
     },
     "1280x720": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 48,
       "titleHeight": 48
     },
     "1366x768": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 48,
       "titleHeight": 48
     },
     "390x844": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 48,
       "titleHeight": 48
     },
     "844x390": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 44,
       "titleHeight": 44
     },
     "568x320": {
       "offscreen": 0,
       "scrollable": false,
-      "levelLabels": 12,
+      "levelLabels": 24,
       "backHeight": 44,
       "titleHeight": 44
     }

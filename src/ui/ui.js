@@ -70,7 +70,7 @@ export function createUI() {
         const best = progress.get(l.id);
         const m = marks(best?.rating ?? 0);
         b.disabled = !unlocked;
-        b.innerHTML = `<span class="n">Level ${i + 1}</span><span class="nm"></span><span class="mk"></span>`;
+        b.innerHTML = `<span class="n"><span class="nw">Level </span>${i + 1}</span><span class="nm"></span><span class="mk"></span>`;
         b.querySelector('.nm').textContent = unlocked ? l.name : 'Locked';
         b.querySelector('.mk').textContent = best ? m.on + '·'.repeat(m.off.length) : '';
         b.setAttribute('aria-label', unlocked ? `Level ${i + 1}, ${l.name}${best ? `, best ${best.rating} of 3` : ''}` : `Level ${i + 1}, locked`);

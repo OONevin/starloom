@@ -4,6 +4,7 @@ export const REASONS = Object.freeze({
   timeout: 'The thread ran out.',
   giant: 'Burned up in a giant.',
   void: 'Swallowed by a void.',
+  needle: 'Snagged on a needle.',
 });
 
 export const reasonText = (reason) => REASONS[reason] ?? 'Throw over.';
@@ -19,7 +20,7 @@ export function resultCopy({ won, rating, launchesUsed, par, lit, total, isLast 
   if (won) {
     const title = rating === 3 ? 'Perfectly woven!' : rating === 2 ? 'Woven!' : 'Woven, just.';
     const sub = launchesUsed === 1 ? 'Every star in a single throw.' : `${launchesUsed} throws (par ${par}).`;
-    const note = isLast ? 'That is every level. More constellations are on the way.' : '';
+    const note = isLast ? 'That is every level.' : '';
     return { title, sub, note };
   }
   return { title: 'Out of launches', sub: `${lit} of ${total} stars lit.`, note: 'Tip: a slower throw bends more.' };

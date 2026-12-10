@@ -227,6 +227,11 @@ describe('renderer', () => {
     expect(ctx.calls.setLineDash).toBeGreaterThan(dashes);
     expect(ctx.calls.arc).toBeGreaterThan(20);
     expect(ctx.calls.fillText).toBeGreaterThan(0);
+    // Chapter 2: moons (pass-through) and needles (a cross of strokes) both draw.
+    const arcs = ctx.calls.arc;
+    r.draw(createGame(LEVELS.find((l) => l.id === 'the-eye')), fx, 1);
+    r.draw(createGame(LEVELS.find((l) => l.id === 'two-moons')), fx, 1.4);
+    expect(ctx.calls.arc).toBeGreaterThan(arcs);
   });
   it('pre-renders a seeded sky and twinkles', () => {
     window.HTMLCanvasElement.prototype.getContext = () => fakeContext();
@@ -253,6 +258,10 @@ describe('audio', () => {
       }
       resume() {
         this.state = 'running';
+      }
+      suspend() {
+        this.state = 'suspended';
+        return Promise.resolve();
       }
       createGain() {
         return node();
@@ -309,6 +318,36 @@ describe('audio', () => {
     expect(a.muted).toBe(true);
     a.chime(1);
     expect(made.osc).toBe(14);
+    delete globalThis.AudioContext;
+  });
+  it('suspends in the background and resumes when shown again', async () => {
+    const { AC } = fakeAudioContext();
+    globalThis.AudioContext = AC;
+    const a = createAudio();
+    await expect(a.suspend()).resolves.toBe(false);
+    await expect(a.resume()).resolves.toBe(false);
+    a.ensure();
+    a.ensure(); // the first call creates a suspended context; the next resumes it
+    expect(AC.instances[0].state).toBe('running');
+    await expect(a.suspend()).resolves.toBe(true);
+    expect(AC.instances[0].state).toBe('suspended');
+    await expect(a.resume()).resolves.toBe(true);
+    expect(AC.instances[0].state).toBe('running');
+    await expect(a.resume()).resolves.toBe(true);
+    await expect(a.suspend()).resolves.toBe(true);
+    await expect(a.suspend()).resolves.toBe(false);
+    AC.instances[0].state = 'running';
+    AC.instances[0].suspend = () => Promise.reject(new Error('busy'));
+    await expect(a.suspend()).resolves.toBe(false);
+    AC.instances[0].suspend = undefined;
+    await expect(a.suspend()).resolves.toBe(false);
+    AC.instances[0].state = 'suspended';
+    AC.instances[0].resume = () => {
+      throw new Error('needs a gesture');
+    };
+    await expect(a.resume()).resolves.toBe(false);
+    AC.instances[0].state = 'closed';
+    await expect(a.resume()).resolves.toBe(false);
     delete globalThis.AudioContext;
   });
   it('can be muted before it starts', () => {

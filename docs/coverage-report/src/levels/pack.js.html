@@ -1,0 +1,144 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/levels/pack.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/levels</a> pack.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Chapter 2. Moons bend a throw and can be flown through. Needles have no gravity; touching one ends the throw.
+// Laid out by scripts/design-levels.mjs from the specs in scripts/level-specs.mjs.
+export const PACK = [
+  {"id":"the-needle","name":"The Needle","hint":"Needles do not pull. Touch one and the thread snaps.","pad":{"x":300,"y":900},"stars":[{"x":290,"y":702},{"x":278,"y":426},{"x":270,"y":241}],"needles":[{"r":16,"x":378,"y":534,"mass":0}],"launches":3,"par":1,"witness":[{"deg":267,"power":0.47}]},
+  {"id":"needle-gate","name":"Needle Gate","hint":"Two needles leave one gap. Thread it.","pad":{"x":300,"y":900},"stars":[{"x":297,"y":701},{"x":295,"y":507},{"x":294,"y":391},{"x":293,"y":241}],"needles":[{"r":14,"x":199,"y":498,"mass":0},{"r":14,"x":401,"y":496,"mass":0}],"launches":3,"par":1,"witness":[{"deg":269,"power":0.82}]},
+  {"id":"the-eye","name":"The Eye","hint":"Let the moon bend you. Keep clear of the needle.","pad":{"x":300,"y":900},"stars":[{"x":295,"y":677},{"x":288,"y":538},{"x":180,"y":415}],"moons":[{"mass":6,"r":28,"x":256,"y":469}],"needles":[{"r":12,"x":359,"y":433,"mass":0}],"launches":3,"par":1,"witness":[{"deg":269,"power":0.32}]},
+  {"id":"moonrise","name":"Moonrise","hint":"A moon pulls, and you can fly straight through it.","pad":{"x":300,"y":900},"stars":[{"x":296,"y":621},{"x":314,"y":403},{"x":335,"y":321}],"moons":[{"mass":6,"r":32,"x":300,"y":474}],"launches":3,"par":1,"witness":[{"deg":269,"power":0.52}]},
+  {"id":"quiet-sky","name":"Quiet Sky","hint":"A small moon, a wide sky. Breathe, and fly through it.","pad":{"x":300,"y":900},"stars":[{"x":316,"y":666},{"x":262,"y":428},{"x":190,"y":300}],"moons":[{"mass":3,"r":26,"x":310,"y":546}],"launches":3,"par":1,"witness":[{"deg":274,"power":0.74}]},
+  {"id":"sling-and-pin","name":"Sling and Pin","hint":"Sling around the giant. The needle waits on the other side.","pad":{"x":300,"y":900},"stars":[{"x":283,"y":773},{"x":274,"y":693},{"x":258,"y":575},{"x":387,"y":687},{"x":463,"y":379}],"giants":[{"mass":9,"r":24,"x":201,"y":435}],"needles":[{"r":12,"x":446,"y":299,"mass":0}],"launches":4,"par":2,"witness":[{"deg":262,"power":0.24},{"deg":295,"power":0.79}]},
+  {"id":"two-moons","name":"Two Moons","hint":"Two wells, two throws. Each moon is safe to cross.","pad":{"x":300,"y":900},"stars":[{"x":244,"y":714},{"x":212,"y":595},{"x":382,"y":678},{"x":408,"y":321}],"moons":[{"mass":5,"r":26,"x":168,"y":531},{"mass":5,"r":26,"x":431,"y":404}],"launches":4,"par":2,"witness":[{"deg":252,"power":0.26},{"deg":293,"power":0.52}]},
+  {"id":"the-briar","name":"The Briar","hint":"The moon bends you between the needles.","pad":{"x":300,"y":900},"stars":[{"x":272,"y":614},{"x":379,"y":350},{"x":385,"y":803},{"x":471,"y":697}],"moons":[{"mass":6,"r":26,"x":280,"y":504}],"needles":[{"r":12,"x":185,"y":567,"mass":0},{"r":12,"x":411,"y":470,"mass":0}],"launches":4,"par":2,"witness":[{"deg":262,"power":0.5},{"deg":312,"power":0.65}]},
+  {"id":"open-hands","name":"Open Hands","hint":"Just a giant and a soft throw. You remember this.","pad":{"x":300,"y":900},"stars":[{"x":231,"y":624},{"x":286,"y":440},{"x":371,"y":352}],"giants":[{"mass":7,"r":22,"x":345,"y":542}],"launches":3,"par":1,"witness":[{"deg":248,"power":0.07}]},
+  {"id":"moonwell","name":"Moonwell","hint":"Cross the moon, then bank off the void.","pad":{"x":300,"y":900},"stars":[{"x":222,"y":688},{"x":152,"y":320},{"x":360,"y":653},{"x":266,"y":459}],"voids":[{"mass":-3,"r":20,"x":435,"y":554}],"moons":[{"mass":6,"r":28,"x":215,"y":405}],"launches":4,"par":2,"witness":[{"deg":250,"power":0.58},{"deg":288,"power":0.18}]},
+  {"id":"constellation","name":"Constellation","hint":"Three throws: a moon, a needle, a giant.","pad":{"x":300,"y":900},"stars":[{"x":245,"y":752},{"x":196,"y":584},{"x":292,"y":599},{"x":249,"y":261},{"x":385,"y":836},{"x":464,"y":771}],"giants":[{"mass":7,"r":22,"x":446,"y":424}],"moons":[{"mass":5,"r":24,"x":164,"y":519}],"needles":[{"r":12,"x":306,"y":343,"mass":0}],"launches":5,"par":3,"witness":[{"deg":247,"power":0.43},{"deg":269,"power":0.47},{"deg":325,"power":0.5}]},
+  {"id":"night-loom","name":"Night Loom","hint":"Moon, needle, giant, void. Weave the deeper sky.","pad":{"x":300,"y":900},"stars":[{"x":198,"y":777},{"x":127,"y":689},{"x":194,"y":599},{"x":220,"y":275},{"x":399,"y":782},{"x":457,"y":717}],"giants":[{"mass":8,"r":22,"x":427,"y":381}],"voids":[{"mass":-3,"r":20,"x":322,"y":657}],"moons":[{"mass":6,"r":26,"x":142,"y":482}],"needles":[{"r":12,"x":298,"y":236,"mass":0}],"launches":5,"par":3,"witness":[{"deg":230,"power":0.37},{"deg":260,"power":0.45},{"deg":311,"power":0.36}]}
+];
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-10T04:42:35.558Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

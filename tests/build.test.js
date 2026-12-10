@@ -21,9 +21,10 @@ afterAll(() => {
 });
 
 describe('build (R-02)', () => {
-  it('copies only the game: index.html, styles.css, src/ and .nojekyll', () => {
-    expect(readdirSync(out).sort()).toEqual(['.nojekyll', 'index.html', 'src', 'styles.css']);
+  it('copies the game and the PWA shell: pages, manifest, worker, icons, src/ and .nojekyll', () => {
+    expect(readdirSync(out).sort()).toEqual(['.nojekyll', 'icons', 'index.html', 'manifest.webmanifest', 'src', 'styles.css', 'sw.js']);
     expect(existsSync(join(out, 'src', 'main.js'))).toBe(true);
+    expect(existsSync(join(out, 'icons', 'icon-512.png'))).toBe(true);
     expect(existsSync(join(out, 'package.json'))).toBe(false);
     expect(existsSync(join(out, 'tests'))).toBe(false);
     expect(existsSync(join(out, 'docs'))).toBe(false);
@@ -56,6 +57,9 @@ describe('static server (R-16)', () => {
     expect(html.headers.get('content-type')).toContain('text/html');
     expect((await fetch(`${base}/src/main.js`)).headers.get('content-type')).toContain('text/javascript');
     expect((await fetch(`${base}/styles.css`)).status).toBe(200);
+    expect((await fetch(`${base}/manifest.webmanifest`)).headers.get('content-type')).toContain('application/manifest+json');
+    expect((await fetch(`${base}/sw.js`)).headers.get('content-type')).toContain('text/javascript');
+    expect((await fetch(`${base}/icons/icon-192.png`)).headers.get('content-type')).toContain('image/png');
   });
   it('refuses everything else, including traversal and repo files', async () => {
     for (const p of ['/package.json', '/.nojekyll', '/src', '/src/', '/%2e%2e/package.json', '/..%2fpackage.json', '/src/../../package.json', '/missing.js']) {
@@ -68,8 +72,13 @@ describe('static server (R-16)', () => {
   it('decides what is public', () => {
     expect(isPublic('index.html')).toBe(true);
     expect(isPublic('src/core/game.js')).toBe(true);
+    expect(isPublic('manifest.webmanifest')).toBe(true);
+    expect(isPublic('sw.js')).toBe(true);
+    expect(isPublic('icons/icon-192.png')).toBe(true);
+    expect(isPublic('icons/notes.txt')).toBe(false);
     expect(isPublic('docs/PRD.md')).toBe(false);
     expect(isPublic('src/../package.json')).toBe(false);
+    expect(isPublic('')).toBe(false);
   });
 });
 

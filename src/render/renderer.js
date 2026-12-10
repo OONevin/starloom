@@ -2,6 +2,7 @@
 import { WORLD } from '../core/physics.js';
 import { PHASE } from '../core/game.js';
 import { fitView, screenToWorld as s2w, worldToScreen, viewMatrix } from './particles.js';
+import { readSafeArea } from '../ui/safe-area.js';
 import { renderSky, makeTwinkles } from './background.js';
 
 const TAU = Math.PI * 2;
@@ -24,7 +25,7 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     cssH = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.floor(cssW * dpr);
     canvas.height = Math.floor(cssH * dpr);
-    view = fitView(cssW, cssH, WORLD, hudHeight);
+    view = fitView(cssW, cssH, WORLD, hudHeight, 0.97, readSafeArea());
     sky = renderSky(cssW, cssH, dpr);
     twinkles = makeTwinkles(cssW, cssH);
   }
@@ -71,6 +72,46 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.beginPath();
     ctx.arc(b.x, b.y, b.r, 0, TAU);
     ctx.fill();
+  }
+
+  function drawMoon(b, t) {
+    glowDot(b.x, b.y, b.r * 2.4, 'rgba(180,210,255,0.28)');
+    const g = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1, b.x, b.y, b.r);
+    g.addColorStop(0, 'rgba(236,244,255,0.55)');
+    g.addColorStop(0.55, 'rgba(150,180,230,0.22)');
+    g.addColorStop(1, 'rgba(120,150,210,0.05)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(210,225,255,0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, TAU);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(210,225,255,${reduced ? 0.25 : 0.18 + 0.12 * Math.sin(t * 1.4)})`;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r * 1.35, 0, TAU);
+    ctx.stroke();
+  }
+
+  function drawNeedle(b, t) {
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(reduced ? 0.4 : t * 0.6);
+    ctx.strokeStyle = 'rgba(220,245,255,0.9)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -b.r * 1.7);
+    ctx.lineTo(0, b.r * 1.7);
+    ctx.moveTo(-b.r * 1.15, 0);
+    ctx.lineTo(b.r * 1.15, 0);
+    ctx.stroke();
+    ctx.fillStyle = '#f4fbff';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(2.2, b.r * 0.35), 0, TAU);
+    ctx.fill();
+    ctx.restore();
   }
 
   function drawVoid(b, t) {
@@ -321,8 +362,10 @@ export function createRenderer(canvas, { hudHeight = 56 } = {}) {
     ctx.setTransform(...m.map((v) => v * dpr));
     drawArena(t);
     drawThreads(game, fx, t);
+    for (const m of game.level.moons) drawMoon(m, t);
     for (const g of game.level.giants) drawGiant(g, t);
     for (const v of game.level.voids) drawVoid(v, t);
+    for (const n of game.level.needles) drawNeedle(n, t);
     game.level.stars.forEach((s, i) => drawStar(s, i, game.lit[i], fx.litAt.get(i), t));
     drawTrail(game.phase === PHASE.FLIGHT ? game.trail : fx.fadingTrail);
     drawGhost(game);

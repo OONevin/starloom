@@ -193,9 +193,10 @@ describe('main.js flows', () => {
     const sl = await boot();
     click('btn-levels');
     const buttons = [...document.querySelectorAll('#level-grid li:not(.daily-tile) button')];
-    expect(buttons.length).toBe(12);
+    expect(buttons.length).toBe(24);
     expect(buttons[0].disabled).toBe(false);
     expect(buttons[1].disabled).toBe(true);
+    expect(buttons[12].disabled).toBe(true);
     buttons[0].click();
     missThrow(sl);
     expect(sl.state.launchesLeft).toBe(2);
@@ -236,6 +237,31 @@ describe('reduced motion (R-09)', () => {
     const reducedLaunch = reduced.particles();
     expect(normalLaunch).toBe(14);
     expect(reducedLaunch).toBe(5);
+  });
+
+  it('freezes a throw while the page is hidden and continues when it is shown', async () => {
+    const sl = await boot();
+    click('btn-play');
+    run(100);
+    sl.launch(0, 600);
+    expect(sl.state.phase).toBe('flight');
+    let hidden = true;
+    const previous = Object.getOwnPropertyDescriptor(document, 'hidden');
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+    try {
+      document.dispatchEvent(new Event('visibilitychange'));
+      expect(sl.paused()).toBe(true);
+      run(2000);
+      expect(sl.state.phase).toBe('flight');
+      hidden = false;
+      document.dispatchEvent(new Event('visibilitychange'));
+      expect(sl.paused()).toBe(false);
+      for (let i = 0; i < 400 && sl.state.phase === 'flight'; i++) run(16);
+      expect(sl.state.phase).not.toBe('flight');
+    } finally {
+      if (previous) Object.defineProperty(document, 'hidden', previous);
+      else delete document.hidden;
+    }
   });
 });
 

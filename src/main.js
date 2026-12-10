@@ -8,6 +8,10 @@ import { LEVELS } from './levels/levels.js';
 import { createRenderer } from './render/renderer.js';
 import { createParticles, createShake, screenVecToWorld } from './render/particles.js';
 import { attachPointerAim, attachKeyboard } from './input/input.js';
+import { installViewportGuards } from './input/viewport.js';
+import { createAppLifecycle } from './app/lifecycle.js';
+import { applyNativeChrome, bindNativeAppState } from './app/native.js';
+import { registerServiceWorker } from './pwa/register.js';
 import { createAudio } from './audio/audio.js';
 import { createUI } from './ui/ui.js';
 import { reasonText } from './ui/text.js';
@@ -64,6 +68,7 @@ const state = {
 let time = 0;
 let acc = 0;
 let last = performance.now();
+let holdClock = false;
 
 audio.setMuted(progress.muted);
 ui.setMuted(progress.muted);
@@ -213,6 +218,29 @@ const keyboard = attachKeyboard(window, (code, e) => {
   if (code === 'Escape' && state.mode === 'play') openLevels();
 });
 
+const lifecycle = createAppLifecycle({
+  document,
+  window,
+  onPause() {
+    pointer.cancel();
+    keyboard.held.clear();
+    audio.suspend();
+    holdClock = true;
+  },
+  // R-17: the daily label updates whenever the page is shown, including a visibility
+  // event that did not follow a pause (the clock only resets when leaving the paused state).
+  onVisible() {
+    refreshDailyLabel();
+  },
+  onResume() {
+    audio.resume();
+    renderer.resize();
+    holdClock = true;
+    acc = 0;
+  },
+});
+bindNativeAppState(globalThis.Capacitor, lifecycle);
+
 function toggleMute() {
   const m = !audio.muted;
   audio.setMuted(m);
@@ -261,8 +289,9 @@ function handleEvents() {
         break;
       case 'throwEnd':
         fx.fadingTrail = g.trail.slice();
-        if (e.reason === 'giant' || e.reason === 'void') {
-          fx.particles.burst(e.x, e.y, { count: burstCount(40), speed: 220, life: 0.7, color: e.reason === 'void' ? '#b77bff' : '#ff9a5c' });
+        if (e.reason === 'giant' || e.reason === 'void' || e.reason === 'needle') {
+          const color = e.reason === 'void' ? '#b77bff' : e.reason === 'needle' ? '#d7f6ff' : '#ff9a5c';
+          fx.particles.burst(e.x, e.y, { count: burstCount(40), speed: 220, life: 0.7, color });
           if (!motion.reduced) fx.shake.add(10);
           audio.crash();
         } else {
@@ -301,6 +330,16 @@ function handleEvents() {
 }
 
 function frame(now) {
+  if (lifecycle.paused) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  // The first frame back from the background must not replay the whole gap.
+  if (holdClock) {
+    holdClock = false;
+    last = now;
+    acc = 0;
+  }
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
   time += dt;
@@ -342,9 +381,6 @@ on('btn-play', () => {
 on('btn-levels', openLevels);
 on('btn-daily', startDaily);
 showTitle(); // R-11: shows the title and puts keyboard focus on Play
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) refreshDailyLabel();
-});
 on('btn-levels-back', () => {
   const g = state.game;
   if (!g) return showTitle();
@@ -372,6 +408,9 @@ on('btn-result-levels', openLevels);
 
 window.addEventListener('resize', () => renderer.resize());
 renderer.resize();
+installViewportGuards(document);
+applyNativeChrome(globalThis.Capacitor);
+registerServiceWorker(navigator, import.meta.url);
 requestAnimationFrame((t) => {
   last = t;
   frame(t);
@@ -392,6 +431,7 @@ if (new URLSearchParams(location.search).has('test')) {
     daily: (key) => dailyLevel(key),
     launch: (vx, vy) => launch({ vx, vy }),
     restart,
+    paused: () => lifecycle.paused,
     view: () => renderer.view,
     current: () => state.rawLevel,
   };

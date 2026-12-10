@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.oonevin.starloom",
+  "appName": "Starloom",
+  "webDir": "_site",
+  "backgroundColor": "#05071a",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#05071a",
+    "allowMixedContent": false
+  }
+}
