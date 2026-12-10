@@ -4,7 +4,7 @@
 
 Browser game, plain HTML5 Canvas 2D and JavaScript modules, no runtime dependencies, no network calls, no third-party assets (art is drawn in code, sound is synthesised with Web Audio).
 
-Built for the PWR Global Build Challenge, Season 1. **All code, tests, scripts and documents in this repository were written by an AI development agent** (see [docs/AI_PROVENANCE.md](docs/AI_PROVENANCE.md)).
+Built for the PWR Global Build Challenge, Season 1. **Play online: https://oonevin.github.io/starloom/** **All code, tests, scripts and documents in this repository were written by an AI development agent** (see [docs/AI_PROVENANCE.md](docs/AI_PROVENANCE.md)).
 
 ## Play locally
 Requirements: Node.js 18 or newer to play; **Node.js 22.12 or newer to run the tests and coverage** (Vitest 5 needs it).
@@ -18,7 +18,7 @@ Any static file server works too (the game is `index.html` + `styles.css` + `src
 ## Controls
 | Input | Action |
 | --- | --- |
-| Mouse or touch: drag back from anywhere, release | Throw (the band shows direction and power; dots preview the first half second) |
+| Mouse or touch: drag back from anywhere, release | Throw (the band shows direction and power; dots preview the first second) |
 | ← → / ↑ ↓, Space | Keyboard aim, power, throw. Hold Shift for fine adjustment (a fifth of the speed). The first arrow key or Space press shows the aim; Space then throws |
 | R | Restart level |
 | M | Mute |
@@ -30,8 +30,8 @@ Any static file server works too (the game is `index.html` + `styles.css` + `src
 - Local best scores and ratings (localStorage), mute setting, progressive unlocks.
 - Portrait play area (600 × 960 world units). Phones show it upright; landscape screens show it rotated so it fills the screen.
 
-## Deployment and CI (prepared, not yet published)
-`.github/workflows/ci.yml` runs `npm ci`, the tests with coverage and the build on every push and pull request. `.github/workflows/pages.yml` tests, builds `_site` (only `index.html`, `styles.css`, `src/` and `.nojekyll`, all relative paths) and deploys it to GitHub Pages from `main`. Once the public repository exists, turn Pages on in **Settings → Pages → Build and deployment → Source: GitHub Actions**; the site URL appears there. Nothing has been published yet.
+## Play online, deployment and CI
+`.github/workflows/ci.yml` runs `npm ci`, the tests with coverage and the build on every push and pull request. `.github/workflows/pages.yml` tests, builds `_site` (only `index.html`, `styles.css`, `src/` and `.nojekyll`, all relative paths) and deploys it to GitHub Pages from `main`. The game is **published** at **https://oonevin.github.io/starloom/** (GitHub Pages, deployed by `pages.yml` from `main`).
 
 ```sh
 npm run build      # writes _site/ and checks that every path is relative

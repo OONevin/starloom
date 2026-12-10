@@ -19,7 +19,7 @@ export function resultCopy({ won, rating, launchesUsed, par, lit, total, isLast 
   if (won) {
     const title = rating === 3 ? 'Perfectly woven!' : rating === 2 ? 'Woven!' : 'Woven, just.';
     const sub = launchesUsed === 1 ? 'Every star in a single throw.' : `${launchesUsed} throws (par ${par}).`;
-    const note = isLast ? 'That is every level in this preview. More constellations are on the way.' : '';
+    const note = isLast ? 'That is every level. More constellations are on the way.' : '';
     return { title, sub, note };
   }
   return { title: 'Out of launches', sub: `${lit} of ${total} stars lit.`, note: 'Tip: a slower throw bends more.' };
