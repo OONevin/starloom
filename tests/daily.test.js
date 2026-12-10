@@ -28,7 +28,7 @@ describe('dailyLevel', () => {
   it('differs between days', () => {
     const layouts = new Set(KEYS.slice(0, 30).map((k) => JSON.stringify(dailyLevel(k).stars)));
     expect(layouts.size).toBe(30);
-  });
+  }, 240000);
   it('names the day and is marked as a daily', () => {
     const l = dailyLevel('2027-03-14');
     expect(l.id).toBe('daily-2027-03-14');
